@@ -1,0 +1,15 @@
+SUBJECT: [Company]: next step before 31 December
+
+Hi [first name],
+
+Following our [Solution Mapping / proposal] conversation on [date], here is where we are: [one line on the current status].
+
+The BIR e-invoicing (EIS) deadline is 31 December 2026. To keep your 5 Days* BIR CAS Set-Up on track before then, I need [the one open item: your go-ahead on the proposal / the data file / the meeting with your accountant] by [date].
+
+Can we lock [day, time] for 15 minutes online to close the open points? If another time suits you better, reply with it and I will move mine.
+
+Jeric
+Business Development, TechNext
+sales@technext.asia
+
+*5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.

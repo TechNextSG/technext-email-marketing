@@ -1,0 +1,57 @@
+Five items, from Annex A of RMC 5-2021. With our 5 Days* BIR CAS Set-Up, every sample comes from the system you will actually run.
+
+BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
+
+WHAT GOES INTO YOUR CAS APPLICATION?
+
+Hi {first name},
+One question comes up on almost every meeting we have: what does the RDO actually want to see? Annex A of RMC 5-2021 lists five items. Every sample should come from the system you will run, so what the RDO sees is what you use.
+1
+A sworn statement
+Or a joint sworn statement for a cloud or outsourced system, describing the system, your invoices and the reports it produces.
+2
+Sample invoices
+Printouts of your invoices and supplementary documents, as the system generates them.
+3
+Sample books and reports
+Your books of accounts and the other system reports.
+4
+An audit trail printout
+Printed from the system, showing who did what and when.
+5
+The signed requirements checklist
+The Annex B requirements. Ask your RDO for its current templates, as annex labels differ between issuances.
+We prepare it with you. You file.
+Our part
+What TechNext does
+✓Samples from your own set-up
+Invoices, books and reports printed from the system you will run.
+✓Audit trail and system description
+Prepared with you, with the sample printouts.
+✓On hand for your RDO's questions
+We answer the technical questions about the set-up.
+✓Your current software stays
+We connect your POS or accounting software; no system swap.
+Your part
+What stays with you
+->You file at your RDO
+In person or by email. The decision is the BIR's.
+->You sign the sworn statement
+We draft the system description with you; your company signs it.
+->Your accountant confirms coverage
+Which rules apply to you and from when.
+With our 5 Days* BIR CAS Set-Up, the system is set up first, so your samples come from the configuration you will actually use. As quick as 5 Days*, before the 31 December EIS deadline.
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/book/c82cf8a9)
+15 minutes, online, at no charge. Your current system stays.
+TechNext BIR Compliance Experts
+Taguig City, Metro Manila
+
+--
+TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
+
+You are receiving this because you contacted TechNext about BIR compliance through our website, booking page or ads. Not relevant any more? Unsubscribe below and we will stop.
+*5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
+TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
+
+Unsubscribe: /unsubscribe_from_list
