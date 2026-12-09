@@ -31,6 +31,9 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .fact{background:var(--blue-xl);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
 .fact b{font-family:var(--head)}
 .status{margin-top:18px;display:inline-flex;gap:8px;align-items:center;background:var(--amber-l);color:var(--amber);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.why b{display:block;font:700 14.5px/1.3 var(--head);color:var(--ink);margin-bottom:4px}
+.why span{display:block;font-size:13.5px;line-height:1.45}
 .status i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
 
 /* funnel */
@@ -125,7 +128,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
   .stage .num{left:-8px;top:-10px}
   .w92,.w84{max-width:100%}
   .removed{grid-template-columns:1fr 1fr}
-  .segs,.outs,.after,.panels{grid-template-columns:1fr}
+  .segs,.outs,.after,.panels,.why{grid-template-columns:1fr}
   .big strong{font-size:36px}
 }
 @media print{body{background:#fff}.page{max-width:none}.card,.panel,.hero{break-inside:avoid}}
@@ -141,8 +144,8 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 
   <section class="hero">
     <div class="eyebrow">Email drip · existing leads in Odoo CRM</div>
-    <h1>A 13-email drip for the leads already in our <span>Odoo CRM</span></h1>
-    <p class="lead">For people who already contacted TechNext and sit in the CRM without a call booked. The goal is a 15-minute call. Every email ends with one button: <b>Talk to BIR Expert Adviser</b>, straight to the Odoo booking page with Jeric. Each person moves down their own lane, never gets the same email twice, and drops out the moment they book, reply or unsubscribe.</p>
+    <h1>Turn the leads already in our Odoo CRM into <span>booked calls</span></h1>
+    <p class="lead">These people already raised their hand: they contacted TechNext through our ads, website or booking page, then went quiet. Winning them back needs no extra ad spend. The 31 December BIR EIS (E&#8209;Invoicing) Deadline gives them a reason to act now, and every email gives one useful answer and one button, <b>Talk to BIR Expert Adviser</b>, straight to Jeric&rsquo;s calendar. Nobody gets the same email twice, and anyone who books, replies or unsubscribes drops out at once.</p>
     <div class="facts">
       <span class="fact"><b>Sent from</b> Odoo Email Marketing</span>
       <span class="fact"><b>From</b> TechNext &lt;sales@&gt; · replies to hello@</span>
@@ -150,6 +153,12 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
       <span class="fact"><b>Run</b> 10 Dec 2026 &rarr; 26 Jan 2027</span>
     </div>
     <div class="status"><i></i>Now: 13 drafts in Odoo · email 01 has 47 leads loaded · nothing scheduled, waiting for your go</div>
+    <div class="why">
+      <div><b>Warm, not cold</b><span>Every person on the list contacted us first. They know the name and the problem.</span></div>
+      <div><b>A reason to act now</b><span>The deadline is real, and each email answers one question their accountant is already asking.</span></div>
+      <div><b>Low risk</b><span>Each email goes once, in small batches from our own mail server, and one click stops it.</span></div>
+      <div><b>One clear next step</b><span>Every email ends at the same 15&#8209;minute call: they leave knowing if they are covered, what to set up and how soon.</span></div>
+    </div>
   </section>
 
   <div class="funnel">
@@ -158,8 +167,8 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
     <div class="stage w100">
       <span class="num">1</span>
       <div class="card">
-        <h2>Start: the leads already in the Odoo CRM</h2>
-        <p class="sub">People who contacted TechNext through the website, booking page, ads or email.</p>
+        <h2>Start: people who already asked us for help</h2>
+        <p class="sub">Leads already in the Odoo CRM who contacted TechNext through our website, booking page, ads or email, and have no call booked.</p>
         <div class="big"><strong>297</strong><span>unique email addresses, after spam, fake and internal records are taken out</span></div>
       </div>
     </div>
@@ -188,8 +197,8 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
     <div class="stage w84">
       <span class="num">3</span>
       <div class="card">
-        <h2>Three groups, three lanes</h2>
-        <p class="sub">Each group gets the emails that fit where they stopped.</p>
+        <h2>Three groups, each with the message that fits</h2>
+        <p class="sub">Someone who went quiet after a first chat needs a different nudge from someone who missed their call.</p>
         <div class="segs">
           <div class="seg a"><span class="tag">A</span><h3>Open leads</h3><p>New, Contacted or Discovery, no meeting yet</p><div class="n">28<small>ready</small></div><span class="pill ok">History checked</span></div>
           <div class="seg c"><span class="tag">C</span><h3>Lost, could come back</h3><p>No-show, too small, or lost with no reason</p><div class="n">19<small>ready</small></div><span class="pill ok">History checked</span></div>
@@ -203,7 +212,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
     <div class="stage w100">
       <span class="num">4</span>
       <div class="card">
-        <h2>The send calendar</h2>
+        <h2>The send calendar: useful first, urgent near the deadline</h2>
         <p class="sub">10:00 Manila time, except the two letters from Jeric at 09:00. No sends on weekends or the holidays.</p>
         <div class="lanes-wrap">
 <div class="lanes">
@@ -266,10 +275,10 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
     <div class="stage w100">
       <span class="num">5</span>
       <div class="card">
-        <h2>What happens after each email</h2>
-        <p class="sub">Checked before the next send, so nobody gets an email that no longer fits.</p>
+        <h2>Every booking and reply goes straight to Jeric</h2>
+        <p class="sub">After each email, every person goes one of four ways. We check before the next send, so nobody gets an email that no longer fits.</p>
         <div class="outs">
-          <div class="out o1"><h3>Books a call</h3><p>Picks a time on the booking page. Jeric gets the 15-minute call in his Odoo calendar.</p><div class="then">Out of all later emails · Jeric takes over</div></div>
+          <div class="out o1"><h3>Books a call</h3><p>Picks a time on the booking page. Jeric gets the 15-minute call in his Odoo calendar: the goal of the whole drip.</p><div class="then">Out of all later emails · Jeric takes over</div></div>
           <div class="out o2"><h3>Replies</h3><p>Reply lands in hello@ and is forwarded to Jeric. For email 11: "1" = call, "2" = monthly note only.</p><div class="then">Out of the sequence · Jeric follows up</div></div>
           <div class="out o3"><h3>Unsubscribes or says stop</h3><p>Unsubscribe link, reply "3" to email 11, or "sorted" to email 12.</p><div class="then">Do-not-email list · never contacted again</div></div>
           <div class="out o4"><h3>No action</h3><p>Opened or not, nothing done yet.</p><div class="then">Gets the next email in their lane</div></div>

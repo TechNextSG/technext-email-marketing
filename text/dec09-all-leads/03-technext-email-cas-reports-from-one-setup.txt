@@ -1,10 +1,10 @@
-Books, 2307, SLSP and SAWT, from one set-up and the same records your invoices come from. 5 Days* BIR CAS Set-Up.
+Books, 2307, SLSP and SAWT printed from the records you already keep. No more month-end rebuilds. 5 Days* BIR CAS Set-Up.
 
 ONE BIR CAS SET-UP, EVERY REPORT YOUR ACCOUNTANT ASKS FOR
 Books, 2307, SLSP and SAWT from the same records, before the 31 December BIR EIS (E-Invoicing) Deadline.
 
 Hi {first name},
-Month-end should not mean rebuilding BIR reports in spreadsheets. With a proper CAS, they print from the records you already keep.
+If month-end still means someone rebuilding 2307s, SLSP and SAWT in spreadsheets, your team is doing work a proper CAS does for you. With one, the reports print from the records you already keep.
 Part of your BIR CAS set-up: books, 2307, SLSP, SAWT. This is what your finance team works from:
 BIR reportsSample data
 Books of accountsFrom the system
@@ -12,10 +12,10 @@ BIR Form 2307From the system
 SLSP, sales and purchasesFrom the system
 SAWTFrom the system
 Audit trailWho, what, when
-Same records, same numbers, every report. No copying between files, and fewer questions from your auditor.
-That is where our 5 Days* BIR CAS Set-Up comes in: we set up the system that issues your invoices and keeps your books, connected to the POS or accounting software you already use, as quick as 5 Days*.
+Same records, same numbers, every report. No copying between files, fewer questions from your auditor, and a month-end that no longer depends on one person's spreadsheet.
+That is where our 5 Days* BIR CAS Set-Up comes in. We set up one system that issues your invoices and keeps your books, connect it to the POS or accounting software you already use, and have it running as quick as 5 Days* once your data is ready.
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
-15 minutes, online, at no charge, with our BIR Compliance Expert. Your current system stays.
+In 15 minutes you will know if you are covered, what your set-up needs and how soon it can start. Online, at no charge, and your current system stays.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
 
