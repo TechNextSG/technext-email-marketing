@@ -292,6 +292,49 @@ B['13-technext-email-start-2027-clean-books'] = dict(alt='January 2027 calendar 
     + mark('star', 600, 20, 22) + mark('star', 576, 34, 14, 15) + mark('star', 624, 52, 12) + mark('heart', 556, 22, 14, -12))
 
 
+# ---- Nexi placement pass (owner 9 Dec: "nexi are too much in the corner") ----
+# Every banner: the UI layer is wrapped in one stage (scaled/shifted to free a lane), and Nexi is re-placed with her WHOLE head
+# inside the frame (head centre 72 px from the left or right edge), peeking from behind the stage. Marks follow her head.
+import re as _re
+_NXRE = _re.compile(r'<img class="nx"[^>]*>')
+_MKRE = _re.compile(r'<(div|svg) style="position:absolute;left:[^"]*?z-index:5;overflow:visible[^>]*>.*?</\1>', _re.S)
+POSE = {'think': (.722, .56), 'wow': (.668, .50), 'celebrate': (1.020, .50), 'hello': (.830, .50), 'point-right': (.978, .36),
+        'shrug': (1.093, .52), 'turn-left': (1.050, .49), 'love': (.647, .53), 'turn-right': (1.048, .52), 'clap': (.668, .50),
+        'jump': (.877, .50)}
+# slug prefix: pose, side, (content min x, content max x), marks relative to head centre/top (kind, dx, dy, size, rot)
+NXP = {
+    '01': ('think', 'L', (56, 614), [('q', -14, -40, 30, -12), ('q', 20, -50, 18, 10)]),
+    '02': ('wow', 'L', (92, 610), [('ex', -24, -44, 30, -12), ('ex', 2, -50, 22, 6), ('sweat', 40, -18, 18)]),
+    '03': ('celebrate', 'R', (18, 562), [('star', 26, -40, 22), ('star', 50, -12, 14, 20), ('star', -12, -26, 12)]),
+    '04': ('hello', 'R', (20, 552), [('star', 30, -36, 16), ('star', 8, -18, 10)]),
+    '05': ('point-right', 'L', (96, 628), [('idea', -14, -48, 30, -8)]),
+    '06': ('shrug', 'R', (18, 530), [('sweat', 26, -24, 20), ('vein', 46, -44, 20)]),
+    '07': ('turn-left', 'R', (16, 548), [('dots', 20, -44, 28)]),
+    '08': ('love', 'R', (20, 558), [('heart', 26, -36, 22, 12), ('heart', 50, -10, 14, -10)]),
+    '09': ('turn-right', 'L', (98, 616), [('idea', -12, -50, 30, 10)]),
+    '10': ('clap', 'L', (110, 614), [('star', 18, -36, 18), ('star', 42, -14, 12, 20), ('star', -24, -16, 10)]),
+    '13': ('jump', 'R', (24, 544), [('star', 26, -44, 22), ('star', 2, -30, 14, 15), ('star', 50, -14, 12), ('heart', -26, -38, 14, -12)]),
+}
+NH, NTOP, HCX = 176, 74, 68          # Nexi height, top, head centre distance from the edge
+ZONE = {'L': (116, 628), 'R': (12, 524)}  # where the stage must fit (leaves Nexi's head clear)
+for _slug, _d in B.items():
+    pose, side, (x0, x1), marks = NXP[_slug[:2]]
+    content = _MKRE.sub('', _NXRE.sub('', _d['html']))
+    z0, z1 = ZONE[side]
+    sc = min(1.0, (z1 - z0) / (x1 - x0))
+    tx = (z0 - x0 * sc) if side == 'L' else (z1 - x1 * sc)
+    stage = (f'<div style="position:absolute;left:0;top:0;width:640px;height:280px;z-index:2;transform:translateX({tx:.1f}px) scale({sc:.3f});'
+             f'transform-origin:0 50%">{content}</div>')
+    ratio, cxf = POSE[pose]
+    w = NH * ratio
+    hc = HCX if side == 'L' else 640 - HCX
+    left = hc - cxf * w
+    rot = 5 if side == 'L' else -5
+    nexi = nx(pose, round(left), NTOP, NH, rot, 1)
+    mk = ''.join(mark(m[0], round(hc + m[1] - m[3] / 2), NTOP + m[2], m[3], *(m[4:] or [0])) for m in marks)
+    _d['html'] = nexi + stage + mk
+
+
 def page(inner):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="st"><div class="grid"></div><div class="glow"></div><div class="glow2"></div>{NET}{inner}</div></body></html>'
 
