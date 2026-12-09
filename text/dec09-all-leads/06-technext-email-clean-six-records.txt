@@ -1,0 +1,42 @@
+The fastest set-ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set-Up.
+
+BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
+
+SIX RECORDS TO CLEAN THIS WEEK
+
+Hi {first name},
+The set-ups that run fastest all have one thing in common: the data was clean before anyone touched the system.
+You can sort these six this week, whether you work with us or not:
+1
+Customer TINs and registered names
+Each customer matched to the name and TIN on their BIR registration.
+2
+Customer addresses
+Complete registered business addresses for every customer you invoice.
+3
+Invoice series per branch
+One series per branch, no gaps, no manual numbering.
+4
+Chart of accounts
+Only the accounts you actually use, with VAT accounts clearly set.
+5
+Opening balances
+Reconciled to your last closed month.
+6
+Products and services
+Each item with the right VAT treatment: 12%, zero-rated or exempt.
+Clean data is what makes "as quick as 5 Days*" possible, and it is the first thing we check together in our 5 Days* BIR CAS Set-Up.
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/book/c82cf8a9)
+15 minutes, online, at no charge, with our BIR Compliance Expert. Your current system stays.
+TechNext BIR Compliance Experts
+Taguig City, Metro Manila
+
+--
+TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
+
+You are receiving this because you contacted TechNext through our website, booking page, ads or email. Not relevant any more? Unsubscribe below and we will stop.
+*5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
+TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
+
+Unsubscribe: /unsubscribe_from_list

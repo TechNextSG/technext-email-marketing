@@ -1,0 +1,374 @@
+# TechNext email marketing to ALL CRM leads (spam excluded), 9 Dec 2026 - technext.odoo.com, Odoo Email Marketing on crm.lead.
+# Audience (read-only count 9 Dec): 297 unique emails after removing tag "Web form: Other form", "Possible spam", "Check: likely junk",
+# lost reason Fake / spam, the 2 Nov Let's Talk spam burst, the Oct F&B research list, internal/test addresses and leads with no email.
+# 13 templates, each with its own value hook. Same shell, tokens and copy rules as dec03-crm (imports build_dec03 + nov21 kit).
+# Usage: python build_dec09.py -> emails/dec09-all-leads/NN-technext-email-*.html (Odoo-ready), preview/, text/dec09-all-leads/, index.html
+import html, pathlib, re, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'dec03-crm'))
+sys.path.insert(0, str(HERE.parent / 'nov21'))
+import build_dec03 as D  # noqa: E402
+K = D.K
+
+ROOT = HERE.parent.parent
+OUT_P, OUT_T = HERE / 'preview', ROOT / 'text/dec09-all-leads'
+INK, BLUE, BLUE7, BLUE05, BODY, MUTED, LINE, ALT = D.INK, D.BLUE, D.BLUE7, D.BLUE05, D.BODY, D.MUTED, D.LINE, D.ALT
+FH, FB, OFFER, CTA, BOOK, LAW = D.FH, D.FB, D.OFFER, D.CTA, D.BOOK, D.DEADLINE_LAW
+p, h2, hl, button, steps, split, hi, note, sign = D.p, D.h2, D.hl, D.button, D.steps, D.split, D.hi, D.note, D.sign
+
+# Wider audience than the 3 Dec set (some came through other forms), so the footer reason is wider too.
+D.WHY_YOU = ('You are receiving this because you contacted TechNext through our website, booking page, ads or email. '
+             'Not relevant any more? Unsubscribe below and we will stop.')
+
+GAP = '<div style="height:26px;line-height:26px;font-size:0;">&nbsp;</div>'
+DEC31 = f'<b style="color:{INK};">31 December 2026</b>'
+TALK = note('15 minutes, online, at no charge, with our BIR Compliance Expert. Your current system stays.')
+
+# Segments (unique emails, 9 Dec)
+SEG_A = 'A &middot; Open: New, Contacted, Discovery (61)'
+SEG_C = 'C &middot; Lost: no reason, No-show, Too small (54)'
+SEG_D = 'D &middot; Lost: Not a prospect (159, review first)'
+SEG_ALL = 'A + C + D (274)'
+
+
+def offer_line(lead='That is where our'):
+    return p(f'{lead} <b style="color:{INK};">{OFFER}</b> comes in: we set up the system that issues your invoices and keeps your books, '
+             f'connected to the POS or accounting software you already use, as quick as 5 Days*.', 22, 15, 24)
+
+
+def hook(t):
+    """Strong opening line under the greeting: bigger, ink colour."""
+    return p(t, 16, 18, 27, INK)
+
+
+def stats():
+    cells = ''.join(f'<td class="stack" width="33%" valign="top" style="padding:0 10px 12px 0;"><div style="{FH}font-size:28px;line-height:32px;font-weight:800;color:{BLUE7};">{n}</div>'
+                    f'<div style="{FB}font-size:13px;line-height:19px;color:{BODY};">{t}</div></td>' for n, t in K.PROOF)
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {LINE};border-bottom:1px solid {LINE};">'
+            f'<tr><td style="padding:18px 0 6px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{cells}</tr></table></td></tr></table>')
+
+
+def numbered(items):
+    rows = ''.join(f'<tr><td width="40" valign="top" style="padding:0 0 12px 0;{FH}font-size:20px;line-height:24px;font-weight:800;color:{BLUE};">{n}</td>'
+                   f'<td valign="top" style="padding:0 0 12px 0;{FB}font-size:15px;line-height:24px;color:{INK};">{t}</td></tr>' for n, t in items)
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table>'
+
+
+E = {}
+
+# ---------------------------------------------------------------- 01 coverage
+E['01-technext-email-eis-coverage-check'] = dict(
+    seg=SEG_ALL, send='Mon 14 Dec, 10:00 (A, C, D)', layout='card', strip=True,
+    angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
+    subject='Check if the 31 December e-invoicing rule covers you',
+    pre='Three questions decide it. Run them with your accountant in five minutes, then see where our 5 Days* BIR CAS Set&#8209;Up fits.',
+    eyebrow='Check before 31 December',
+    h1=f'Three questions decide if {hl("e&#8209;invoicing")} applies to you',
+    body=lambda: hi()
+    + hook('Most businesses we speak to are still not sure if the BIR e&#8209;invoicing rule covers them. Not knowing costs more time than the answer does.')
+    + p(f'The deadline is {DEC31}, under {LAW}. Three questions settle it:', 22, 16, 26)
+    + steps([('Do you use a CAS or a CBA?', 'Businesses with a registered computerised accounting system (CAS) or computerised books of accounts (CBA) are covered.'),
+             ('Are you a large taxpayer?', 'Taxpayers under the Large Taxpayers Service are covered.'),
+             ('Do you sell online?', 'E&#8209;commerce sellers are covered. Micro taxpayers are exempt.')])
+    + GAP + p('A yes to any of them means the question is no longer if, but how your invoices will come out of your system.', 10, 15, 24, INK)
+    + offer_line() + button(CTA, BOOK)
+    + note('15 minutes, online, at no charge. Your accountant or RDO confirms coverage; we never decide that for you.')
+    + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 02 myths
+E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
+    seg=SEG_C, send='Tue 15 Dec, 10:00 (C)', layout='card', strip=True,
+    angle='Myth-busting: four costly assumptions', video='30 sec reel "A PDF is not an e-invoice" (myth vs fact cards)',
+    subject='Stop treating PDF invoices as e-invoices',
+    pre='Four assumptions finance teams make about the 31 December BIR e&#8209;invoicing deadline, and the facts behind each. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='Four myths, four facts',
+    h1=f'A PDF invoice is {hl("not an e&#8209;invoice")}',
+    body=lambda: hi()
+    + hook('Every week someone tells us &ldquo;we already send PDF invoices, so we are fine.&rdquo; Usually they are not, and they find out late.')
+    + p('Here are the four assumptions we hear most, next to what the rules actually say:', 20, 16, 26)
+    + K.compare(['What people assume', 'What the rules say'], [
+        ('Myth 1', 'A PDF made in Word or Excel counts.', 'An e&#8209;invoice is generated by the system, numbered in its branch series and locked once posted.'),
+        ('Myth 2', 'Our software already sends invoices to the BIR.', 'Invoices reach the EIS through an e&#8209;invoicing service provider you choose (RMC 110&#8209;2026). Check before you assume.'),
+        ('Myth 3', 'Small businesses are all exempt.', 'Micro taxpayers are exempt. CAS and CBA users, large taxpayers and e&#8209;commerce sellers are covered.'),
+        ('Myth 4', 'It can wait until January.', f'The deadline is 31 December 2026 ({LAW}).')])
+    + GAP + offer_line('If myth 1 sounded familiar, that is where our')
+    + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 03 outputs
+E['03-technext-email-cas-reports-from-one-setup'] = dict(
+    seg=SEG_A, send='Wed 16 Dec, 10:00 (A)', layout='card', strip=True,
+    angle='Show the result: the reports they get', video='60 to 90 sec screen walk: invoice posted, then books, 2307, SLSP, SAWT printed (sample data)',
+    subject='See every BIR report your CAS should print',
+    pre='Books, 2307, SLSP and SAWT, from one set&#8209;up and the same records your invoices come from. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='What your finance team gets',
+    h1=f'One set&#8209;up. {hl("Every BIR report")} your accountant asks for.',
+    body=lambda: hi()
+    + hook('Month&#8209;end should not mean rebuilding BIR reports in spreadsheets. With a proper CAS, they print from the records you already keep.')
+    + p('Part of your BIR CAS set&#8209;up: books, 2307, SLSP, SAWT. This is what your finance team works from:', 20, 16, 26)
+    + K.window('BIR reports', [('Books of accounts', 'From the system', 'ok'), ('BIR Form 2307', 'From the system', 'ok'),
+                               ('SLSP, sales and purchases', 'From the system', 'ok'), ('SAWT', 'From the system', 'ok'),
+                               ('Audit trail', 'Who, what, when', 'blue')])
+    + GAP + p('Same invoice, same numbers, every report. No copying between files, and fewer questions from your auditor.', 18, 15, 24)
+    + offer_line('Our') + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 04 keep software
+E['04-technext-email-keep-your-current-software'] = dict(
+    seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
+    angle='Remove the fear: no system swap', video=None,
+    subject='Keep your current software and still set up your BIR CAS',
+    pre='No system swap and no December retraining. Our 5 Days* BIR CAS Set&#8209;Up connects to the POS or accounting software your team already uses.',
+    eyebrow='No system swap',
+    h1=f'Your team keeps its {hl("current software")}',
+    body=lambda: hi()
+    + hook('The worry we hear most from finance teams: &ldquo;We cannot retrain everyone right now.&rdquo; You do not have to.')
+    + p('Here is the difference between swapping your whole system and what we actually do:', 20, 16, 26)
+    + K.compare(['Swapping your whole system', f'Our {OFFER}'], [
+        ('Your POS and accounting software', 'Replaced', 'Stays. We connect to it.'),
+        ('Your team', 'Learns a new system', 'Keeps working the way it does today'),
+        ('Time to start', 'A long project plan', 'As quick as 5 Days*, once your data is ready'),
+        ('Who sets the scope', 'The vendor', 'You, after 15 minutes with our BIR Compliance Expert')])
+    + GAP + p('We recommend what fits and say why. If you need less than you expected, we will tell you.', 22, 15, 24, INK)
+    + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 05 how it works
+E['05-technext-email-what-happens-after-you-book'] = dict(
+    seg=SEG_A, send='Fri 18 Dec, 10:00 (A)', layout='card', strip=True,
+    angle='Lower the barrier: the next step is small', video='45 sec "How it works" with Nexi (book, plan, set-up; no day-by-day)',
+    subject='Book 15 minutes and leave with your BIR CAS plan',
+    pre='Exactly what happens after you book: one short talk, a plan in plain terms, then your 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='How it works',
+    h1=f'What happens {hl("after you book")}',
+    body=lambda: hi()
+    + hook('Booking a call with a vendor usually means an hour of slides. Ours is 15 minutes, and you leave with a plan.')
+    + steps([('A 15&#8209;minute talk', 'Online, with our BIR Compliance Expert. We ask how you invoice and keep your books today.'),
+             ('Your plan, in plain terms', 'What the set&#8209;up covers, what we need from you, and what stays with your accountant.'),
+             ('Your set&#8209;up, as quick as 5 Days*', 'We set up the system with you and connect it to the software you already use.')])
+    + '<div style="height:28px;line-height:28px;font-size:0;">&nbsp;</div>'
+    + h2('Clear on who does what', 16) + split(D.WE_A2, D.YOU)
+    + GAP + button(CTA, BOOK) + note('Pick a slot this week, Monday to Saturday. Prefer a phone call? Reply with your mobile number and a good time.')
+    + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 06 data clean-up
+E['06-technext-email-clean-six-records'] = dict(
+    seg=SEG_C, send='Thu 17 Dec, 10:00 (C)', layout='card', strip=True,
+    angle='Useful work they can do today, with or without us', video=None,
+    subject='Clean these 6 records before 31 December',
+    pre='The fastest set&#8209;ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='For your finance team',
+    h1=f'Six records to {hl("clean this week")}',
+    body=lambda: hi()
+    + hook('The set&#8209;ups that run fastest all have one thing in common: the data was clean before anyone touched the system.')
+    + p('You can sort these six this week, whether you work with us or not:', 20, 16, 26)
+    + steps([('Customer TINs and registered names', 'Each customer matched to the name and TIN on their BIR registration.'),
+             ('Customer addresses', 'Complete registered business addresses for every customer you invoice.'),
+             ('Invoice series per branch', 'One series per branch, no gaps, no manual numbering.'),
+             ('Chart of accounts', 'Only the accounts you actually use, with VAT accounts clearly set.'),
+             ('Opening balances', 'Reconciled to your last closed month.'),
+             ('Products and services', 'Each item with the right VAT treatment: 12%, zero&#8209;rated or exempt.')])
+    + GAP + p(f'Clean data is what makes &ldquo;as quick as 5 Days*&rdquo; possible, and it is the first thing we check together in our <b style="color:{INK};">{OFFER}</b>.', 22, 15, 24)
+    + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 07 provider questions
+E['07-technext-email-einvoicing-provider-questions'] = dict(
+    seg=SEG_A, send='Spare (A or C, December)', layout='card', strip=True,
+    angle='Buyer guide: protect them from a bad provider', video=None,
+    subject='Ask these 6 questions before you pick an e-invoicing provider',
+    pre='Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='Before you sign',
+    h1=f'Six questions for {hl("any e&#8209;invoicing provider")}',
+    body=lambda: hi()
+    + hook('Under RMC 110&#8209;2026, your invoices reach the BIR&rsquo;s EIS through an e&#8209;invoicing service provider. Choose badly and you will feel it every month.')
+    + p('Before you sign with one, ask:', 20, 16, 26)
+    + steps([('Are you accredited under RMC 110&#8209;2026?', 'Ask for the proof, not a logo.'),
+             ('Which systems do you connect to?', 'If yours is not on the list, the connection is a separate project.'),
+             ('Who fixes a rejected invoice?', 'Find out who reads the error and who corrects the record.'),
+             ('How are you priced?', 'Per invoice, per month or per branch. Get it in writing.'),
+             ('Where is our data stored, and for how long?', 'Your invoices are tax records. Know where they live.'),
+             ('Who answers in the last week of December?', 'Support matters most when everyone sends at once.')])
+    + GAP + p(f'One thing comes before any provider: your system has to generate, number and lock each invoice. That is what our <b style="color:{INK};">{OFFER}</b> covers, as quick as 5 Days*.', 14, 15, 24)
+    + p('The system has no built&#8209;in EIS connection, and TechNext does not provide one. If you are covered, we assess the provider options with you and quote any connection separately.', 22, 14, 22, MUTED)
+    + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 08 owner brief
+E['08-technext-email-owner-four-questions'] = dict(
+    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, after review)', layout='card', strip=True,
+    angle='Business owner brief: forwardable to the accountant', video=None,
+    subject='Ask your accountant these 4 questions this week',
+    pre='A two&#8209;minute brief for business owners on the 31 December BIR e&#8209;invoicing deadline. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='For business owners',
+    h1=f'Four questions to {hl("ask your accountant")}',
+    body=lambda: hi()
+    + hook('You do not need to learn the BIR rules. You need four clear answers from the person who keeps your books.')
+    + steps([('Are we covered by the 31 December e&#8209;invoicing rule?', 'If yes, as which group: CAS or CBA user, large taxpayer or online seller.'),
+             ('Can our system issue invoices on its own?', 'Numbered in series per branch and locked once posted. A PDF from a word processor does not count.'),
+             ('Is our CAS or CBA registration current?', 'Does it match the system we actually use today, branches included?'),
+             ('What do you need from me to finish this?', 'A budget, the data or a decision. Get it on one page.')])
+    + GAP + p('Two or more answers came back &ldquo;not sure&rdquo;? Forward this email to your accountant and book 15 minutes with us together.', 14, 15, 24, INK)
+    + offer_line('That is what our') + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 09 CAS or CBA
+E['09-technext-email-cas-or-cba'] = dict(
+    seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
+    angle='Education: register the right thing', video='60 sec "CAS or CBA?" explainer (two-column compare)',
+    subject='Find out if you need a CAS or a CBA',
+    pre='Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='CAS or CBA',
+    h1=f'{hl("CAS")} or {hl("CBA")}, know which one is yours',
+    body=lambda: hi()
+    + hook('Half the questions we get start with &ldquo;do we need a CAS or a CBA?&rdquo; The answer depends on one thing: what your system does.')
+    + K.compare(['CBA', 'CAS'], [
+        ('What it is', 'Computerised books of accounts', 'A computerised accounting system: your books plus the invoices it issues'),
+        ('Fits when', 'Your books are on a computer but invoices are issued another way', 'One system issues your invoices and keeps your books'),
+        ('Where you register', 'Your RDO', 'Your RDO'),
+        ('E&#8209;invoicing rule', 'CBA users are covered', 'CAS users are covered')])
+    + GAP + p('Your accountant or RDO confirms which one applies to you. If the answer is CAS, the system has to be set up before you can print your samples.', 14, 15, 24)
+    + offer_line('That is what our') + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 10 proof / how we work
+E['10-technext-email-how-we-work'] = dict(
+    seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
+    angle='Trust: who they will work with', video='30 sec team intro: BIR Compliance Experts, Taguig City office (no names)',
+    subject='Meet the BIR Compliance Experts behind your set-up',
+    pre='Who you will actually work with, how we work, and what 142 delivered projects taught us. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='How we work',
+    h1=f'We {hl("advise first")}, then deliver the whole solution',
+    body=lambda: hi()
+    + hook('Many people who contact us have been burnt once already: a vendor who sold first and asked questions later. We work the other way round.')
+    + steps([('Listen', 'We start with how your finance team works today, not with a product demo.'),
+             ('Advise', 'We recommend what fits, and say why.'),
+             ('Implement', 'Our own BIR Compliance Experts in Taguig City set it up with you, as quick as 5 Days*.'),
+             ('Stay', 'We are still here after the set&#8209;up, for the questions that come up at month&#8209;end.')])
+    + GAP + stats() + GAP
+    + offer_line('Our') + button(CTA, BOOK) + note('Ask us for a walkthrough of similar projects on the call.') + sign(D.SIGN_TEAM),
+)
+
+# ---------------------------------------------------------------- 11 reply 1-2-3 (letter)
+E['11-technext-email-reply-1-2-3'] = dict(
+    seg='C + D (213)', send='Mon 21 Dec, 09:00 (C, D)', layout='letter', strip=False,
+    angle='Re-engage: one-number reply, easy exit', video=None,
+    subject='Reply with 1, 2 or 3',
+    pre='One number tells us what you need before the 31 December BIR e&#8209;invoicing deadline. 5 Days* BIR CAS Set&#8209;Up.',
+    body=lambda: hi()
+    + p('You contacted TechNext a while ago, and we never closed the loop. Rather than guess what you need, I will let you choose. Reply with one number:', 18, 16, 26, INK)
+    + numbered([('1', f'Talk to our BIR Compliance Expert this week about the {OFFER}. I will send you two time slots.'),
+                ('2', 'Not yet, but keep me posted. One useful note a month, nothing more.'),
+                ('3', 'Not for us. I will close your file and you will not hear from us again.')])
+    + p(f'Or skip the reply and <a class="lnk" href="{BOOK}" style="color:{BLUE};font-weight:700;">pick a time yourself&nbsp;&rarr;</a>', 14, 16, 26)
+    + p(f'For context: the BIR e&#8209;invoicing (EIS) deadline is {DEC31}, and our set&#8209;up runs as quick as 5 Days* once your data is ready.', 0)
+    + sign(D.SIGN_JERIC),
+)
+
+# ---------------------------------------------------------------- 12 before the holidays (letter)
+E['12-technext-email-book-before-the-holidays'] = dict(
+    seg=SEG_A, send='Tue 22 Dec, 09:00 (A, not booked)', layout='letter', strip=False,
+    angle='Urgency: the holidays shrink December', video=None,
+    subject='Book now before the holidays close your December',
+    pre='Christmas and New Year take a big bite out of the last weeks before the 31 December deadline. 5 Days* BIR CAS Set&#8209;Up.',
+    body=lambda: hi()
+    + p(f'Short one. The BIR e&#8209;invoicing (EIS) deadline is {DEC31}, and between Christmas and the New Year holidays, December has very few full working days left.', 14, 16, 26, INK)
+    + p(f'If your set&#8209;up is still open, the time to book is this week, not on the 28th. Our {OFFER} can start right after a 15&#8209;minute talk, and your current system stays.')
+    + p(f'<a class="lnk" href="{BOOK}" style="color:{BLUE};font-weight:700;">{CTA}&nbsp;&rarr;</a>', 14, 16, 26)
+    + p('Or reply with your mobile number and a good time, and I will set it up for you.')
+    + p('Already sorted? Reply &ldquo;sorted&rdquo; and I will stop the reminders.', 0)
+    + sign(D.SIGN_JERIC),
+)
+
+# ---------------------------------------------------------------- 13 new year (evergreen)
+E['13-technext-email-start-2027-clean-books'] = dict(
+    seg='A + C (115)', send='Tue 5 Jan, 10:00 (A, C)', layout='card', strip=False,
+    angle='Fresh start: January is the cleanest moment', video=None,
+    subject='Start 2027 on a clean BIR CAS',
+    pre='New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='New year, new books',
+    h1=f'Start 2027 with {hl("clean books")}',
+    body=lambda: hi()
+    + hook('January is the one month your books start fresh. It is the cleanest moment to bring your invoices and books onto one system.')
+    + K.checks(['Invoices issued from the system, in series, per branch',
+                'Books, 2307, SLSP and SAWT printed from the same records',
+                'Your current POS or accounting software connected, not replaced',
+                'Your CAS or CBA registration matched to the system you actually use'], bg=BLUE05, title='What a clean start looks like')
+    + GAP + offer_line('That is what our') + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
+)
+
+STRIP = re.compile(r'<tr><td class="pad" bgcolor="[^"]+" style="[^"]*">\s*<span[^>]*>BIR EIS deadline</span>.*?</td></tr>', re.S)
+
+
+def build(slug, d):
+    h = D.build(slug, d)
+    if d['layout'] == 'card' and not d['strip']:
+        h, n = STRIP.subn('', h)
+        assert n == 1, slug
+    return h
+
+
+def text(d):
+    t = D.text(d)
+    if not d['strip']:
+        t = t.replace('BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026\n\n', '')
+    return t
+
+
+def hub(items):
+    sched = ''.join(f'<tr><td>{html.escape(K.plain(d["send"]))}</td><td><a href="#{s}">{s[:2]}</a></td><td>{html.escape(K.plain(d["subject"]))}</td>'
+                    f'<td>{d["seg"]}</td><td>{html.escape(d["angle"])}</td><td>{"Yes: " + html.escape(d["video"]) if d["video"] else "-"}</td></tr>' for s, d in items)
+    cards = ''.join(f'''<section class="card" id="{s}"><div class="meta"><span class="seg">{d["seg"]}</span><span class="when">{d["send"]}</span><span class="ang">{html.escape(d["angle"])}</span></div>
+<h2>{s[:2]} &middot; {html.escape(K.plain(d["subject"]))}</h2><p class="pre"><b>Preheader:</b> {html.escape(K.plain(d["pre"]))}</p>
+{f'<p class="vid">Video slot (optional): {html.escape(d["video"])}</p>' if d["video"] else ''}
+<div class="frames"><iframe src="preview/{s}.html" title="{s} desktop" class="d" loading="lazy"></iframe><iframe src="preview/{s}.html" title="{s} mobile" class="m" loading="lazy"></iframe></div>
+<p class="files"><a href="{s}.html">Odoo HTML</a> &middot; <a href="../../text/dec09-all-leads/{s}.txt">Plain text</a></p></section>''' for s, d in items)
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Email marketing to all leads, Dec 2026</title>
+<style>:root{{--ink:#1F1F3D;--body:#4C4C63;--muted:#8888A0;--line:#E7E4E9;--blue:#3167CA;--bg:#F3F5FA}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}}
+header,main{{max-width:1180px;margin:0 auto;padding:24px 16px 8px}}h1{{font:800 28px/1.2 'Plus Jakarta Sans',Arial,sans-serif;margin:0 0 8px}}
+header p{{color:var(--body);margin:0 0 6px;max-width:860px}}
+.tbl{{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin:14px 0}}
+.tbl th,.tbl td{{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}.tbl th{{background:#EAF0FB;color:#1E4691}}
+.card{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}}
+.meta{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}}.meta span{{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}}
+.seg{{background:#EAF0FB;color:#1E4691}}.when{{background:#FDF6E9;color:#A96B00}}.ang{{background:#EAF7EF;color:#1D7A46}}
+.card h2{{font:800 20px/1.3 'Plus Jakarta Sans',Arial,sans-serif;margin:0 0 4px}}.pre{{color:var(--body);font-size:13px;margin:0 0 8px}}
+.vid{{font-size:13px;color:#A96B00;margin:0 0 12px}}.frames{{display:flex;gap:16px;align-items:flex-start}}
+iframe{{border:1px solid var(--line);border-radius:12px;background:#F3F5FA}}.d{{width:700px;height:900px;flex:none}}.m{{width:375px;height:900px;flex:none}}
+.files a{{color:var(--blue);font-weight:600}}@media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
+<header><h1>Email marketing to all CRM leads, December 2026</h1>
+<p>13 templates, drafts only, nothing sent or loaded into Odoo. Audience: 297 unique emails in technext.odoo.com CRM after removing spam, likely junk, the 2 Nov spam burst, the October F&amp;B research list, internal and test addresses (read&#8209;only count, 9 Dec).</p>
+<p>Excluded from mass email: hot pipeline (Solution Mapping, Proposal, Negotiation, 21) = Jeric 1:1 only; Closed Won (2). Segment D (Not a prospect, 159) needs a chatter check before any send. The name field shows as &ldquo;Maria&rdquo; in previews.</p>
+<p>Offer in every email: {OFFER}. Hook: BIR EIS (E&#8209;invoicing) deadline, 31 Dec 2026. CTA: {CTA}.</p></header>
+<main><table class="tbl"><tr><th>Proposed send (PHT)</th><th>#</th><th>Subject</th><th>Segment</th><th>Value hook</th><th>Video?</th></tr>{sched}</table>
+{cards}</main></body></html>
+'''
+
+
+if __name__ == '__main__':
+    for d_ in (OUT_P, OUT_T):
+        d_.mkdir(parents=True, exist_ok=True)
+    bad = 0
+    for slug, d in E.items():
+        h, t = build(slug, d), text(d)
+        (HERE / f'{slug}.html').write_text(h, encoding='utf-8', newline='\n')
+        (OUT_P / f'{slug}.html').write_text(D.preview(h), encoding='utf-8', newline='\n')
+        (OUT_T / f'{slug}.txt').write_text(t, encoding='utf-8', newline='\n')
+        vis = K.plain(re.sub(r'(?s)<style.*?</style>|<!--.*?-->', '', D.preview(h)))
+        for pat in D.BANNED:
+            for m in re.finditer(pat, vis + ' ' + K.plain(d['subject']) + ' ' + K.plain(d['pre']), re.I):
+                bad += 1; print(f'  BANNED {slug}: {pat!r} -> ...{vis[max(0, m.start() - 50):m.end() + 50]}...')
+        if re.search(r'[:?]', K.plain(d['subject'])): bad += 1; print(f'  SUBJECT colon/question {slug}')
+        n5 = vis.count('5 Days*')
+        if n5 < 2 or '5 Days*' not in K.plain(d['pre']): bad += 1; print(f'  LOW 5 DAYS* {slug}: {n5}')
+        if D.FIRST not in h: bad += 1; print(f'  NO NAME FIELD {slug}')
+        if '/unsubscribe_from_list' not in h: bad += 1; print(f'  NO UNSUB {slug}')
+        if ('31 Dec' in K.plain(re.sub(r'(?s)<style.*?</style>', '', h))) and not d['strip'] and slug.startswith(('04', '09', '10', '13')): bad += 1; print(f'  DEADLINE IN EVERGREEN {slug}')
+        print(f'{slug}: {len(h.encode()) // 1024} KB, 5 Days* x{n5}, words {len(vis.split())}, subj {len(K.plain(d["subject"]))}c | {K.plain(d["subject"])}')
+    (HERE / 'index.html').write_text(hub(list(E.items())), encoding='utf-8', newline='\n')
+    print('issues:', bad)
