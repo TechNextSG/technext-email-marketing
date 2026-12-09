@@ -121,6 +121,16 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .tl li{position:relative;padding:0 0 12px 16px;font-size:13.5px;line-height:1.45}
 .tl li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
 .tl b{display:block;font:700 13.5px/1.3 var(--head);color:var(--ink)}
+.master{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.master h2{font-size:22px;margin-bottom:6px}.master .sub{margin-bottom:16px}
+.mt-wrap{overflow-x:auto}.mt{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px}
+.mt th{text-align:left;font:700 12px/1.3 var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:2px solid var(--line)}
+.mt td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.mt td small{color:var(--muted)}.mt .num{font:800 15px/1.2 var(--head);color:var(--blue)}
+.mt tr.off td{background:#F4F5F8;color:var(--muted);font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.mcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}.mcard h3{font-size:16px;margin:0 0 10px}
+.mcard ul{margin:0;padding-left:18px}.mcard li{font-size:13.5px;line-height:1.5;margin-bottom:8px}.mcard .note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 /* bottom panels */
 .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 .panel{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
@@ -140,7 +150,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
   .stage .num{left:-8px;top:-10px}
   .w92,.w84{max-width:100%}
   .removed{grid-template-columns:1fr 1fr}
-  .segs,.outs,.after,.panels,.why,.runbook{grid-template-columns:1fr}
+  .segs,.outs,.after,.panels,.why,.runbook,.mgrid{grid-template-columns:1fr}
   .big strong{font-size:36px}
 }
 @media print{body{background:#fff}.page{max-width:none}.card,.panel,.hero{break-inside:avoid}}
@@ -317,6 +327,49 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
   </div>
 
 
+
+  <section class="master">
+    <div class="eyebrow">Everything, in order</div>
+    <h2>The master send plan</h2>
+    <p class="sub">16 sends, 13 different emails. Each lead gets a different email every time: A gets 5 in December and 4 in January, C gets 5 and 3, D gets 3. Every send is its own Odoo mailing in the campaign &ldquo;All Leads Dec 2026&rdquo;. Counts say &ldquo;up to&rdquo; because anyone who books, replies or unsubscribes drops out before the next send.</p>
+    <div class="mt-wrap"><table class="mt">
+      <tr><th>When (Manila)</th><th>#</th><th>Email</th><th>Group</th><th>People</th><th>Odoo</th><th>Status</th></tr>
+      <tr><td><b>Thu 10 Dec</b><br><small>06:00</small></td><td class="num">01</td><td>Check if BIR e&#8209;invoicing covers your business</td><td>A + C</td><td>47</td><td>#7</td><td><span class="pill ok">Scheduled</span></td></tr><tr><td><b>Fri 11 Dec</b><br><small>10:00</small></td><td class="num">01</td><td>Check if BIR e&#8209;invoicing covers your business</td><td>D</td><td>17</td><td>#20</td><td><span class="pill ok">Scheduled</span></td></tr><tr><td><b>Mon 14 Dec</b><br><small>10:00</small></td><td class="num">03</td><td>Every BIR report from one BIR CAS set&#8209;up</td><td>A</td><td>up to 28</td><td>#9</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Mon 14 Dec</b><br><small>10:00</small></td><td class="num">02</td><td>Your PDF invoice is not a BIR e&#8209;invoice</td><td>C</td><td>up to 19</td><td>#8</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Tue 15 Dec</b><br><small>10:00</small></td><td class="num">08</td><td>Four e&#8209;invoicing questions for your accountant</td><td>D</td><td>up to 17</td><td>#14</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Wed 16 Dec</b><br><small>10:00</small></td><td class="num">05</td><td>Book 15 minutes, leave with your BIR CAS plan</td><td>A</td><td>up to 28</td><td>#11</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Wed 16 Dec</b><br><small>10:00</small></td><td class="num">06</td><td>Six records to clean before your BIR CAS set&#8209;up</td><td>C</td><td>up to 19</td><td>#12</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Fri 18 Dec</b><br><small>10:00</small></td><td class="num">07</td><td>Six questions before you pick an e&#8209;invoicing provider</td><td>A</td><td>up to 28</td><td>#13</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Fri 18 Dec</b><br><small>10:00</small></td><td class="num">10</td><td>BIR Compliance Experts who advise first, then set up</td><td>C</td><td>up to 19</td><td>#16</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Mon 21 Dec</b><br><small>09:00</small></td><td class="num">11</td><td>Reply with 1, 2 or 3 (letter from Jeric)</td><td>C + D</td><td>up to 36</td><td>#17</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Tue 22 Dec</b><br><small>09:00</small></td><td class="num">12</td><td>Book now before the holidays close your December (letter from Jeric)</td><td>A, not booked</td><td>up to 28</td><td>#18</td><td><span class="pill wait">Needs your go</span></td></tr><tr class="off"><td>24 Dec &ndash; 4 Jan</td><td colspan="6">No sends: Christmas and New Year</td></tr><tr><td><b>Tue 5 Jan</b><br><small>10:00</small></td><td class="num">13</td><td>Start 2027 on one BIR CAS, with clean books</td><td>A + C</td><td>up to 47</td><td>#19</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Tue 12 Jan</b><br><small>10:00</small></td><td class="num">09</td><td>BIR CAS or CBA, know which is yours</td><td>A + C</td><td>up to 47</td><td>#15</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Tue 19 Jan</b><br><small>10:00</small></td><td class="num">04</td><td>Set up BIR CAS and keep your current software</td><td>A + C</td><td>up to 47</td><td>#10</td><td><span class="pill wait">Needs your go</span></td></tr><tr><td><b>Tue 26 Jan</b><br><small>10:00</small></td><td class="num">10</td><td>BIR Compliance Experts who advise first, then set up</td><td>A</td><td>up to 28</td><td>copy of #16</td><td><span class="pill wait">Needs your go</span></td></tr>
+    </table></div>
+    <div class="mgrid">
+      <div class="mcard">
+        <h3>Who drops out, and when</h3>
+        <ul>
+          <li><b>Books a call</b> on /appointment/2: out of every later email. Jeric takes over.</li>
+          <li><b>Replies</b> to any email: out of the drip. Jeric answers within one working day.</li>
+          <li><b>Unsubscribes</b>: Odoo stops them at once, for every TechNext mailing.</li>
+          <li><b>Bounces</b>: removed and the lead is flagged for a correct address.</li>
+          <li><b>Replies &ldquo;3&rdquo;</b> to email 11: file closed, nothing more. <b>&ldquo;2&rdquo;</b>: one note a month after the drip. <b>&ldquo;1&rdquo;</b>: Jeric sends two time slots the same day.</li>
+          <li><b>Moves to a hot stage or Won</b>: out. Jeric one&#8209;to&#8209;one.</li>
+        </ul>
+      </div>
+      <div class="mcard">
+        <h3>Our routine around every send</h3>
+        <ul>
+          <li><b>Day before:</b> list filtered again, loaded with archived leads included, count matched, test sent to hello@. You get one message: email, group, count, time.</li>
+          <li><b>Your go:</b> we schedule it. No go, no send.</li>
+          <li><b>3 hours after:</b> sent, delivered and bounced checked in Odoo. Over 5% bounced: the plan pauses.</li>
+          <li><b>Every day, 17:00:</b> replies in hello@ forwarded to Jeric; bookings and unsubscribes taken off the next list.</li>
+          <li><b>Every Friday:</b> one table for you: sent, opened, clicked, replied, booked and unsubscribed, per email.</li>
+        </ul>
+      </div>
+      <div class="mcard">
+        <h3>What good looks like by 31 December</h3>
+        <ul>
+          <li><b>Delivery:</b> under 2% bounced, nothing in Spam on our tests.</li>
+          <li><b>Interest:</b> about a third of each list opens; a few people per send click the button.</li>
+          <li><b>Result:</b> 3 to 5 booked calls from the 64 leads, each followed up by Jeric within a day.</li>
+          <li><b>Health:</b> unsubscribes stay under 2% per send. Above that, we slow down and review the group.</li>
+        </ul>
+        <p class="note">Targets to steer by, not promises. We report the real numbers every Friday.</p>
+      </div>
+    </div>
+  </section>
   <section class="runbook">
     <div class="rb-col">
       <div class="eyebrow">Before every send</div>
