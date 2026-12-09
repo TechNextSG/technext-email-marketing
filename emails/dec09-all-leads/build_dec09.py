@@ -61,12 +61,13 @@ E = {}
 
 # ---------------------------------------------------------------- 01 coverage
 E['01-technext-email-eis-coverage-check'] = dict(
-    seg=SEG_ALL, send='Mon 14 Dec, 10:00 (A, C, D)', layout='card', strip=True,
+    seg=SEG_ALL, send='Mon 14 Dec, 10:00 (A, C, D)', layout='card', strip=False,
     angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
     subject='Check if the 31 December e-invoicing rule covers you',
     pre='Three questions decide it. Run them with your accountant in five minutes, then see where our 5 Days* BIR CAS Set&#8209;Up fits.',
-    eyebrow='Check before 31 December',
-    h1=f'Three questions decide if {hl("e&#8209;invoicing")} applies to you',
+    eyebrow='BIR e&#8209;invoicing check',
+    h1=f'Is your business covered by {hl("BIR e&#8209;invoicing")}?',
+    sub='Three questions settle it, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('Most businesses we speak to are still not sure if the BIR e&#8209;invoicing rule covers them. Not knowing costs more time than the answer does.')
     + p(f'The deadline is {DEC31}, under {LAW}. Three questions settle it:', 22, 16, 26)
@@ -81,12 +82,13 @@ E['01-technext-email-eis-coverage-check'] = dict(
 
 # ---------------------------------------------------------------- 02 myths
 E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
-    seg=SEG_C, send='Tue 15 Dec, 10:00 (C)', layout='card', strip=True,
+    seg=SEG_C, send='Tue 15 Dec, 10:00 (C)', layout='card', strip=False,
     angle='Myth-busting: four costly assumptions', video='30 sec reel "A PDF is not an e-invoice" (myth vs fact cards)',
     subject='Stop treating PDF invoices as e-invoices',
     pre='Four assumptions finance teams make about the 31 December BIR e&#8209;invoicing deadline, and the facts behind each. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='Four myths, four facts',
-    h1=f'A PDF invoice is {hl("not an e&#8209;invoice")}',
+    h1=f'Your PDF invoice is {hl("not a BIR e&#8209;invoice")}',
+    sub='What your system has to do before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('Every week someone tells us &ldquo;we already send PDF invoices, so we are fine.&rdquo; Usually they are not, and they find out late.')
     + p('Here are the four assumptions we hear most, next to what the rules actually say:', 20, 16, 26)
@@ -106,7 +108,7 @@ E['03-technext-email-cas-reports-from-one-setup'] = dict(
     subject='See every BIR report your CAS should print',
     pre='Books, 2307, SLSP and SAWT, from one set&#8209;up and the same records your invoices come from. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='What your finance team gets',
-    h1=f'One set&#8209;up. {hl("Every BIR report")} your accountant asks for.',
+    h1=f'{hl("One BIR CAS set&#8209;up")}, every report your accountant asks for',
     body=lambda: hi()
     + hook('Month&#8209;end should not mean rebuilding BIR reports in spreadsheets. With a proper CAS, they print from the records you already keep.')
     + p('Part of your BIR CAS set&#8209;up: books, 2307, SLSP, SAWT. This is what your finance team works from:', 20, 16, 26)
@@ -124,7 +126,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
     subject='Keep your current software and still set up your BIR CAS',
     pre='No system swap and no December retraining. Our 5 Days* BIR CAS Set&#8209;Up connects to the POS or accounting software your team already uses.',
     eyebrow='No system swap',
-    h1=f'Your team keeps its {hl("current software")}',
+    h1=f'Set up {hl("BIR CAS")} and keep your current software',
     body=lambda: hi()
     + hook('The worry we hear most from finance teams: &ldquo;We cannot retrain everyone right now.&rdquo; You do not have to.')
     + p('Here is the difference between swapping your whole system and what we actually do:', 20, 16, 26)
@@ -144,7 +146,7 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
     subject='Book 15 minutes and leave with your BIR CAS plan',
     pre='Exactly what happens after you book: one short talk, a plan in plain terms, then your 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='How it works',
-    h1=f'What happens {hl("after you book")}',
+    h1=f'Book 15 minutes, leave with your {hl("BIR CAS plan")}',
     body=lambda: hi()
     + hook('Booking a call with a vendor usually means an hour of slides. Ours is 15 minutes, and you leave with a plan.')
     + steps([('A 15&#8209;minute talk', 'Online, with our BIR Compliance Expert. We ask how you invoice and keep your books today.'),
@@ -158,12 +160,13 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
 
 # ---------------------------------------------------------------- 06 data clean-up
 E['06-technext-email-clean-six-records'] = dict(
-    seg=SEG_C, send='Thu 17 Dec, 10:00 (C)', layout='card', strip=True,
+    seg=SEG_C, send='Thu 17 Dec, 10:00 (C)', layout='card', strip=False,
     angle='Useful work they can do today, with or without us', video=None,
     subject='Clean these 6 records before 31 December',
     pre='The fastest set&#8209;ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For your finance team',
-    h1=f'Six records to {hl("clean this week")}',
+    h1=f'Six records to clean before your {hl("BIR CAS set&#8209;up")}',
+    sub='Sort them this week, ahead of the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('The set&#8209;ups that run fastest all have one thing in common: the data was clean before anyone touched the system.')
     + p('You can sort these six this week, whether you work with us or not:', 20, 16, 26)
@@ -179,12 +182,13 @@ E['06-technext-email-clean-six-records'] = dict(
 
 # ---------------------------------------------------------------- 07 provider questions
 E['07-technext-email-einvoicing-provider-questions'] = dict(
-    seg=SEG_A, send='Spare (A or C, December)', layout='card', strip=True,
+    seg=SEG_A, send='Spare (A or C, December)', layout='card', strip=False,
     angle='Buyer guide: protect them from a bad provider', video=None,
     subject='Ask these 6 questions before you pick an e-invoicing provider',
     pre='Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='Before you sign',
-    h1=f'Six questions for {hl("any e&#8209;invoicing provider")}',
+    h1=f'Six questions before you pick an {hl("e&#8209;invoicing provider")}',
+    sub='Ask them before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('Under RMC 110&#8209;2026, your invoices reach the BIR&rsquo;s EIS through an e&#8209;invoicing service provider. Choose badly and you will feel it every month.')
     + p('Before you sign with one, ask:', 20, 16, 26)
@@ -201,12 +205,13 @@ E['07-technext-email-einvoicing-provider-questions'] = dict(
 
 # ---------------------------------------------------------------- 08 owner brief
 E['08-technext-email-owner-four-questions'] = dict(
-    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, after review)', layout='card', strip=True,
+    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, after review)', layout='card', strip=False,
     angle='Business owner brief: forwardable to the accountant', video=None,
     subject='Ask your accountant these 4 questions this week',
     pre='A two&#8209;minute brief for business owners on the 31 December BIR e&#8209;invoicing deadline. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For business owners',
-    h1=f'Four questions to {hl("ask your accountant")}',
+    h1=f'Four {hl("e&#8209;invoicing")} questions for your accountant',
+    sub='Get the answers this week, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('You do not need to learn the BIR rules. You need four clear answers from the person who keeps your books.')
     + steps([('Are we covered by the 31 December e&#8209;invoicing rule?', 'If yes, as which group: CAS or CBA user, large taxpayer or online seller.'),
@@ -224,7 +229,7 @@ E['09-technext-email-cas-or-cba'] = dict(
     subject='Find out if you need a CAS or a CBA',
     pre='Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='CAS or CBA',
-    h1=f'{hl("CAS")} or {hl("CBA")}, know which one is yours',
+    h1=f'{hl("BIR CAS")} or CBA, find out which one is yours',
     body=lambda: hi()
     + hook('Half the questions we get start with &ldquo;do we need a CAS or a CBA?&rdquo; The answer depends on one thing: what your system does.')
     + K.compare(['CBA', 'CAS'], [
@@ -243,7 +248,7 @@ E['10-technext-email-how-we-work'] = dict(
     subject='Meet the BIR Compliance Experts behind your set-up',
     pre='Who you will actually work with, how we work, and what 142 delivered projects taught us. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='How we work',
-    h1=f'We {hl("advise first")}, then deliver the whole solution',
+    h1=f'{hl("BIR Compliance Experts")} who advise first, then set up',
     body=lambda: hi()
     + hook('Many people who contact us have been burnt once already: a vendor who sold first and asked questions later. We work the other way round.')
     + steps([('Listen', 'We start with how your finance team works today, not with a product demo.'),
@@ -292,7 +297,7 @@ E['13-technext-email-start-2027-clean-books'] = dict(
     subject='Start 2027 on a clean BIR CAS',
     pre='New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='New year, new books',
-    h1=f'Start 2027 with {hl("clean books")}',
+    h1=f'Start 2027 on {hl("one BIR CAS")}, with clean books',
     body=lambda: hi()
     + hook('January is the one month your books start fresh. It is the cleanest moment to bring your invoices and books onto one system.')
     + K.checks(['Invoices issued from the system, in series, per branch',
@@ -313,6 +318,10 @@ def build(slug, d):
                f'style="display:block;width:100%;max-width:640px;height:auto;border:0;outline:none;"></td></tr>\n')
         h = h.replace('</h1>\n</td></tr>\n', '</h1>\n</td></tr>\n' + img, 1)
         assert img in h, slug
+    if d.get('sub'):  # sub-title under the headline: the one place the deadline is mentioned (owner 3 Dec: mention, never highlight)
+        sp = (f'<p class="sub" style="margin:10px 0 0;font-family:Inter,Arial,sans-serif;font-size:16px;line-height:24px;color:#4C4C63;">{d["sub"]}</p>\n')
+        h, n = re.subn(r'</h1>\n</td></tr>\n', lambda m: '</h1>\n' + sp + '</td></tr>\n', h, count=1)
+        assert n == 1, slug
     if d['layout'] == 'card' and not d['strip']:
         h, n = STRIP.subn('', h)
         assert n == 1, slug
@@ -323,6 +332,10 @@ def text(d):
     t = D.text(d)
     if not d['strip']:
         t = t.replace('BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026\n\n', '')
+    if d.get('sub'):
+        u = K.plain(d['h1']).upper() + '\n'
+        assert u in t
+        t = t.replace(u, u + K.plain(d['sub']) + '\n', 1)
     return t
 
 

@@ -1,8 +1,7 @@
 Four assumptions finance teams make about the 31 December BIR e-invoicing deadline, and the facts behind each. 5 Days* BIR CAS Set-Up.
 
-BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
-
-A PDF INVOICE IS NOT AN E-INVOICE
+YOUR PDF INVOICE IS NOT A BIR E-INVOICE
+What your system has to do before the 31 December BIR EIS (E-Invoicing) Deadline.
 
 Hi {first name},
 Every week someone tells us "we already send PDF invoices, so we are fine." Usually they are not, and they find out late.

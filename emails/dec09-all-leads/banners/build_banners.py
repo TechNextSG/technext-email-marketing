@@ -115,27 +115,23 @@ def arrow(x, y, w=40):
             'stroke="#3167CA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-# 01 coverage: three yes/no questions feed one result; Nexi peeks from behind the result, confused ("?")
+# 01 e-invoicing coverage: three yes/no questions feed one result; Nexi peeks in from the left, thinking ("?") like the reader.
+# Deadline mentioned as plain text only (owner 3 Dec: no big 31 DEC props).
 def q(n, t, yes, y, x=26):
     a, b = ('p bl', 'p mu') if yes else ('p mu', 'p bl')
-    return (f'<div class="w" style="left:{x}px;top:{y}px;width:252px;height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;z-index:2">'
+    return (f'<div class="w" style="left:{x}px;top:{y}px;width:254px;height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;z-index:2">'
             f'<span class="h" style="width:24px;height:24px;border-radius:50%;background:#EAF0FB;color:#3167CA;display:flex;align-items:center;justify-content:center;font-size:11px">{n}</span>'
             f'<span style="font:600 11.5px Inter;flex:1">{t}</span><span class="{a}">Yes</span><span class="{b}">No</span></div>')
-B['01-technext-email-eis-coverage-check'] = dict(alt='Coverage check: three yes or no questions and the 31 December 2026 e-invoicing deadline, with Nexi peeking in', html=
-    ghost(150, -30, 230, 120, 'Branches', ('Main office', 'Branch 002'))
-    + '<svg style="position:absolute;left:49px;top:60px;z-index:1" width="4" height="150"><line x1="2" y1="0" x2="2" y2="150" stroke="#B9CDF0" stroke-width="2" stroke-dasharray="3 4"/></svg>'
-    + q(1, 'CAS or CBA user?', True, 38, 18) + q(2, 'Large taxpayer?', False, 116, 34) + q(3, 'Selling online?', False, 194, 50)
-    + arrow(306, 128)
-    + nx('think', 536, 52, 220, -10, 1)
-    + win(348, 30, 226, 222, 'Coverage check',
-          '<div style="padding:14px 14px 0"><div class="k">Result</div><div class="h" style="font-size:24px;margin:4px 0 10px">Covered</div></div>'
-          '<div style="display:flex;gap:12px;padding:0 14px">'
-          '<div style="width:74px;border:1px solid #E7E4E9;border-radius:10px;overflow:hidden;text-align:center;flex:none">'
-          '<div style="background:#D93A30;color:#fff;font:700 9px Inter;letter-spacing:1px;padding:4px 0">DEC 2026</div>'
-          '<div class="h num" style="font-size:30px;line-height:40px">31</div><div style="font:500 8.5px Inter;color:#4C4C63;padding-bottom:6px">Thursday</div></div>'
-          '<div style="font:500 11px/1.45 Inter;color:#4C4C63;padding-top:2px"><b style="color:#1F1F3D">E-invoicing</b><br>CAS or CBA user<br>'
-          '<span class="p am" style="margin-top:8px">Before 31 Dec</span></div></div>', extra=tilt(-14, 2, 'left center') + 'z-index:2;')
-    + mark('q', 600, 16, 34, 14) + mark('q', 622, 50, 20, -10))
+B['01-technext-email-eis-coverage-check'] = dict(alt='E-invoicing check: three yes or no questions lead to the result, covered as a CAS or CBA user, deadline 31 December 2026, with Nexi thinking', html=
+    nx('think', -46, 74, 196, 6, 1)
+    + mark('q', 26, 40, 32, -12) + mark('q', 58, 26, 20, 10)
+    + '<svg style="position:absolute;left:87px;top:60px;z-index:1" width="4" height="150"><line x1="2" y1="0" x2="2" y2="150" stroke="#B9CDF0" stroke-width="2" stroke-dasharray="3 4"/></svg>'
+    + q(1, 'CAS or CBA user?', True, 38, 56) + q(2, 'Large taxpayer?', False, 116, 68) + q(3, 'Selling online?', False, 194, 80)
+    + arrow(340, 128, 34)
+    + win(382, 40, 232, 200, 'E-invoicing check',
+          '<div style="padding:12px 14px 2px"><div class="k">Result</div><div class="h" style="font-size:26px;margin:4px 0 6px">Covered</div></div>'
+          + rows([('Group', 'CAS or CBA user'), ('Deadline', '<span class="num">31 Dec 2026</span>')])
+          + '<div style="padding:10px 12px"><span class="p bl">Set up your system</span></div>', extra=tilt(-14, 2, 'left center') + 'z-index:2;'))
 
 # 02 PDF vs system invoice; Nexi shocked at the fake e-invoice (the mess), peeking from the left behind it
 B['02-technext-email-pdf-is-not-an-einvoice'] = dict(alt='A PDF invoice next to a numbered, posted and locked system invoice, with Nexi shocked at the PDF', html=
@@ -147,30 +143,29 @@ B['02-technext-email-pdf-is-not-an-einvoice'] = dict(alt='A PDF invoice next to 
     '<div style="position:absolute;left:12px;bottom:12px"><span class="p rd">' + ico('x', '#B4321F', 11) + 'Not an e-invoice</span></div></div>'
     + mark('ex', 60, 26, 34, -12) + mark('ex', 82, 18, 26, 6) + mark('sweat', 30, 64, 20)
     + arrow(270, 130)
-    + ghost(470, 196, 200, 120, 'Branch 002', ('SI-0002-000118', 'SI-0002-000119'))
     + win(318, 22, 296, 232, 'Sales invoice', rows([('Invoice no.', '<b class="num" style="color:#1F1F3D">SI-0001-000245</b>'), ('Branch', '001 Makati'),
                                                      ('Customer', 'Mabuhay Foods Inc.'), ('Total', '<span class="num">PHP 56,000.00</span>'), ('VAT 12%', '<span class="num">PHP 6,000.00</span>')])
           + '<div style="display:flex;gap:6px;padding:10px 12px"><span class="p ok">' + ico('check', '#137A4A', 11) + 'Posted</span>'
           '<span class="p bl">' + ico('lock', '#1E4691', 11) + 'Locked</span><span class="p mu">Series per branch</span></div>', extra=tilt(-8, 2, 'right center') + 'z-index:2;'))
 
-# 03 one invoice -> four BIR reports; Nexi celebrates from the right edge (stars)
+# 03 one BIR CAS set-up -> four BIR reports. Source = the month's sales invoices, supplier bills and payments (2307 comes from what
+# you pay suppliers, SAWT from the 2307s your customers give you, so one sales invoice alone cannot feed them). Nexi celebrates (stars).
 def rep(t, x, y):
-    return (f'<div class="w" style="left:{x}px;top:{y}px;width:212px;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;z-index:2">'
-            + ico('doc', '#3167CA', 16) + f'<span style="font:600 11.5px Inter;flex:1">{t}</span><span class="p ok">' + ico('check', '#137A4A', 10) + 'Printed</span></div>')
-B['03-technext-email-cas-reports-from-one-setup'] = dict(alt='One posted invoice feeding the books of accounts, BIR Form 2307, SLSP and SAWT, with Nexi cheering', html=
-    win(22, 62, 208, 160, 'Invoice posted', rows([('SI-0001-000245', ''), ('Mabuhay Foods Inc.', ''), ('Total', '<span class="num">PHP 56,000.00</span>')])
-        + '<div style="padding:9px 12px"><span class="p ok">' + ico('check', '#137A4A', 10) + 'Posted</span></div>', extra=tilt(16, 0, 'left center') + 'z-index:2;')
-    + '<svg style="position:absolute;left:230px;top:0;z-index:1" width="100" height="280" fill="none" stroke="#6FA0F5" stroke-width="1.8">'
-      '<path d="M0 141C46 141 46 45 98 45"/><path d="M0 141C46 141 46 109 98 109"/><path d="M0 141C46 141 46 173 98 173"/><path d="M0 141C46 141 46 237 98 237"/>'
-      '<circle cx="0" cy="141" r="4" fill="#3167CA" stroke="none"/></svg>'
-    + rep('Books of accounts', 328, 22) + rep('BIR Form 2307', 338, 86) + rep('SLSP', 348, 150) + rep('SAWT', 358, 214)
-    + nx('celebrate', 512, 66, 196, -10, 1)
+    return (f'<div class="w" style="left:{x}px;top:{y}px;width:228px;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;z-index:2">'
+            + ico('doc', '#3167CA', 16) + f'<span style="font:600 11.5px Inter;flex:1;white-space:nowrap">{t}</span><span class="p ok">' + ico('check', '#137A4A', 10) + 'Printed</span></div>')
+B['03-technext-email-cas-reports-from-one-setup'] = dict(alt='One BIR CAS set-up: the month of posted sales invoices, supplier bills and payments prints the books of accounts, BIR Form 2307, SLSP and SAWT, with Nexi cheering', html=
+    win(18, 62, 226, 160, 'Posted this month', rows([('Sales invoices', '<span class="num">318</span>'), ('Supplier bills', '<span class="num">96</span>'), ('Payments', '<span class="num">204</span>')])
+        + '<div style="padding:9px 12px"><span class="p ok">' + ico('check', '#137A4A', 10) + 'All posted</span></div>', extra=tilt(16, 0, 'left center') + 'z-index:2;')
+    + '<svg style="position:absolute;left:244px;top:0;z-index:1" width="80" height="280" fill="none" stroke="#6FA0F5" stroke-width="1.8">'
+      '<path d="M2 141C40 141 40 45 78 45"/><path d="M2 141C40 141 40 109 78 109"/><path d="M2 141C40 141 40 173 78 173"/><path d="M2 141C40 141 40 237 78 237"/>'
+      '<circle cx="3" cy="141" r="4" fill="#3167CA" stroke="none"/></svg>'
+    + rep('Books of accounts', 322, 22) + rep('BIR Form 2307', 328, 86) + rep('SLSP', 334, 150) + rep('SAWT', 340, 214)
+    + nx('celebrate', 500, 66, 196, -10, 1)
     + mark('star', 600, 26, 22) + mark('star', 626, 60, 14, 20) + mark('star', 580, 50, 12))
 
 # 04 current software stays, connected; Nexi waves hello from the right
 B['04-technext-email-keep-your-current-software'] = dict(alt='Your current software connected to the BIR CAS set-up, nothing replaced, with Nexi waving', html=
-    ghost(-40, -24, 220, 110, 'POS terminal 2', ('Receipt 000142', 'Receipt 000143'))
-    + win(22, 58, 212, 172, 'Your software', rows([('Receipts today', '<span class="num">142</span>'), ('Cashiers online', '<span class="num">2</span>'),
+    win(22, 58, 212, 172, 'Your software', rows([('Invoices today', '<span class="num">186</span>'), ('Cashiers online', '<span class="num">2</span>'),
                                                    ('Last sync', '<span class="num">10:42</span>')])
           + '<div style="padding:10px 12px"><span class="p mu">Stays as it is</span></div>', extra=tilt(14, 0, 'left center') + 'z-index:2;')
     + '<svg style="position:absolute;left:236px;top:116px;z-index:2" width="112" height="60" fill="none">'
@@ -184,48 +179,53 @@ B['04-technext-email-keep-your-current-software'] = dict(alt='Your current softw
           + '<div style="padding:10px 12px"><span class="p bl">As quick as 5 Days*</span></div>', extra=tilt(-12, 0, 'right center') + 'z-index:2;')
     + mark('star', 606, 30, 16) + mark('star', 586, 48, 10))
 
-# 05 book -> plan -> set-up; Nexi points the way in from the left
-B['05-technext-email-what-happens-after-you-book'] = dict(alt='A booked 15 minute slot, a short plan and the set-up, with Nexi pointing the way', html=
-    win(100, 60, 150, 160, 'Book a time',
-        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:12px 12px 8px;font:600 9px Inter;color:#8888A0;text-align:center">'
-        + ''.join(f'<span style="padding:6px 0;border-radius:6px;{"background:#3167CA;color:#fff" if d == "Tue" else "background:#F4F6FA"}">{d}</span>' for d in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'))
-        + '</div><div style="padding:4px 12px"><span class="p bl">' + ico('cal', '#1E4691', 11) + '10:00, 15 min</span></div>', sample=False,
+# 05 book -> plan -> set-up (matches the email's 3 steps; no dated slot so it never goes stale); Nexi points the way in from the left
+B['05-technext-email-what-happens-after-you-book'] = dict(alt='Book a 15 minute talk, get a plan in plain terms, then the BIR CAS set-up as quick as 5 Days*, with Nexi pointing the way', html=
+    win(96, 52, 152, 176, 'Book a time',
+        '<div style="padding:10px 12px 0;font:700 11px Inter;color:#1F1F3D">Tuesday</div>'
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 12px;font:600 9.5px Inter;color:#4C4C63;text-align:center">'
+        + ''.join(f'<span class="num" style="padding:6px 0;border-radius:6px;{"background:#3167CA;color:#fff" if t == "10:00" else "background:#F4F6FA"}">{t}</span>' for t in ('09:00', '10:00', '11:00', '14:00', '15:00', '16:00'))
+        + '</div><div style="padding:4px 12px"><span class="p bl">' + ico('cal', '#1E4691', 11) + '15 min, online</span></div>', sample=False,
         extra=tilt(18, 0, 'left center') + 'z-index:2;')
-    + arrow(254, 128, 28)
-    + win(284, 40, 160, 200, 'Your plan', ''.join(f'<div class="r" style="font-size:10.5px">' + ico('check', '#137A4A', 12) + f'{t}</div>' for t in ('What we set up', 'What we need', 'What stays with you', 'Your system stays'))
-          + '<div style="padding:10px 12px"><span class="p ok">Agreed with you</span></div>', sample=False, extra='z-index:2;')
-    + arrow(448, 128, 28)
-    + win(478, 60, 146, 160, 'Set-up',
-          '<div style="padding:16px 12px 0"><div class="k">Progress</div><div style="height:8px;border-radius:8px;background:#EAF0FB;margin:8px 0 6px;overflow:hidden">'
+    + arrow(252, 128, 26)
+    + win(282, 40, 174, 200, 'Your plan', ''.join(f'<div class="r" style="font-size:10.5px">' + ico('check', '#137A4A', 12) + f'{t}</div>' for t in ('Set-up scope', 'What we need from you', "Your accountant's part", 'Your software stays'))
+          + '<div style="padding:10px 12px"><span class="p ok">In plain terms</span></div>', sample=False, extra='z-index:2;')
+    + arrow(460, 128, 26)
+    + win(490, 60, 138, 160, 'Set-up',
+          '<div style="padding:16px 12px 0"><div class="k">BIR CAS set-up</div><div style="height:8px;border-radius:8px;background:#EAF0FB;margin:8px 0 6px;overflow:hidden">'
           '<div style="width:100%;height:100%;background:linear-gradient(90deg,#3167CA,#6FA0F5)"></div></div>'
           '<div class="h" style="font-size:15px;margin-top:10px;line-height:1.2">As quick as<br>5 Days*</div></div>', sample=False, extra=tilt(-18, 0, 'right center') + 'z-index:2;')
     + nx('point-right', -78, 104, 200, 6, 3)
     + mark('idea', 52, 76, 30, -8))
 
-# 06 six records; Nexi knocks the messy rows off the table (cat attitude, annoyed L1 vein)
-T = [('Bayani Trading Corp.', '008-245-117-000', 'Makati City', 'ok', 'Clean'), ('Luzon Hardware', '006-781-332-000', 'Quezon City', 'ok', 'Clean'),
-     ('Mabuhay Foods Inc.', '<span style="color:#B4321F">Missing TIN</span>', 'Pasig City', 'am', 'To fix'), ('Pacific Cebu Logistics', '009-114-560-002', 'Cebu City', 'ok', 'Clean'),
-     ('Sampaguita Retail', '007-390-221-000', '<span style="color:#B4321F">Incomplete</span>', 'am', 'To fix')]
-B['06-technext-email-clean-six-records'] = dict(alt='A customer list with TINs and addresses, two records to fix, with Nexi annoyed at the messy rows', html=
-    win(18, 22, 470, 210, 'Customers',
-        '<div class="r" style="height:26px;background:#FAFBFE"><span class="k" style="width:142px">Customer</span><span class="k" style="width:112px">TIN</span><span class="k" style="width:90px">Address</span><span class="k" style="margin-left:auto">Status</span></div>'
-        + ''.join(f'<div class="r" style="{"background:#FFF8EC" if k == "am" else ""}"><span style="width:142px;font-weight:600">{a}</span><span class="num" style="width:112px;color:#4C4C63">{b}</span>'
-                  f'<span style="width:90px;color:#4C4C63">{c}</span><span class="v"><span class="p {k}">{s}</span></span></div>' for a, b, c, k, s in T),
-        extra=tilt(-10, 6, 'left center') + 'z-index:2;')
-    + nx('knock', 534, 50, 216, -6, 1)
-    + mark('vein', 610, 30, 26) + mark('vein', 588, 18, 16, 30))
+# 06 the email's SIX records as a clean-up list (4 clean, 2 to fix) + a zoomed customer record missing its TIN;
+# Nexi peeks from behind that record, sighing at the mess (sweat + small vein), never at the reader.
+CL = (('Customer TINs and names', 'am', 'To fix'), ('Customer addresses', 'am', 'To fix'), ('Invoice series per branch', 'ok', 'Clean'),
+      ('Chart of accounts', 'ok', 'Clean'), ('Opening balances', 'ok', 'Clean'), ('Products and VAT', 'ok', 'Clean'))
+B['06-technext-email-clean-six-records'] = dict(alt='Six records to clean before the BIR CAS set-up: four clean, two to fix, and a customer record missing its TIN, with Nexi sighing at the mess', html=
+    win(18, 16, 300, 248, 'Clean-up list', ''.join(
+        f'<div class="r" style="height:29px;{"background:#FFF8EC" if k == "am" else ""}"><span class="h" style="color:#3167CA;width:12px">{i}</span>'
+        f'<span style="flex:1;font-weight:600">{t}</span><span class="p {k}">{s}</span></div>' for i, (t, k, s) in enumerate(CL, 1))
+        + '<div style="padding:9px 12px;display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;border-radius:6px;background:#EAF0FB;overflow:hidden">'
+          '<div style="width:67%;height:100%;background:#3167CA"></div></div><span style="font:600 10px Inter;color:#4C4C63">4 of 6 clean</span></div>',
+        extra=tilt(14, 0, 'left center') + 'z-index:2;')
+    + nx('shrug', 476, 58, 204, -4, 1)
+    + win(334, 52, 196, 180, 'Customer', rows([('Name', 'Mabuhay Foods Inc.'), ('TIN', '<b style="color:#B4321F">Missing</b>'), ('Address', 'Pasig City')])
+          + '<div style="padding:10px 12px"><span class="p am">Fix before 31 Dec</span></div>', extra=tilt(-12, 2, 'right center') + 'z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.6);')
+    + mark('sweat', 600, 52, 22) + mark('vein', 620, 30, 20))
 
-# 07 three providers; Nexi side-eyes them from behind Provider C ("...")
+# 07 three e-invoicing providers on the email's SIX questions; Nexi side-eyes them from behind Provider C ("...")
 def prov(x, y, name, marks, best=False, ex=''):
-    items = ('Accredited, RMC 110-2026', 'Connects to your system', 'Fixes rejected invoices', 'Clear pricing in writing')
-    body = ''.join(f'<div class="r" style="font-size:10px">' + (ico('check', '#137A4A', 12) if m else ico('x', '#C9C6D0', 12)) + f'<span style="{"" if m else "color:#8888A0"}">{t}</span></div>' for t, m in zip(items, marks))
-    tag = '<div style="padding:9px 12px"><span class="p bl">Best fit</span></div>' if best else ''
-    return win(x, y, 176, 206 if best else 176, name, body + tag, sample=False, extra=('border:2px solid #3167CA;' if best else '') + ex)
-B['07-technext-email-einvoicing-provider-questions'] = dict(alt='Three e-invoicing providers compared on four questions, one marked best fit, with Nexi side-eyeing them', html=
-    prov(16, 62, 'Provider A', (1, 1, 0, 0), ex=tilt(20, 0, 'left center') + 'z-index:2;filter:blur(.4px)')
+    items = ('Accredited, RMC 110-2026', 'Connects to your system', 'Fixes rejected invoices', 'Pricing in writing', 'Says where data is stored', 'Year-end support')
+    body = ''.join(f'<div class="r" style="font-size:10px;height:25px">' + (ico('check', '#137A4A', 12) if m else ico('x', '#C9C6D0', 12)) + f'<span style="{"" if m else "color:#8888A0"}">{t}</span></div>' for t, m in zip(items, marks))
+    tag = '<div style="padding:8px 12px"><span class="p bl">Best fit</span></div>' if best else ''
+    return win(x, y, 176, 224 if best else 186, name, body + tag, sample=False, extra=('border:2px solid #3167CA;' if best else '') + ex)
+B['07-technext-email-einvoicing-provider-questions'] = dict(alt='Three e-invoicing service providers compared on six questions, one marked best fit, with Nexi side-eyeing them', html=
+    '<div style="position:absolute;left:18px;top:24px;z-index:3"><span class="p bl">E-invoicing service providers</span></div>'
+    + prov(16, 62, 'Provider A', (1, 1, 0, 0, 1, 0), ex=tilt(20, 0, 'left center') + 'z-index:2;filter:blur(.4px)')
     + nx('turn-left', 466, 46, 212, -4, 1)
-    + prov(372, 62, 'Provider C', (1, 0, 1, 0), ex=tilt(-20, 0, 'right center') + 'z-index:2;filter:blur(.4px)')
-    + prov(196, 30, 'Provider B', (1, 1, 1, 1), True, ex='z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.7)')
+    + prov(372, 62, 'Provider C', (1, 0, 1, 0, 0, 1), ex=tilt(-20, 0, 'right center') + 'z-index:2;filter:blur(.4px)')
+    + prov(196, 26, 'Provider B', (1, 1, 1, 1, 1, 1), True, ex='z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.7)')
     + mark('dots', 596, 22, 30))
 
 # 08 owner forwards 4 questions; Nexi heart-eyes from behind the phone
@@ -233,7 +233,7 @@ B['08-technext-email-owner-four-questions'] = dict(alt='An email with four quest
     win(20, 46, 318, 190, 'Fwd: 4 questions for your accountant',
         '<div class="r" style="height:26px;color:#4C4C63">' + ico('mail', '#3167CA', 12) + 'To: Accounting team</div>'
         + ''.join(f'<div class="r" style="height:28px"><span class="h" style="color:#3167CA;width:12px">{i}</span>{t}</div>' for i, t in
-                  ((1, 'Are we covered by 31 December?'), (2, 'Can our system issue invoices?'), (3, 'Is our CAS or CBA current?'), (4, 'What do you need from me?'))),
+                  ((1, 'Covered by the 31 Dec e-invoicing rule?'), (2, 'Can our system issue invoices?'), (3, 'Is our CAS or CBA current?'), (4, 'What do you need from me?'))),
         sample=False, extra=tilt(12, 2, 'left center') + 'z-index:2;')
     + nx('love', 536, 64, 206, 10, 1)
     + '<div style="position:absolute;left:376px;top:24px;width:182px;height:300px;border-radius:30px;background:#1F1F3D;padding:9px;z-index:2;'
@@ -244,8 +244,8 @@ B['08-technext-email-owner-four-questions'] = dict(alt='An email with four quest
       '<span style="font:600 11px Inter">Accountant</span></div>'
       '<div style="padding:10px;display:flex;flex-direction:column;gap:7px;font:500 10px/1.4 Inter">'
       '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Can you answer these 4 before 31 Dec?</span>'
-      '<span style="align-self:flex-start;max-width:130px;background:#F1F3F8;padding:7px 9px;border-radius:12px 12px 12px 3px">Yes. Two are not sure yet.</span>'
-      '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Then we book 15 min with TechNext.</span>'
+      '<span style="align-self:flex-start;max-width:130px;background:#F1F3F8;padding:7px 9px;border-radius:12px 12px 12px 3px">Two I can answer. Two I am not sure.</span>'
+      '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Let us book 15 min with TechNext together.</span>'
       '</div></div></div>'
     + mark('heart', 600, 40, 22, 12) + mark('heart', 620, 70, 14, -10))
 
@@ -268,6 +268,8 @@ def node(x, y, icon, t):
 B['10-technext-email-how-we-work'] = dict(alt='Listen, Advise, Implement, Stay around the TechNext mark, with 142 projects, 90+ clients and 25+ countries, and Nexi clapping', html=
     '<svg style="position:absolute;left:128px;top:38px;z-index:1" width="220" height="204" fill="none"><ellipse cx="110" cy="102" rx="98" ry="88" stroke="#B9CDF0" stroke-width="1.6" stroke-dasharray="4 5"/></svg>'
     '<div style="position:absolute;left:206px;top:108px;width:64px;height:64px;border-radius:50%;background:#3167CA;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 16px 30px -12px rgba(49,103,202,.7)">' + PLANE + '</div>'
+    + '<svg style="position:absolute;left:0;top:0;z-index:1" width="640" height="280" fill="none" stroke="#6FA0F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    + ''.join(f'<path transform="translate({x} {y}) rotate({r})" d="M-4 -5L2 0L-4 5"/>' for x, y, r in ((307, 78, 42), (307, 202, 138), (169, 202, 222), (169, 78, 318))) + '</svg>'
     + node(200, 26, 'ear', 'Listen') + node(310, 122, 'bulb', 'Advise') + node(188, 226, 'gear', 'Implement') + node(110, 122, 'shield', 'Stay')
     + nx('clap', -40, 84, 196, 8, 3)
     + win(398, 36, 216, 208, 'Track record', ''.join(f'<div class="r" style="height:55px"><span class="h num" style="font-size:24px;color:#1E4691;width:62px">{n}</span>'
@@ -286,7 +288,7 @@ B['13-technext-email-start-2027-clean-books'] = dict(alt='January 2027 calendar 
         '<div class="num" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 12px;font:500 10px Inter">' + cal + '</div>', sample=False,
         extra=tilt(16, 0, 'left center') + 'z-index:2;')
     + nx('jump', 492, 40, 214, 8, 1)
-    + win(282, 46, 256, 196, 'Opening balances, 1 Jan', rows([(n, '<span class="p ok">Reconciled</span>') for n in ('Cash in bank', 'Receivables', 'Payables', 'Output VAT')])
+    + win(280, 46, 264, 196, 'Opening balances, 1 Jan', rows([(n, '<span class="p ok">Reconciled</span>') for n in ('Cash in bank', 'Receivables', 'Payables', 'Output VAT')])
           + '<div style="padding:9px 12px"><span class="p bl">Books start clean</span></div>', extra=tilt(-10, 0, 'right center') + 'z-index:2;')
     + mark('star', 600, 20, 22) + mark('star', 576, 34, 14, 15) + mark('star', 624, 52, 12) + mark('heart', 556, 22, 14, -12))
 

@@ -2,7 +2,7 @@ Books, 2307, SLSP and SAWT, from one set-up and the same records your invoices c
 
 BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
 
-ONE SET-UP. EVERY BIR REPORT YOUR ACCOUNTANT ASKS FOR.
+ONE BIR CAS SET-UP, EVERY REPORT YOUR ACCOUNTANT ASKS FOR
 
 Hi {first name},
 Month-end should not mean rebuilding BIR reports in spreadsheets. With a proper CAS, they print from the records you already keep.

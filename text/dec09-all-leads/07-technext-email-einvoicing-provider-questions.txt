@@ -1,8 +1,7 @@
 Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set-Up.
 
-BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
-
-SIX QUESTIONS FOR ANY E-INVOICING PROVIDER
+SIX QUESTIONS BEFORE YOU PICK AN E-INVOICING PROVIDER
+Ask them before the 31 December BIR EIS (E-Invoicing) Deadline.
 
 Hi {first name},
 Under RMC 110-2026, your invoices reach the BIR's EIS through an e-invoicing service provider. Choose badly and you will feel it every month.
