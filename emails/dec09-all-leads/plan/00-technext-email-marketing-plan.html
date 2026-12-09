@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email marketing plan · All leads · TechNext</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3167CA; --blue-d:#2453A8; --blue-l:#EAF0FB; --blue-xl:#F5F8FD;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#8888A0; --line:#E2E6EF; --bg:#F3F5FA;
+  --green:#1E8E5A; --green-l:#E6F4EC; --amber:#A86A12; --amber-l:#FBF1DF; --red:#C2413A; --red-l:#FBE9E8;
+  --head:'Plus Jakarta Sans',Arial,sans-serif; --txt:Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.55 var(--txt);-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.top img{width:132px;height:auto;display:block}
+.top .date{font-size:13px;color:var(--muted)}
+.hero{background:#fff;border-radius:20px;padding:36px 40px;box-shadow:0 1px 2px rgba(31,31,61,.05);margin-bottom:28px}
+.eyebrow{font:600 12px/16px var(--txt);letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.hero h1{font-size:36px;line-height:1.18;letter-spacing:-.5px;font-weight:800;max-width:780px}
+.hero h1 span{color:var(--blue)}
+.hero p.lead{font-size:17px;margin:14px 0 0;max-width:760px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--blue-xl);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
+.fact b{font-family:var(--head)}
+.status{margin-top:18px;display:inline-flex;gap:8px;align-items:center;background:var(--amber-l);color:var(--amber);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;align-items:center}
+.stage{width:100%;position:relative;min-width:0}
+.card{min-width:0}
+.stage .num{position:absolute;left:-14px;top:22px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:800 13px/30px var(--head);text-align:center;box-shadow:0 0 0 4px var(--bg)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 28px}
+.card h2{font-size:21px;line-height:1.3;margin-bottom:4px}
+.card .sub{font-size:14px;color:var(--muted);margin:0 0 16px}
+.arrow{height:38px;width:2px;background:var(--blue);position:relative;margin:0 auto}
+.arrow::after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);border:7px solid transparent;border-top:9px solid var(--blue);border-bottom:0}
+.arrow-label{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:.3px;text-align:center;margin:-2px 0 4px}
+.w100{max-width:100%}.w92{max-width:92%}.w84{max-width:84%}
+
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big strong{font:800 44px/1 var(--head);color:var(--blue);letter-spacing:-1px}
+.big span{font-size:15px;color:var(--ink)}
+
+.removed{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rm{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FCFCFE}
+.rm b{display:block;font:800 22px/1.1 var(--head);color:var(--red)}
+.rm span{font-size:13px;line-height:1.4;display:block;margin-top:4px}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.seg{border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);position:relative;overflow:hidden}
+.seg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.seg .tag{display:inline-block;font:800 13px/1 var(--head);color:#fff;background:var(--c);border-radius:6px;padding:5px 8px}
+.seg h3{font-size:16px;margin:10px 0 2px}
+.seg p{font-size:13.5px;margin:0}
+.seg .n{font:800 30px/1 var(--head);color:var(--ink);margin-top:12px}
+.seg .n small{font:500 13px var(--txt);color:var(--muted);margin-left:6px}
+.seg.a{--c:var(--blue)} .seg.c{--c:#6B5BD2} .seg.d{--c:#9AA3B5}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;margin-top:10px}
+.pill.ok{background:var(--green-l);color:var(--green)} .pill.wait{background:var(--amber-l);color:var(--amber)}
+
+/* swimlanes */
+.lanes-wrap{overflow-x:auto;margin:0 -6px;padding:0 6px 6px}
+.lanes{display:grid;grid-template-columns:120px repeat(8,minmax(100px,1fr));gap:6px;min-width:980px}
+.lanes + .lanes{margin-top:18px}
+.lanes .ph{grid-column:2 / span 8;font:700 12px/1 var(--head);letter-spacing:1px;text-transform:uppercase;color:var(--blue);padding:4px 2px 2px;border-bottom:2px solid var(--blue)}
+.lanes .gap{background:transparent}
+.lanes .dh{font:700 12.5px/1.25 var(--head);color:var(--ink);padding:8px 4px 6px;text-align:center}
+.lanes .dh small{display:block;font:500 11px var(--txt);color:var(--muted)}
+.lanes .lh{display:flex;flex-direction:column;justify-content:center;padding:8px 10px;border-radius:10px;background:var(--c);color:#fff}
+.lanes .lh b{font:800 15px/1.1 var(--head)}
+.lanes .lh span{font-size:11.5px;opacity:.9;line-height:1.3}
+.lanes .cell{border-radius:10px;background:#F7F8FB;min-height:86px;border:1px dashed #E1E4EC}
+.lanes .em{border-radius:10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);padding:8px 9px;min-height:86px}
+.lanes .em b{display:block;font:800 13px/1 var(--head);color:var(--c)}
+.lanes .em span{display:block;font-size:11.5px;line-height:1.35;color:var(--ink);margin-top:5px}
+.lanes .em em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:4px}
+.ra{--c:var(--blue)} .rc{--c:#6B5BD2} .rd{--c:#9AA3B5}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block}
+
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.out{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--bgc)}
+.out h3{font-size:15px;color:var(--fc);margin-bottom:6px}
+.out p{font-size:13.5px;margin:0;color:var(--ink)}
+.out .then{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--fc)}
+.o1{--bgc:var(--green-l);--fc:var(--green)} .o2{--bgc:var(--blue-l);--fc:var(--blue-d)} .o3{--bgc:var(--red-l);--fc:var(--red)} .o4{--bgc:#F4F5F8;--fc:var(--body)}
+.loop{margin-top:12px;font-size:13px;color:var(--muted)}
+
+.after{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.after .box{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.after h3{font-size:15px;margin-bottom:6px}
+.after p{font-size:13.5px;margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.chain b{font:800 12.5px/1 var(--head);background:var(--blue-l);color:var(--blue);border-radius:6px;padding:6px 8px}
+.chain i{font-style:normal;color:var(--muted)}
+
+/* bottom panels */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.panel{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
+.panel h3{font-size:16px;margin-bottom:12px}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{font-size:13.5px;line-height:1.45;padding:8px 0;border-top:1px solid #EEF0F5;color:var(--ink)}
+.panel li:first-child{border-top:0;padding-top:0}
+.panel li small{display:block;color:var(--muted);font-size:12.5px}
+.panel.stop li b{color:var(--red)}
+.panel.todo li b{color:var(--amber)}
+.foot{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+
+@media (max-width:900px){
+  .page{padding:20px 14px 48px}
+  .hero{padding:26px 22px}.hero h1{font-size:27px}
+  .card{padding:20px 18px}
+  .stage .num{left:-8px;top:-10px}
+  .w92,.w84{max-width:100%}
+  .removed{grid-template-columns:1fr 1fr}
+  .segs,.outs,.after,.panels{grid-template-columns:1fr}
+  .big strong{font-size:36px}
+}
+@media print{body{background:#fff}.page{max-width:none}.card,.panel,.hero{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <img src="https://technextsg.github.io/technext-email-marketing/assets/logo-blue-on-white.png" alt="TechNext">
+    <div class="date">Internal plan · updated 9 Dec 2026</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Email marketing plan · all leads</div>
+    <h1>13 emails, each sent once, to turn our leads into <span>15&#8209;minute calls</span></h1>
+    <p class="lead">Every email ends with one button: <b>Talk to BIR Expert Adviser</b>, straight to the Odoo booking page with Jeric. Each person moves down their own lane, never gets the same email twice, and drops out the moment they book, reply or unsubscribe.</p>
+    <div class="facts">
+      <span class="fact"><b>Sent from</b> Odoo Email Marketing</span>
+      <span class="fact"><b>From</b> TechNext &lt;sales@&gt; · replies to hello@</span>
+      <span class="fact"><b>Goal</b> booking on /appointment/2</span>
+      <span class="fact"><b>Run</b> 10 Dec 2026 &rarr; 26 Jan 2027</span>
+    </div>
+    <div class="status"><i></i>Now: 13 drafts in Odoo · email 01 has 47 leads loaded · nothing scheduled, waiting for your go</div>
+  </section>
+
+  <div class="funnel">
+
+    <!-- 1 -->
+    <div class="stage w100">
+      <span class="num">1</span>
+      <div class="card">
+        <h2>Start: every lead in the Odoo CRM</h2>
+        <p class="sub">People who contacted TechNext through the website, booking page, ads or email.</p>
+        <div class="big"><strong>297</strong><span>unique email addresses, after spam, fake and internal records are taken out</span></div>
+      </div>
+    </div>
+    <div class="arrow"></div><div class="arrow-label">clean before every send</div>
+
+    <!-- 2 -->
+    <div class="stage w92">
+      <span class="num">2</span>
+      <div class="card">
+        <h2>Clean the list: leads only, never the team</h2>
+        <p class="sub">Run again before each send, because the CRM changes every day. Numbers below are from the 9 Dec check of groups A and C.</p>
+        <div class="removed">
+          <div class="rm"><b>65</b><span>Team and test addresses: every Odoo user, every employee, any TechNext domain and look-alike</span></div>
+          <div class="rm"><b>27</b><span>Has a meeting coming up, or had one in the last 14 days</span></div>
+          <div class="rm"><b>3</b><span>Jeric is already in a live conversation with them</span></div>
+          <div class="rm"><b>2</b><span>Came in today: Jeric contacts them first</span></div>
+          <div class="rm"><b>31</b><span>Junk: vendors pitching us, spam, gibberish or test records</span></div>
+          <div class="rm"><b>All</b><span>Booked, replied, Won, hot deals and anyone unsubscribed</span></div>
+        </div>
+        <p class="note">Each person's messages, meetings and activities in the CRM are read before they are added.</p>
+      </div>
+    </div>
+    <div class="arrow"></div><div class="arrow-label">split into 3 groups</div>
+
+    <!-- 3 -->
+    <div class="stage w84">
+      <span class="num">3</span>
+      <div class="card">
+        <h2>Three groups, three lanes</h2>
+        <p class="sub">Each group gets the emails that fit where they stopped.</p>
+        <div class="segs">
+          <div class="seg a"><span class="tag">A</span><h3>Open leads</h3><p>New, Contacted or Discovery, no meeting yet</p><div class="n">28<small>ready</small></div><span class="pill ok">History checked</span></div>
+          <div class="seg c"><span class="tag">C</span><h3>Lost, could come back</h3><p>No-show, too small, or lost with no reason</p><div class="n">19<small>ready</small></div><span class="pill ok">History checked</span></div>
+          <div class="seg d"><span class="tag">D</span><h3>Lost as "Not a prospect"</h3><p>Softer touch: only 3 emails</p><div class="n">~159<small>to review</small></div><span class="pill wait">Check before 11 Dec</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow"></div><div class="arrow-label">one email at a time, 2 to 4 days apart</div>
+
+    <!-- 4 -->
+    <div class="stage w100">
+      <span class="num">4</span>
+      <div class="card">
+        <h2>The send calendar</h2>
+        <p class="sub">10:00 Manila time, except the two letters from Jeric at 09:00. No sends on weekends or the holidays.</p>
+        <div class="lanes-wrap">
+<div class="lanes">
+<div></div><div class="ph">December push · before the 31 Dec deadline</div>
+<div></div><div class="dh">Thu 10<small>Dec</small></div><div class="dh">Fri 11<small>Dec</small></div><div class="dh">Mon 14<small>Dec</small></div><div class="dh">Tue 15<small>Dec</small></div><div class="dh">Wed 16<small>Dec</small></div><div class="dh">Fri 18<small>Dec</small></div><div class="dh">Mon 21<small>Dec</small></div><div class="dh">Tue 22<small>Dec</small></div>
+<div class="lh ra"><b>A · Open</b><span>9 emails</span></div>
+<div class="em ra"><b>01</b><span>Check if BIR e-invoicing covers your business</span></div>
+            <div class="cell"></div>
+            <div class="em ra"><b>03</b><span>Every BIR report from one BIR CAS set-up</span></div>
+            <div class="cell"></div>
+            <div class="em ra"><b>05</b><span>Book 15 minutes, leave with your BIR CAS plan</span></div>
+            <div class="em ra"><b>07</b><span>Six questions before you pick an e-invoicing provider</span></div>
+            <div class="cell"></div>
+            <div class="em ra"><b>12</b><span>Book now before the holidays close your December</span><em>from Jeric · not booked only</em></div>
+<div class="lh rc"><b>C · Lost</b><span>8 emails</span></div>
+<div class="em rc"><b>01</b><span>Check if BIR e-invoicing covers your business</span></div>
+            <div class="cell"></div>
+            <div class="em rc"><b>02</b><span>Your PDF invoice is not a BIR e-invoice</span></div>
+            <div class="cell"></div>
+            <div class="em rc"><b>06</b><span>Six records to clean before your BIR CAS set-up</span></div>
+            <div class="em rc"><b>10</b><span>BIR Compliance Experts who advise first, then set up</span></div>
+            <div class="em rc"><b>11</b><span>Reply with 1, 2 or 3</span><em>from Jeric</em></div>
+            <div class="cell"></div>
+<div class="lh rd"><b>D · Not a prospect</b><span>3 emails</span></div>
+<div class="cell"></div>
+            <div class="em rd"><b>01</b><span>Check if BIR e-invoicing covers your business</span><em>after review</em></div>
+            <div class="cell"></div>
+            <div class="em rd"><b>08</b><span>Four e-invoicing questions for your accountant</span></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="em rd"><b>11</b><span>Reply with 1, 2 or 3</span><em>from Jeric</em></div>
+            <div class="cell"></div>
+</div>
+<div class="lanes">
+<div></div><div class="ph">January follow-up · new year, same lanes</div>
+<div></div><div class="dh">Tue 5<small>Jan</small></div><div class="dh">Tue 12<small>Jan</small></div><div class="dh">Tue 19<small>Jan</small></div><div class="dh">Tue 26<small>Jan</small></div><div></div><div></div><div></div><div></div>
+<div class="lh ra"><b>A · Open</b><span>9 emails</span></div>
+<div class="em ra"><b>13</b><span>Start 2027 on one BIR CAS, with clean books</span></div>
+            <div class="em ra"><b>09</b><span>BIR CAS or CBA, know which is yours</span></div>
+            <div class="em ra"><b>04</b><span>Set up BIR CAS and keep your current software</span></div>
+            <div class="em ra"><b>10</b><span>BIR Compliance Experts who advise first, then set up</span></div><div></div><div></div><div></div><div></div>
+<div class="lh rc"><b>C · Lost</b><span>8 emails</span></div>
+<div class="em rc"><b>13</b><span>Start 2027 on one BIR CAS, with clean books</span></div>
+            <div class="em rc"><b>09</b><span>BIR CAS or CBA, know which is yours</span></div>
+            <div class="em rc"><b>04</b><span>Set up BIR CAS and keep your current software</span></div>
+            <div class="cell"></div><div></div><div></div><div></div><div></div>
+<div class="lh rd"><b>D · Not a prospect</b><span>3 emails</span></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div></div><div></div><div></div><div></div>
+</div>
+</div>
+        <div class="legend">
+          <span class="ra"><i></i>A · open leads</span><span class="rc"><i></i>C · lost, could come back</span><span class="rd"><i></i>D · not a prospect</span>
+          <span style="color:var(--muted)">Each email number appears once per lane: nobody receives the same content twice.</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow"></div><div class="arrow-label">after every email, each person goes one of four ways</div>
+
+    <!-- 5 -->
+    <div class="stage w100">
+      <span class="num">5</span>
+      <div class="card">
+        <h2>What happens after each email</h2>
+        <p class="sub">Checked before the next send, so nobody gets an email that no longer fits.</p>
+        <div class="outs">
+          <div class="out o1"><h3>Books a call</h3><p>Picks a time on the booking page. Jeric gets the 15-minute call in his Odoo calendar.</p><div class="then">Out of all later emails · Jeric takes over</div></div>
+          <div class="out o2"><h3>Replies</h3><p>Reply lands in hello@ and is forwarded to Jeric. For email 11: "1" = call, "2" = monthly note only.</p><div class="then">Out of the sequence · Jeric follows up</div></div>
+          <div class="out o3"><h3>Unsubscribes or says stop</h3><p>Unsubscribe link, reply "3" to email 11, or "sorted" to email 12.</p><div class="then">Do-not-email list · never contacted again</div></div>
+          <div class="out o4"><h3>No action</h3><p>Opened or not, nothing done yet.</p><div class="then">Gets the next email in their lane</div></div>
+        </div>
+        <p class="loop">After 26 Jan, anyone still in a lane has had every email once. They stay in the CRM for Jeric, not in a loop.</p>
+      </div>
+    </div>
+    <div class="arrow"></div><div class="arrow-label">new leads from now on</div>
+
+    <!-- 6 -->
+    <div class="stage w92">
+      <span class="num">6</span>
+      <div class="card">
+        <h2>After the push: keep new leads warm automatically</h2>
+        <p class="sub">The three evergreen emails do not mention the deadline, so they keep working after December.</p>
+        <div class="after">
+          <div class="box"><h3>New leads · Odoo Marketing Automation</h3><p>Every new lead gets three emails, once each, one week apart. Stops if they book or reply.</p>
+            <div class="chain"><b>04</b><i>&rarr; 7 days &rarr;</i><b>09</b><i>&rarr; 7 days &rarr;</i><b>10</b></div></div>
+          <div class="box"><h3>Needs first</h3><p>Rico's Odoo user needs the Marketing Automation access right. Until then, new leads are added to the next manual send.</p>
+            <div class="chain"><b>One email per address</b><i>·</i><b>no repeats</b></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>Rules that keep it safe</h3>
+      <ul>
+        <li>Leads only. Team, test and TechNext-domain addresses are removed before every send.</li>
+        <li>Each email is one Odoo mailing, sent once. A sent mailing is never duplicated.</li>
+        <li>Nothing is scheduled or sent without your go, with the email, audience and time stated first.</li>
+        <li>Every email has the unsubscribe link and the button to /appointment/2.</li>
+        <li>Small batches of 30 to 160 people from our own Google mail server, so our main inbox reputation stays clean.</li>
+      </ul>
+    </div>
+    <div class="panel stop">
+      <h3>Stop signs we watch</h3>
+      <ul>
+        <li><b>Bounces over 5%</b><small>Pause and clean the list.</small></li>
+        <li><b>More than 2 spam reports or unsubscribes per send</b><small>Slow down, review the audience.</small></li>
+        <li><b>Test email lands in Spam</b><small>Pause until fixed.</small></li>
+        <li><b>Booking page full or holiday</b><small>Jeric blocks 24, 25, 31 Dec and 1 Jan.</small></li>
+      </ul>
+    </div>
+    <div class="panel todo">
+      <h3>Waiting on you and the team</h3>
+      <ul>
+        <li><b>You</b> · Go for email 01 to 47 leads, Thu 10 Dec 10:00</li>
+        <li><b>Us</b> · Review group D (~159) before Fri 11 Dec</li>
+        <li><b>Jeric</b> · Block 24, 25, 31 Dec and 1 Jan in his calendar; OK to sign emails 11 and 12</li>
+        <li><b>Rico</b> · Marketing Automation access in Odoo</li>
+        <li><b>You</b> · OK to archive the old 3 Dec drafts so they can't be sent by mistake</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">TechNext · internal plan, not for clients · emails and previews: technextsg.github.io/technext-email-marketing/emails/dec09-all-leads/</p>
+</div>
+</body>
+</html>
