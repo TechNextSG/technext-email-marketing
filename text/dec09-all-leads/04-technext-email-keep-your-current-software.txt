@@ -10,6 +10,15 @@ Your POS and accounting softwareReplacedStays. We connect to it.
 Your teamLearns a new systemKeeps working the way it does today
 Time to startA long project planAs quick as 5 Days*, once your data is ready
 Who sets the scopeThe vendorYou, after 15 minutes with our BIR Compliance Expert
+Worth knowing
+Why connecting beats replacing
+Your sales history stays where it is. No migration of years of transactions, no gap in your records.
+Only the BIR part changes. Invoices are numbered and locked, and the reports print from the same records.
+Your staff keep their speed. The people who know your system best keep using it, in your busiest month.
+Why businesses hand this to us
+✓Registered right the first time. We match your CAS or CBA registration to the system you actually run, branches included, so there is no second trip to your RDO.
+✓Invoices checked before they go out. We set the system so a VAT customer's invoice needs their name and TIN, takes the next number in the branch series and shows the VAT on its own line.
+✓One team that answers. Our own BIR Compliance Experts in Taguig City set it up with you and stay for the month-end questions.
 We recommend what fits and say why. If you need less than you expected, we will tell you.
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 In 15 minutes you will know if you are covered, what your set-up needs and how soon it can start. Online, at no charge, and your current system stays.

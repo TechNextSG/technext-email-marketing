@@ -16,6 +16,15 @@ Taxpayers under the Large Taxpayers Service are covered.
 Do you sell online?
 E-commerce sellers are covered. Micro taxpayers are exempt.
 A yes to any of them means the question is no longer if, but how. And the how takes preparation: clean data, the right registration, and invoices that come out of your system numbered and locked.
+Under the EOPT Act
+Covered or not, this already applies to you
+The invoice proves the sale. Since the Ease of Paying Taxes (EOPT) Act, the invoice is the document for goods and services alike. The official receipt no longer does that job.
+Your customers need your invoice to claim VAT. A VAT-registered customer claims input VAT from your invoice, so it has to show their name and TIN. When it does not, the correction lands back on your desk.
+Your books are kept for five years. Records spread across files and laptops are the ones that go missing when someone asks for them.
+Why businesses hand this to us
+✓Registered right the first time. We match your CAS or CBA registration to the system you actually run, branches included, so there is no second trip to your RDO.
+✓Invoices checked before they go out. We set the system so a VAT customer's invoice needs their name and TIN, takes the next number in the branch series and shows the VAT on its own line.
+✓Your software stays. We connect to the POS or accounting software you use today. Nobody retrains in December.
 That is where our 5 Days* BIR CAS Set-Up comes in. We set up one system that issues your invoices and keeps your books, connect it to the POS or accounting software you already use, and have it running as quick as 5 Days* once your data is ready.
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 In 15 minutes you will know what your set-up needs and how soon it can start. Online, at no charge. Your accountant or RDO confirms coverage; we never decide that for you.

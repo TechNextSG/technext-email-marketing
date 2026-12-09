@@ -8,6 +8,7 @@ You contacted TechNext a while ago, and we never closed the loop. Rather than gu
 Or skip the reply and pick a time yourself:
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 For context: the BIR EIS (E-Invoicing) Deadline is 31 December 2026, and our set-up runs as quick as 5 Days* once your data is ready.
+P.S. Even if you pick 3, check one thing on your invoices: your VAT customers' name and TIN. It is the detail we see missing most often, and the one their accountants send back.
 Jeric
 Business Development, TechNext
 
