@@ -63,7 +63,7 @@ E = {}
 E['01-technext-email-eis-coverage-check'] = dict(
     seg=SEG_ALL, send='Mon 14 Dec, 10:00 (A, C, D)', layout='card', strip=False,
     angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
-    subject='Check if the 31 December e-invoicing rule covers you',
+    subject='Check if BIR e-invoicing covers your business',
     pre='Three questions decide it. Run them with your accountant in five minutes, then see where our 5 Days* BIR CAS Set&#8209;Up fits.',
     eyebrow='BIR e&#8209;invoicing check',
     h1=f'Is your business covered by {hl("BIR&nbsp;e&#8209;invoicing")}?',
@@ -84,7 +84,7 @@ E['01-technext-email-eis-coverage-check'] = dict(
 E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
     seg=SEG_C, send='Tue 15 Dec, 10:00 (C)', layout='card', strip=False,
     angle='Myth-busting: four costly assumptions', video='30 sec reel "A PDF is not an e-invoice" (myth vs fact cards)',
-    subject='Stop treating PDF invoices as e-invoices',
+    subject='Your PDF invoice is not a BIR e-invoice',
     pre='Four assumptions finance teams make about the 31 December BIR e&#8209;invoicing deadline, and the facts behind each. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='Four myths, four facts',
     h1=f'Your PDF invoice is {hl("not a BIR e&#8209;invoice")}',
@@ -105,7 +105,7 @@ E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
 E['03-technext-email-cas-reports-from-one-setup'] = dict(
     seg=SEG_A, send='Wed 16 Dec, 10:00 (A)', layout='card', strip=True,
     angle='Show the result: the reports they get', video='60 to 90 sec screen walk: invoice posted, then books, 2307, SLSP, SAWT printed (sample data)',
-    subject='See every BIR report your CAS should print',
+    subject='Every BIR report from one BIR CAS set-up',
     pre='Books, 2307, SLSP and SAWT, from one set&#8209;up and the same records your invoices come from. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='What your finance team gets',
     h1=f'{hl("One BIR CAS set&#8209;up")}, every report your accountant asks for',
@@ -123,7 +123,7 @@ E['03-technext-email-cas-reports-from-one-setup'] = dict(
 E['04-technext-email-keep-your-current-software'] = dict(
     seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
     angle='Remove the fear: no system swap', video=None,
-    subject='Keep your current software and still set up your BIR CAS',
+    subject='Set up BIR CAS and keep your current software',
     pre='No system swap and no December retraining. Our 5 Days* BIR CAS Set&#8209;Up connects to the POS or accounting software your team already uses.',
     eyebrow='No system swap',
     h1=f'Set up {hl("BIR CAS")} and keep your current&nbsp;software',
@@ -143,7 +143,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
 E['05-technext-email-what-happens-after-you-book'] = dict(
     seg=SEG_A, send='Fri 18 Dec, 10:00 (A)', layout='card', strip=True,
     angle='Lower the barrier: the next step is small', video='45 sec "How it works" with Nexi (book, plan, set-up; no day-by-day)',
-    subject='Book 15 minutes and leave with your BIR CAS plan',
+    subject='Book 15 minutes, leave with your BIR CAS plan',
     pre='Exactly what happens after you book: one short talk, a plan in plain terms, then your 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='How it works',
     h1=f'Book 15 minutes, leave with your {hl("BIR&nbsp;CAS plan")}',
@@ -162,7 +162,7 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
 E['06-technext-email-clean-six-records'] = dict(
     seg=SEG_C, send='Thu 17 Dec, 10:00 (C)', layout='card', strip=False,
     angle='Useful work they can do today, with or without us', video=None,
-    subject='Clean these 6 records before 31 December',
+    subject='Six records to clean before your BIR CAS set-up',
     pre='The fastest set&#8209;ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For your finance team',
     h1=f'Six records to clean before your {hl("BIR&nbsp;CAS set&#8209;up")}',
@@ -184,7 +184,7 @@ E['06-technext-email-clean-six-records'] = dict(
 E['07-technext-email-einvoicing-provider-questions'] = dict(
     seg=SEG_A, send='Spare (A or C, December)', layout='card', strip=False,
     angle='Buyer guide: protect them from a bad provider', video=None,
-    subject='Ask these 6 questions before you pick an e-invoicing provider',
+    subject='Six questions before you pick an e-invoicing provider',
     pre='Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='Before you sign',
     h1=f'Six questions before you pick an {hl("e&#8209;invoicing provider")}',
@@ -207,7 +207,7 @@ E['07-technext-email-einvoicing-provider-questions'] = dict(
 E['08-technext-email-owner-four-questions'] = dict(
     seg=SEG_D, send='Tue 15 Dec, 10:00 (D, after review)', layout='card', strip=False,
     angle='Business owner brief: forwardable to the accountant', video=None,
-    subject='Ask your accountant these 4 questions this week',
+    subject='Four e-invoicing questions for your accountant',
     pre='A two&#8209;minute brief for business owners on the 31 December BIR e&#8209;invoicing deadline. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For business owners',
     h1=f'Four {hl("e&#8209;invoicing")} questions for your&nbsp;accountant',
@@ -226,7 +226,7 @@ E['08-technext-email-owner-four-questions'] = dict(
 E['09-technext-email-cas-or-cba'] = dict(
     seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
     angle='Education: register the right thing', video='60 sec "CAS or CBA?" explainer (two-column compare)',
-    subject='Find out if you need a CAS or a CBA',
+    subject='BIR CAS or CBA, know which is yours',
     pre='Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='CAS or CBA',
     h1=f'{hl("BIR CAS")} or CBA, know which is&nbsp;yours',
@@ -245,7 +245,7 @@ E['09-technext-email-cas-or-cba'] = dict(
 E['10-technext-email-how-we-work'] = dict(
     seg=SEG_ALL, send='Evergreen (January nurture)', layout='card', strip=False,
     angle='Trust: who they will work with', video='30 sec team intro: BIR Compliance Experts, Taguig City office (no names)',
-    subject='Meet the BIR Compliance Experts behind your set-up',
+    subject='BIR Compliance Experts who advise first, then set up',
     pre='Who you will actually work with, how we work, and what 142 delivered projects taught us. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='How we work',
     h1=f'{hl("BIR Compliance Experts")} who advise first, then set up',
@@ -294,7 +294,7 @@ E['12-technext-email-book-before-the-holidays'] = dict(
 E['13-technext-email-start-2027-clean-books'] = dict(
     seg='A + C (115)', send='Tue 5 Jan, 10:00 (A, C)', layout='card', strip=False,
     angle='Fresh start: January is the cleanest moment', video=None,
-    subject='Start 2027 on a clean BIR CAS',
+    subject='Start 2027 on one BIR CAS, with clean books',
     pre='New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='New year, new books',
     h1=f'Start 2027 on {hl("one BIR CAS")}, with clean&nbsp;books',
