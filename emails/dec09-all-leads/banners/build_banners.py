@@ -127,8 +127,7 @@ B['01-technext-email-eis-coverage-check'] = dict(alt='E-invoicing check: three y
     + mark('q', 26, 40, 32, -12) + mark('q', 58, 26, 20, 10)
     + '<svg style="position:absolute;left:87px;top:60px;z-index:1" width="4" height="150"><line x1="2" y1="0" x2="2" y2="150" stroke="#B9CDF0" stroke-width="2" stroke-dasharray="3 4"/></svg>'
     + q(1, 'CAS or CBA user?', True, 38, 56) + q(2, 'Large taxpayer?', False, 116, 68) + q(3, 'Selling online?', False, 194, 80)
-    + arrow(340, 128, 34)
-    + win(382, 40, 232, 200, 'E-invoicing check',
+    + win(340, 40, 240, 200, 'E-invoicing check',
           '<div style="padding:12px 14px 2px"><div class="k">Result</div><div class="h" style="font-size:26px;margin:4px 0 6px">Covered</div></div>'
           + rows([('Group', 'CAS or CBA user'), ('Deadline', '<span class="num">31 Dec 2026</span>')])
           + '<div style="padding:10px 12px"><span class="p bl">Set up your system</span></div>', extra=tilt(-14, 2, 'left center') + 'z-index:2;'))
@@ -209,7 +208,7 @@ B['06-technext-email-clean-six-records'] = dict(alt='Six records to clean before
           '<div style="width:67%;height:100%;background:#3167CA"></div></div><span style="font:600 10px Inter;color:#4C4C63">4 of 6 clean</span></div>',
         extra=tilt(14, 0, 'left center') + 'z-index:2;')
     + nx('shrug', 476, 58, 204, -4, 1)
-    + win(334, 64, 196, 152, 'Customer', rows([('Name', 'Mabuhay Foods Inc.'), ('TIN', '<b style="color:#B4321F">Missing</b>'), ('Address', 'Pasig City')])
+    + win(268, 64, 214, 152, 'Customer', rows([('Name', 'Mabuhay Foods Inc.'), ('TIN', '<b style="color:#B4321F">Missing</b>'), ('Address', 'Pasig City')])
           + '<div style="padding:10px 12px"><span class="p am">Fix before 31 Dec</span></div>', extra=tilt(-12, 2, 'right center') + 'z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.6);')
     + mark('sweat', 600, 52, 22) + mark('vein', 620, 30, 20))
 
@@ -254,9 +253,9 @@ B['09-technext-email-cas-or-cba'] = dict(alt='A toggle between CBA, books only, 
     + '<div style="position:absolute;left:262px;top:18px;width:168px;height:34px;border-radius:999px;background:#fff;border:1px solid #DDE7F8;display:flex;padding:3px;z-index:3;box-shadow:0 10px 20px -12px rgba(30,70,145,.5)">'
     '<span class="h" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4C4C63">CBA</span>'
     '<span class="h" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:#3167CA;border-radius:999px">CAS</span></div>'
-    + win(98, 76, 228, 182, 'CBA, books only', rows([('General journal', ''), ('General ledger', ''), ('Sales journal', ''), ('Purchase journal', '')])
+    + win(98, 76, 244, 182, 'CBA, books only', rows([('General journal', ''), ('General ledger', ''), ('Sales journal', ''), ('Purchase journal', '')])
           + '<div style="padding:9px 12px"><span class="p mu">Invoices issued elsewhere</span></div>', extra=tilt(18, 0, 'left center') + 'z-index:2;opacity:.9;filter:blur(.3px)')
-    + win(352, 64, 264, 200, 'CAS, invoices plus books', rows([('Sales invoice', '<span class="num">SI-0001-000245</span>'), ('Books of accounts', ''), ('2307, SLSP, SAWT', ''), ('Audit trail', '')])
+    + win(300, 64, 280, 200, 'CAS, invoices plus books', rows([('Sales invoice', '<span class="num">SI-0001-000245</span>'), ('Books of accounts', ''), ('2307, SLSP, SAWT', ''), ('Audit trail', '')])
           + '<div style="padding:9px 12px"><span class="p bl">One system</span></div>', extra='border:2px solid #3167CA;z-index:3;' + tilt(-8, 0, 'right center'))
     + mark('idea', 64, 40, 32, 10))
 
@@ -281,14 +280,14 @@ cells = [''] * 5 + [str(d) for d in range(1, 32)]
 cal = ''.join(f'<span style="height:20px;display:flex;align-items:center;justify-content:center;border-radius:6px;'
               + ('background:#3167CA;color:#fff;font-weight:700' if c == '1' else 'color:#4C4C63') + f'">{c}</span>' for c in cells)
 B['13-technext-email-start-2027-clean-books'] = dict(alt='January 2027 calendar with the first highlighted next to reconciled opening balances, with Nexi jumping for joy', html=
-    win(24, 38, 240, 204, 'January 2027',
+    win(24, 38, 250, 204, 'January 2027',
         '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:10px 12px 0;font:600 8.5px Inter;color:#8888A0;text-align:center">'
         + ''.join(f'<span>{d}</span>' for d in 'SMTWTFS') + '</div>'
         '<div class="num" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 12px;font:500 10px Inter">' + cal + '</div>', sample=False,
         extra=tilt(16, 0, 'left center') + 'z-index:2;')
     + nx('jump', 492, 40, 214, 8, 1)
-    + win(280, 46, 264, 196, 'Opening balances, 1 Jan', rows([(n, '<span class="p ok">Reconciled</span>') for n in ('Cash in bank', 'Receivables', 'Payables', 'Output VAT')])
-          + '<div style="padding:9px 12px"><span class="p bl">Books start clean</span></div>', extra=tilt(-10, 0, 'right center') + 'z-index:2;')
+    + win(232, 46, 276, 196, 'Opening balances, 1 Jan', rows([(n, '<span class="p ok">Reconciled</span>') for n in ('Cash in bank', 'Receivables', 'Payables', 'Output VAT')])
+          + '<div style="padding:9px 12px"><span class="p bl">Books start clean</span></div>', extra=tilt(-10, 0, 'right center') + 'z-index:3;')
     + mark('star', 600, 20, 22) + mark('star', 576, 34, 14, 15) + mark('star', 624, 52, 12) + mark('heart', 556, 22, 14, -12))
 
 
@@ -303,17 +302,17 @@ POSE = {'think': (.722, .56), 'wow': (.668, .50), 'celebrate': (1.020, .50), 'he
         'jump': (.877, .50)}
 # slug prefix: pose, side, (content min x, content max x), marks relative to head centre/top (kind, dx, dy, size, rot)
 NXP = {
-    '01': ('think', 'L', (56, 614), [('q', -14, -40, 30, -12), ('q', 20, -50, 18, 10)]),
+    '01': ('think', 'L', (56, 580), [('q', -14, -40, 30, -12), ('q', 20, -50, 18, 10)]),
     '02': ('wow', 'L', (92, 610), [('ex', -24, -44, 30, -12), ('ex', 2, -50, 22, 6), ('sweat', 40, -18, 18)]),
     '03': ('celebrate', 'R', (18, 562), [('star', 26, -40, 22), ('star', 50, -12, 14, 20), ('star', -12, -26, 12)]),
     '04': ('hello', 'R', (20, 552), [('star', 30, -36, 16), ('star', 8, -18, 10)]),
     '05': ('point-right', 'L', (96, 628), [('idea', -14, -48, 30, -8)]),
-    '06': ('shrug', 'R', (18, 530), [('sweat', 26, -24, 20), ('vein', 46, -44, 20)]),
+    '06': ('shrug', 'R', (18, 482), [('sweat', 26, -24, 20), ('vein', 46, -44, 20)]),
     '07': ('turn-left', 'R', (16, 548), [('dots', 20, -44, 28)]),
     '08': ('love', 'R', (20, 558), [('heart', 26, -36, 22, 12), ('heart', 50, -10, 14, -10)]),
-    '09': ('turn-right', 'L', (98, 616), [('idea', -12, -50, 30, 10)]),
+    '09': ('turn-right', 'L', (98, 580), [('idea', -12, -50, 30, 10)]),
     '10': ('clap', 'L', (110, 614), [('star', 18, -36, 18), ('star', 42, -14, 12, 20), ('star', -24, -16, 10)]),
-    '13': ('jump', 'R', (24, 544), [('star', 26, -44, 22), ('star', 2, -30, 14, 15), ('star', 50, -14, 12), ('heart', -26, -38, 14, -12)]),
+    '13': ('jump', 'R', (24, 508), [('star', 26, -44, 22), ('star', 2, -30, 14, 15), ('star', 50, -14, 12), ('heart', -26, -38, 14, -12)]),
 }
 NH, NTOP, HCX = 176, 74, 68          # Nexi height, top, head centre distance from the edge
 ZONE = {'L': (116, 628), 'R': (12, 524)}  # where the stage must fit (leaves Nexi's head clear)
