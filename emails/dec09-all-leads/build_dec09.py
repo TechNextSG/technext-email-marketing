@@ -66,7 +66,7 @@ E['01-technext-email-eis-coverage-check'] = dict(
     subject='Check if the 31 December e-invoicing rule covers you',
     pre='Three questions decide it. Run them with your accountant in five minutes, then see where our 5 Days* BIR CAS Set&#8209;Up fits.',
     eyebrow='BIR e&#8209;invoicing check',
-    h1=f'Is your business covered by {hl("BIR e&#8209;invoicing")}?',
+    h1=f'Is your business covered by {hl("BIR&nbsp;e&#8209;invoicing")}?',
     sub='Three questions settle it, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('Most businesses we speak to are still not sure if the BIR e&#8209;invoicing rule covers them. Not knowing costs more time than the answer does.')
@@ -126,7 +126,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
     subject='Keep your current software and still set up your BIR CAS',
     pre='No system swap and no December retraining. Our 5 Days* BIR CAS Set&#8209;Up connects to the POS or accounting software your team already uses.',
     eyebrow='No system swap',
-    h1=f'Set up {hl("BIR CAS")} and keep your current software',
+    h1=f'Set up {hl("BIR CAS")} and keep your current&nbsp;software',
     body=lambda: hi()
     + hook('The worry we hear most from finance teams: &ldquo;We cannot retrain everyone right now.&rdquo; You do not have to.')
     + p('Here is the difference between swapping your whole system and what we actually do:', 20, 16, 26)
@@ -146,7 +146,7 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
     subject='Book 15 minutes and leave with your BIR CAS plan',
     pre='Exactly what happens after you book: one short talk, a plan in plain terms, then your 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='How it works',
-    h1=f'Book 15 minutes, leave with your {hl("BIR CAS plan")}',
+    h1=f'Book 15 minutes, leave with your {hl("BIR&nbsp;CAS plan")}',
     body=lambda: hi()
     + hook('Booking a call with a vendor usually means an hour of slides. Ours is 15 minutes, and you leave with a plan.')
     + steps([('A 15&#8209;minute talk', 'Online, with our BIR Compliance Expert. We ask how you invoice and keep your books today.'),
@@ -165,7 +165,7 @@ E['06-technext-email-clean-six-records'] = dict(
     subject='Clean these 6 records before 31 December',
     pre='The fastest set&#8209;ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For your finance team',
-    h1=f'Six records to clean before your {hl("BIR CAS set&#8209;up")}',
+    h1=f'Six records to clean before your {hl("BIR&nbsp;CAS set&#8209;up")}',
     sub='Sort them this week, ahead of the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('The set&#8209;ups that run fastest all have one thing in common: the data was clean before anyone touched the system.')
@@ -210,7 +210,7 @@ E['08-technext-email-owner-four-questions'] = dict(
     subject='Ask your accountant these 4 questions this week',
     pre='A two&#8209;minute brief for business owners on the 31 December BIR e&#8209;invoicing deadline. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='For business owners',
-    h1=f'Four {hl("e&#8209;invoicing")} questions for your accountant',
+    h1=f'Four {hl("e&#8209;invoicing")} questions for your&nbsp;accountant',
     sub='Get the answers this week, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     body=lambda: hi()
     + hook('You do not need to learn the BIR rules. You need four clear answers from the person who keeps your books.')
@@ -229,7 +229,7 @@ E['09-technext-email-cas-or-cba'] = dict(
     subject='Find out if you need a CAS or a CBA',
     pre='Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='CAS or CBA',
-    h1=f'{hl("BIR CAS")} or CBA, find out which one is yours',
+    h1=f'{hl("BIR CAS")} or CBA, know which is&nbsp;yours',
     body=lambda: hi()
     + hook('Half the questions we get start with &ldquo;do we need a CAS or a CBA?&rdquo; The answer depends on one thing: what your system does.')
     + K.compare(['CBA', 'CAS'], [
@@ -297,7 +297,7 @@ E['13-technext-email-start-2027-clean-books'] = dict(
     subject='Start 2027 on a clean BIR CAS',
     pre='New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set&#8209;Up.',
     eyebrow='New year, new books',
-    h1=f'Start 2027 on {hl("one BIR CAS")}, with clean books',
+    h1=f'Start 2027 on {hl("one BIR CAS")}, with clean&nbsp;books',
     body=lambda: hi()
     + hook('January is the one month your books start fresh. It is the cleanest moment to bring your invoices and books onto one system.')
     + K.checks(['Invoices issued from the system, in series, per branch',
