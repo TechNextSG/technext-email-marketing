@@ -1,4 +1,4 @@
-A two-minute brief for business owners on the 31 December BIR e-invoicing deadline. 5 Days* BIR CAS Set-Up.
+A two-minute brief for business owners on BIR e-invoicing. 5 Days* BIR CAS Set-Up.
 
 FOUR E-INVOICING QUESTIONS FOR YOUR ACCOUNTANT
 Get the answers this week, before the 31 December BIR EIS (E-Invoicing) Deadline.
@@ -6,7 +6,7 @@ Get the answers this week, before the 31 December BIR EIS (E-Invoicing) Deadline
 Hi {first name},
 You do not need to learn the BIR rules. You need four clear answers from the person who keeps your books.
 1
-Are we covered by the 31 December e-invoicing rule?
+Are we covered by the e-invoicing rule?
 If yes, as which group: CAS or CBA user, large taxpayer or online seller.
 2
 Can our system issue invoices on its own?
@@ -18,8 +18,8 @@ Does it match the system we actually use today, branches included?
 What do you need from me to finish this?
 A budget, the data or a decision. Get it on one page.
 Two or more answers came back "not sure"? Forward this email to your accountant and book 15 minutes with us together.
-That is what our 5 Days* BIR CAS Set-Up comes in: we set up the system that issues your invoices and keeps your books, connected to the POS or accounting software you already use, as quick as 5 Days*.
-Talk to BIR Expert Adviser -> (https://technext.odoo.com/book/c82cf8a9)
+That is where our 5 Days* BIR CAS Set-Up comes in: we set up the system that issues your invoices and keeps your books, connected to the POS or accounting software you already use, as quick as 5 Days*.
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 15 minutes, online, at no charge, with our BIR Compliance Expert. Your current system stays.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
@@ -29,7 +29,7 @@ TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
 
 You are receiving this because you contacted TechNext through our website, booking page, ads or email. Not relevant any more? Unsubscribe below and we will stop.
 *5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
-TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TechNext is an Odoo Ready Partner (Singapore). We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
 TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
 
 Unsubscribe: /unsubscribe_from_list

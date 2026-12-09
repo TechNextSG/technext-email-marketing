@@ -1,19 +1,19 @@
-Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set-Up.
+Any e-invoicing provider you use must hold BIR accreditation. Six questions to ask every one of them. 5 Days* BIR CAS Set-Up.
 
 SIX QUESTIONS BEFORE YOU PICK AN E-INVOICING PROVIDER
 Ask them before the 31 December BIR EIS (E-Invoicing) Deadline.
 
 Hi {first name},
-Under RMC 110-2026, your invoices reach the BIR's EIS through an e-invoicing service provider. Choose badly and you will feel it every month.
+Under RMC 110-2026, an e-invoicing service provider must hold BIR accreditation before it sells its solution. Choose badly and you will feel it every month.
 Before you sign with one, ask:
 1
-Are you accredited under RMC 110-2026?
-Ask for the proof, not a logo.
+Is your solution accredited under RMC 110-2026?
+Accreditation covers a specific solution, not the company. Ask for the certificate.
 2
 Which systems do you connect to?
 If yours is not on the list, the connection is a separate project.
 3
-Who fixes a rejected invoice?
+Who fixes an invoice error?
 Find out who reads the error and who corrects the record.
 4
 How are you priced?
@@ -23,10 +23,10 @@ Where is our data stored, and for how long?
 Your invoices are tax records. Know where they live.
 6
 Who answers in the last week of December?
-Support matters most when everyone sends at once.
+Year-end is when every finance team needs help at once.
 One thing comes before any provider: your system has to generate, number and lock each invoice. That is what our 5 Days* BIR CAS Set-Up covers, as quick as 5 Days*.
-The system has no built-in EIS connection, and TechNext does not provide one. If you are covered, we assess the provider options with you and quote any connection separately.
-Talk to BIR Expert Adviser -> (https://technext.odoo.com/book/c82cf8a9)
+Sending invoice data to the BIR's EIS is a separate step, with rules still to come. The system has no built-in EIS connection, and TechNext does not provide one. When you need one, we assess the provider options with you and quote any connection separately.
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 15 minutes, online, at no charge, with our BIR Compliance Expert. Your current system stays.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
@@ -36,7 +36,7 @@ TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
 
 You are receiving this because you contacted TechNext through our website, booking page, ads or email. Not relevant any more? Unsubscribe below and we will stop.
 *5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
-TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TechNext is an Odoo Ready Partner (Singapore). We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
 TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
 
 Unsubscribe: /unsubscribe_from_list

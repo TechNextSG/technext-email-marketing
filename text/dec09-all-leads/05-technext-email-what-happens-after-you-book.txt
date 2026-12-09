@@ -1,8 +1,7 @@
 Exactly what happens after you book: one short talk, a plan in plain terms, then your 5 Days* BIR CAS Set-Up.
 
-BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026
-
 BOOK 15 MINUTES, LEAVE WITH YOUR BIR CAS PLAN
+One short talk, then your set-up, before the 31 December BIR EIS (E-Invoicing) Deadline.
 
 Hi {first name},
 Booking a call with a vendor usually means an hour of slides. Ours is 15 minutes, and you leave with a plan.
@@ -34,7 +33,7 @@ In person or by email. The decision is the BIR's.
 We draft the system description with you; your company signs it.
 ->Your accountant confirms coverage
 Which rules apply to you and from when.
-Talk to BIR Expert Adviser -> (https://technext.odoo.com/book/c82cf8a9)
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 Pick a slot this week, Monday to Saturday. Prefer a phone call? Reply with your mobile number and a good time.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
@@ -44,7 +43,7 @@ TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
 
 You are receiving this because you contacted TechNext through our website, booking page, ads or email. Not relevant any more? Unsubscribe below and we will stop.
 *5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
-TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TechNext is an Odoo Ready Partner (Singapore). We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
 TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
 
 Unsubscribe: /unsubscribe_from_list

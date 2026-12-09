@@ -11,7 +11,7 @@
   "file": "02-technext-email-pdf-is-not-an-einvoice.html",
   "num": "02",
   "subject": "Your PDF invoice is not a BIR e-invoice",
-  "preview": "Four assumptions finance teams make about the 31 December BIR e‑invoicing deadline, and the facts behind each. 5 Days* BIR CAS Set‑Up.",
+  "preview": "Four assumptions finance teams make about BIR e‑invoicing, and the facts behind each. 5 Days* BIR CAS Set‑Up.",
   "seg": "C · Lost: no reason, No-show, Too small (54)",
   "send": "Tue 15 Dec, 10:00 (C)"
  },
@@ -51,7 +51,7 @@
   "file": "07-technext-email-einvoicing-provider-questions.html",
   "num": "07",
   "subject": "Six questions before you pick an e-invoicing provider",
-  "preview": "Invoices reach the BIR EIS through a service provider you choose. Six questions to ask every one of them. 5 Days* BIR CAS Set‑Up.",
+  "preview": "Any e‑invoicing provider you use must hold BIR accreditation. Six questions to ask every one of them. 5 Days* BIR CAS Set‑Up.",
   "seg": "A · Open: New, Contacted, Discovery (61)",
   "send": "Spare (A or C, December)"
  },
@@ -59,7 +59,7 @@
   "file": "08-technext-email-owner-four-questions.html",
   "num": "08",
   "subject": "Four e-invoicing questions for your accountant",
-  "preview": "A two‑minute brief for business owners on the 31 December BIR e‑invoicing deadline. 5 Days* BIR CAS Set‑Up.",
+  "preview": "A two‑minute brief for business owners on BIR e‑invoicing. 5 Days* BIR CAS Set‑Up.",
   "seg": "D · Lost: Not a prospect (159, review first)",
   "send": "Tue 15 Dec, 10:00 (D, after review)"
  },
@@ -83,7 +83,7 @@
   "file": "11-technext-email-reply-1-2-3.html",
   "num": "11",
   "subject": "Reply with 1, 2 or 3",
-  "preview": "One number tells us what you need before the 31 December BIR e‑invoicing deadline. 5 Days* BIR CAS Set‑Up.",
+  "preview": "One number tells us what you need next. 5 Days* BIR CAS Set‑Up.",
   "seg": "C + D (213)",
   "send": "Mon 21 Dec, 09:00 (C, D)"
  },
@@ -91,7 +91,7 @@
   "file": "12-technext-email-book-before-the-holidays.html",
   "num": "12",
   "subject": "Book now before the holidays close your December",
-  "preview": "Christmas and New Year take a big bite out of the last weeks before the 31 December deadline. 5 Days* BIR CAS Set‑Up.",
+  "preview": "Christmas and New Year take a big bite out of the last weeks of the year. 5 Days* BIR CAS Set‑Up.",
   "seg": "A · Open: New, Contacted, Discovery (61)",
   "send": "Tue 22 Dec, 09:00 (A, not booked)"
  },

@@ -199,7 +199,7 @@ B['05-technext-email-what-happens-after-you-book'] = dict(alt='Book a 15 minute 
 # 06 the email's SIX records as a clean-up list (4 clean, 2 to fix) + a zoomed customer record missing its TIN;
 # Nexi peeks from behind that record, sighing at the mess (sweat + small vein), never at the reader.
 CL = (('Customer TINs and names', 'am', 'To fix'), ('Customer addresses', 'am', 'To fix'), ('Invoice series per branch', 'ok', 'Clean'),
-      ('Chart of accounts', 'ok', 'Clean'), ('Opening balances', 'ok', 'Clean'), ('Products and VAT', 'ok', 'Clean'))
+      ('Chart of accounts', 'ok', 'Clean'), ('Opening balances', 'ok', 'Clean'), ('Products and services', 'ok', 'Clean'))
 B['06-technext-email-clean-six-records'] = dict(alt='Six records to clean before the BIR CAS set-up: four clean, two to fix, and a customer record missing its TIN, with Nexi sighing at the mess', html=
     win(18, 24, 300, 232, 'Clean-up list', ''.join(
         f'<div class="r" style="height:29px;{"background:#FFF8EC" if k == "am" else ""}"><span class="h" style="color:#3167CA;width:12px">{i}</span>'
@@ -209,12 +209,12 @@ B['06-technext-email-clean-six-records'] = dict(alt='Six records to clean before
         extra=tilt(14, 0, 'left center') + 'z-index:2;')
     + nx('shrug', 476, 58, 204, -4, 1)
     + win(268, 64, 214, 152, 'Customer', rows([('Name', 'Mabuhay Foods Inc.'), ('TIN', '<b style="color:#B4321F">Missing</b>'), ('Address', 'Pasig City')])
-          + '<div style="padding:10px 12px"><span class="p am">Fix before 31 Dec</span></div>', extra=tilt(-12, 2, 'right center') + 'z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.6);')
+          + '<div style="padding:10px 12px"><span class="p am">Fix before set-up</span></div>', extra=tilt(-12, 2, 'right center') + 'z-index:3;box-shadow:0 30px 50px -24px rgba(30,70,145,.6);')
     + mark('sweat', 600, 52, 22) + mark('vein', 620, 30, 20))
 
 # 07 three e-invoicing providers on the email's SIX questions; Nexi side-eyes them from behind Provider C ("...")
 def prov(x, y, name, marks, best=False, ex=''):
-    items = ('Accredited, RMC 110-2026', 'Connects to your system', 'Fixes rejected invoices', 'Pricing in writing', 'Says where data is stored', 'Year-end support')
+    items = ('Accredited, RMC 110-2026', 'Connects to your system', 'Fixes invoice errors', 'Pricing in writing', 'Says where data is stored', 'Year-end support')
     body = ''.join(f'<div class="r" style="font-size:10px;height:25px">' + (ico('check', '#137A4A', 12) if m else ico('x', '#C9C6D0', 12)) + f'<span style="{"" if m else "color:#8888A0"}">{t}</span></div>' for t, m in zip(items, marks))
     tag = '<div style="padding:8px 12px"><span class="p bl">Best fit</span></div>' if best else ''
     return win(x, y, 176, 224 if best else 186, name, body + tag, sample=False, extra=('border:2px solid #3167CA;' if best else '') + ex)
@@ -231,7 +231,7 @@ B['08-technext-email-owner-four-questions'] = dict(alt='An email with four quest
     win(20, 56, 318, 170, 'Fwd: 4 questions for your accountant',
         '<div class="r" style="height:26px;color:#4C4C63">' + ico('mail', '#3167CA', 12) + 'To: Accounting team</div>'
         + ''.join(f'<div class="r" style="height:28px"><span class="h" style="color:#3167CA;width:12px">{i}</span>{t}</div>' for i, t in
-                  ((1, 'Covered by the 31 Dec e-invoicing rule?'), (2, 'Can our system issue invoices?'), (3, 'Is our CAS or CBA current?'), (4, 'What do you need from me?'))),
+                  ((1, 'Covered by the e-invoicing rule?'), (2, 'Can our system issue invoices?'), (3, 'Is our CAS or CBA current?'), (4, 'What do you need from me?'))),
         sample=False, extra=tilt(12, 2, 'left center') + 'z-index:2;')
     + nx('love', 536, 64, 206, 10, 1)
     + '<div style="position:absolute;left:376px;top:24px;width:182px;height:300px;border-radius:30px;background:#1F1F3D;padding:9px;z-index:2;'
@@ -241,7 +241,7 @@ B['08-technext-email-owner-four-questions'] = dict(alt='An email with four quest
       '<span style="width:24px;height:24px;border-radius:50%;background:#EAF0FB;display:flex;align-items:center;justify-content:center">' + ico('doc', '#3167CA', 12) + '</span>'
       '<span style="font:600 11px Inter">Accountant</span></div>'
       '<div style="padding:10px;display:flex;flex-direction:column;gap:7px;font:500 10px/1.4 Inter">'
-      '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Can you answer these 4 before 31 Dec?</span>'
+      '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Can you answer these 4 this week?</span>'
       '<span style="align-self:flex-start;max-width:130px;background:#F1F3F8;padding:7px 9px;border-radius:12px 12px 12px 3px">Two I can answer. Two I am not sure.</span>'
       '<span style="align-self:flex-end;max-width:130px;background:#3167CA;color:#fff;padding:7px 9px;border-radius:12px 12px 3px 12px">Let us book 15 min with TechNext together.</span>'
       '</div></div></div>'
