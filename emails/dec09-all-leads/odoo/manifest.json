@@ -5,7 +5,7 @@
   "subject": "Check if BIR e-invoicing covers your business",
   "preview": "Three yes‑or‑no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set‑Up fits.",
   "seg": "A + C (47), then D (17)",
-  "send": "SCHEDULED Thu 10 Dec, 06:00 (A, C, 47) · Fri 11 Dec, 10:00 (D, 17)"
+  "send": "SCHEDULED Thu 10 Dec, 06:00 (A, C, 47) · Fri 11 Dec, 06:00 (D, 17)"
  },
  {
   "file": "02-technext-email-pdf-is-not-an-einvoice.html",
@@ -13,7 +13,7 @@
   "subject": "Your PDF invoice is not a BIR e-invoice",
   "preview": "“We already send PDFs” is the assumption we correct most often. Four myths, four facts. 5 Days* BIR CAS Set‑Up.",
   "seg": "C · Lost, could come back (19)",
-  "send": "Mon 14 Dec, 10:00 (C)"
+  "send": "Mon 14 Dec, 06:00 (C)"
  },
  {
   "file": "03-technext-email-cas-reports-from-one-setup.html",
@@ -21,7 +21,7 @@
   "subject": "Every BIR report from one BIR CAS set-up",
   "preview": "Books, 2307, SLSP and SAWT printed from the records you already keep. No more month‑end rebuilds. 5 Days* BIR CAS Set‑Up.",
   "seg": "A · Open leads (28)",
-  "send": "Mon 14 Dec, 10:00 (A)"
+  "send": "Mon 14 Dec, 06:00 (A)"
  },
  {
   "file": "04-technext-email-keep-your-current-software.html",
@@ -29,7 +29,7 @@
   "subject": "Set up BIR CAS and keep your current software",
   "preview": "No system swap and no December retraining. Our 5 Days* BIR CAS Set‑Up connects to the POS or accounting software your team already uses.",
   "seg": "A + C",
-  "send": "Tue 19 Jan, 10:00 (A, C)"
+  "send": "Tue 19 Jan, 06:00 (A, C)"
  },
  {
   "file": "05-technext-email-what-happens-after-you-book.html",
@@ -37,7 +37,7 @@
   "subject": "Book 15 minutes, leave with your BIR CAS plan",
   "preview": "15 minutes, no slides, and you leave knowing what to set up and when. Then your 5 Days* BIR CAS Set‑Up.",
   "seg": "A · Open leads (28)",
-  "send": "Wed 16 Dec, 10:00 (A)"
+  "send": "Wed 16 Dec, 06:00 (A)"
  },
  {
   "file": "06-technext-email-clean-six-records.html",
@@ -45,7 +45,7 @@
   "subject": "Six records to clean before your BIR CAS set-up",
   "preview": "The fastest set‑ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set‑Up.",
   "seg": "C · Lost, could come back (19)",
-  "send": "Wed 16 Dec, 10:00 (C)"
+  "send": "Wed 16 Dec, 06:00 (C)"
  },
  {
   "file": "07-technext-email-einvoicing-provider-questions.html",
@@ -53,7 +53,7 @@
   "subject": "Six questions before you pick an e-invoicing provider",
   "preview": "Any e‑invoicing provider you use must hold BIR accreditation. Six questions to ask every one of them. 5 Days* BIR CAS Set‑Up.",
   "seg": "A · Open leads (28)",
-  "send": "Fri 18 Dec, 10:00 (A)"
+  "send": "Fri 18 Dec, 06:00 (A)"
  },
  {
   "file": "08-technext-email-owner-four-questions.html",
@@ -61,7 +61,7 @@
   "subject": "Four e-invoicing questions for your accountant",
   "preview": "Four questions, one page, two minutes. Forward it to your accountant and you will both know where you stand. 5 Days* BIR CAS Set‑Up.",
   "seg": "D · Not a prospect, 17 businesses",
-  "send": "Tue 15 Dec, 10:00 (D, 17)"
+  "send": "Tue 15 Dec, 06:00 (D, 17)"
  },
  {
   "file": "09-technext-email-cas-or-cba.html",
@@ -69,7 +69,7 @@
   "subject": "BIR CAS or CBA, know which is yours",
   "preview": "Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set‑Up.",
   "seg": "A + C",
-  "send": "Tue 12 Jan, 10:00 (A, C)"
+  "send": "Tue 12 Jan, 06:00 (A, C)"
  },
  {
   "file": "10-technext-email-how-we-work.html",
@@ -77,7 +77,7 @@
   "subject": "BIR Compliance Experts who advise first, then set up",
   "preview": "Who you will actually work with, how we work, and what 142 delivered projects taught us. 5 Days* BIR CAS Set‑Up.",
   "seg": "C, then A",
-  "send": "Fri 18 Dec, 10:00 (C) · Tue 26 Jan, 10:00 (A)"
+  "send": "Fri 18 Dec, 06:00 (C) · Tue 26 Jan, 06:00 (A)"
  },
  {
   "file": "11-technext-email-reply-1-2-3.html",
@@ -85,7 +85,7 @@
   "subject": "Reply with 1, 2 or 3",
   "preview": "One number tells us what you need next. 5 Days* BIR CAS Set‑Up.",
   "seg": "C + D",
-  "send": "Mon 21 Dec, 09:00 (C, D)"
+  "send": "Mon 21 Dec, 06:00 (C, D)"
  },
  {
   "file": "12-technext-email-book-before-the-holidays.html",
@@ -93,7 +93,7 @@
   "subject": "Book now before the holidays close your December",
   "preview": "Christmas and New Year take a big bite out of the last weeks of the year. 5 Days* BIR CAS Set‑Up.",
   "seg": "A · not booked yet",
-  "send": "Tue 22 Dec, 09:00 (A, not booked)"
+  "send": "Tue 22 Dec, 06:00 (A, not booked)"
  },
  {
   "file": "13-technext-email-start-2027-clean-books.html",
@@ -101,6 +101,6 @@
   "subject": "Start 2027 on one BIR CAS, with clean books",
   "preview": "New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set‑Up.",
   "seg": "A + C",
-  "send": "Tue 5 Jan, 10:00 (A, C)"
+  "send": "Tue 5 Jan, 06:00 (A, C)"
  }
 ]

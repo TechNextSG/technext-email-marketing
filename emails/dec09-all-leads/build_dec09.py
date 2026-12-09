@@ -98,7 +98,7 @@ E = {}
 
 # ---------------------------------------------------------------- 01 coverage
 E['01-technext-email-eis-coverage-check'] = dict(
-    seg='A + C (47), then D (17)', send='SCHEDULED Thu 10 Dec, 06:00 (A, C, 47) &middot; Fri 11 Dec, 10:00 (D, 17)', layout='card', strip=False,
+    seg='A + C (47), then D (17)', send='SCHEDULED Thu 10 Dec, 06:00 (A, C, 47) &middot; Fri 11 Dec, 06:00 (D, 17)', layout='card', strip=False,
     angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
     subject='Check if BIR e-invoicing covers your business',
     pre='Three yes&#8209;or&#8209;no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set&#8209;Up fits.',
@@ -123,7 +123,7 @@ E['01-technext-email-eis-coverage-check'] = dict(
 
 # ---------------------------------------------------------------- 02 myths
 E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
-    seg=SEG_C, send='Mon 14 Dec, 10:00 (C)', layout='card', strip=False,
+    seg=SEG_C, send='Mon 14 Dec, 06:00 (C)', layout='card', strip=False,
     angle='Myth-busting: four costly assumptions', video='30 sec reel "A PDF is not an e-invoice" (myth vs fact cards)',
     subject='Your PDF invoice is not a BIR e-invoice',
     pre='&ldquo;We already send PDFs&rdquo; is the assumption we correct most often. Four myths, four facts. 5 Days* BIR CAS Set&#8209;Up.',
@@ -152,7 +152,7 @@ E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
 
 # ---------------------------------------------------------------- 03 outputs
 E['03-technext-email-cas-reports-from-one-setup'] = dict(
-    seg=SEG_A, send='Mon 14 Dec, 10:00 (A)', layout='card', strip=False,
+    seg=SEG_A, send='Mon 14 Dec, 06:00 (A)', layout='card', strip=False,
     sub='Books, 2307, SLSP and SAWT from the same records, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     angle='Show the result: the reports they get', video='60 to 90 sec screen walk: invoice posted, then books, 2307, SLSP, SAWT printed (sample data)',
     subject='Every BIR report from one BIR CAS set-up',
@@ -176,7 +176,7 @@ E['03-technext-email-cas-reports-from-one-setup'] = dict(
 
 # ---------------------------------------------------------------- 04 keep software
 E['04-technext-email-keep-your-current-software'] = dict(
-    seg='A + C', send='Tue 19 Jan, 10:00 (A, C)', layout='card', strip=False,
+    seg='A + C', send='Tue 19 Jan, 06:00 (A, C)', layout='card', strip=False,
     angle='Remove the fear: no system swap', video=None,
     subject='Set up BIR CAS and keep your current software',
     pre='No system swap and no December retraining. Our 5 Days* BIR CAS Set&#8209;Up connects to the POS or accounting software your team already uses.',
@@ -201,7 +201,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
 
 # ---------------------------------------------------------------- 05 how it works
 E['05-technext-email-what-happens-after-you-book'] = dict(
-    seg=SEG_A, send='Wed 16 Dec, 10:00 (A)', layout='card', strip=False,
+    seg=SEG_A, send='Wed 16 Dec, 06:00 (A)', layout='card', strip=False,
     sub='One short talk, then your set&#8209;up, before the 31 December BIR EIS (E&#8209;Invoicing) Deadline.',
     angle='Lower the barrier: the next step is small', video='45 sec "How it works" with Nexi (book, plan, set-up; no day-by-day)',
     subject='Book 15 minutes, leave with your BIR CAS plan',
@@ -225,7 +225,7 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
 
 # ---------------------------------------------------------------- 06 data clean-up
 E['06-technext-email-clean-six-records'] = dict(
-    seg=SEG_C, send='Wed 16 Dec, 10:00 (C)', layout='card', strip=False,
+    seg=SEG_C, send='Wed 16 Dec, 06:00 (C)', layout='card', strip=False,
     angle='Useful work they can do today, with or without us', video=None,
     subject='Six records to clean before your BIR CAS set-up',
     pre='The fastest set&#8209;ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
@@ -251,7 +251,7 @@ E['06-technext-email-clean-six-records'] = dict(
 
 # ---------------------------------------------------------------- 07 provider questions
 E['07-technext-email-einvoicing-provider-questions'] = dict(
-    seg=SEG_A, send='Fri 18 Dec, 10:00 (A)', layout='card', strip=False,
+    seg=SEG_A, send='Fri 18 Dec, 06:00 (A)', layout='card', strip=False,
     angle='Buyer guide: protect them from a bad provider', video=None,
     subject='Six questions before you pick an e-invoicing provider',
     pre='Any e&#8209;invoicing provider you use must hold BIR accreditation. Six questions to ask every one of them. 5 Days* BIR CAS Set&#8209;Up.',
@@ -275,7 +275,7 @@ E['07-technext-email-einvoicing-provider-questions'] = dict(
 
 # ---------------------------------------------------------------- 08 owner brief
 E['08-technext-email-owner-four-questions'] = dict(
-    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, 17)', layout='card', strip=False,
+    seg=SEG_D, send='Tue 15 Dec, 06:00 (D, 17)', layout='card', strip=False,
     angle='Business owner brief: forwardable to the accountant', video=None,
     subject='Four e-invoicing questions for your accountant',
     pre='Four questions, one page, two minutes. Forward it to your accountant and you will both know where you stand. 5 Days* BIR CAS Set&#8209;Up.',
@@ -299,7 +299,7 @@ E['08-technext-email-owner-four-questions'] = dict(
 
 # ---------------------------------------------------------------- 09 CAS or CBA
 E['09-technext-email-cas-or-cba'] = dict(
-    seg='A + C', send='Tue 12 Jan, 10:00 (A, C)', layout='card', strip=False,
+    seg='A + C', send='Tue 12 Jan, 06:00 (A, C)', layout='card', strip=False,
     angle='Education: register the right thing', video='60 sec "CAS or CBA?" explainer (two-column compare)',
     subject='BIR CAS or CBA, know which is yours',
     pre='Two registrations that sound alike and cover different things. The short version, so your team registers the right one. 5 Days* BIR CAS Set&#8209;Up.',
@@ -324,7 +324,7 @@ E['09-technext-email-cas-or-cba'] = dict(
 
 # ---------------------------------------------------------------- 10 proof / how we work
 E['10-technext-email-how-we-work'] = dict(
-    seg='C, then A', send='Fri 18 Dec, 10:00 (C) &middot; Tue 26 Jan, 10:00 (A)', layout='card', strip=False,
+    seg='C, then A', send='Fri 18 Dec, 06:00 (C) &middot; Tue 26 Jan, 06:00 (A)', layout='card', strip=False,
     angle='Trust: who they will work with', video='30 sec team intro: BIR Compliance Experts, Taguig City office (no names)',
     subject='BIR Compliance Experts who advise first, then set up',
     pre='Who you will actually work with, how we work, and what 142 delivered projects taught us. 5 Days* BIR CAS Set&#8209;Up.',
@@ -346,7 +346,7 @@ E['10-technext-email-how-we-work'] = dict(
 
 # ---------------------------------------------------------------- 11 reply 1-2-3 (letter)
 E['11-technext-email-reply-1-2-3'] = dict(
-    seg='C + D', send='Mon 21 Dec, 09:00 (C, D)', layout='letter', strip=False,
+    seg='C + D', send='Mon 21 Dec, 06:00 (C, D)', layout='letter', strip=False,
     angle='Re-engage: one-number reply, easy exit', video=None,
     subject='Reply with 1, 2 or 3',
     pre='One number tells us what you need next. 5 Days* BIR CAS Set&#8209;Up.',
@@ -364,7 +364,7 @@ E['11-technext-email-reply-1-2-3'] = dict(
 
 # ---------------------------------------------------------------- 12 before the holidays (letter)
 E['12-technext-email-book-before-the-holidays'] = dict(
-    seg='A &middot; not booked yet', send='Tue 22 Dec, 09:00 (A, not booked)', layout='letter', strip=False,
+    seg='A &middot; not booked yet', send='Tue 22 Dec, 06:00 (A, not booked)', layout='letter', strip=False,
     angle='Urgency: the holidays shrink December', video=None,
     subject='Book now before the holidays close your December',
     pre='Christmas and New Year take a big bite out of the last weeks of the year. 5 Days* BIR CAS Set&#8209;Up.',
@@ -380,7 +380,7 @@ E['12-technext-email-book-before-the-holidays'] = dict(
 
 # ---------------------------------------------------------------- 13 new year (evergreen)
 E['13-technext-email-start-2027-clean-books'] = dict(
-    seg='A + C', send='Tue 5 Jan, 10:00 (A, C)', layout='card', strip=False,
+    seg='A + C', send='Tue 5 Jan, 06:00 (A, C)', layout='card', strip=False,
     angle='Fresh start: January is the cleanest moment', video=None,
     subject='Start 2027 on one BIR CAS, with clean books',
     pre='New year, new books. If your CAS or CBA still runs on spreadsheets and workarounds, January is the month to sort it. 5 Days* BIR CAS Set&#8209;Up.',
@@ -459,7 +459,7 @@ header p{{color:var(--body);margin:0 0 6px;max-width:860px}}
 iframe{{border:1px solid var(--line);border-radius:12px;background:#F3F5FA}}.d{{width:700px;height:900px;flex:none}}.m{{width:375px;height:900px;flex:none}}
 .files a{{color:var(--blue);font-weight:600}}.status{{background:#E6F4EC;color:#1E5E3E;border-radius:10px;padding:10px 14px}}.status a{{color:#1E5E3E;font-weight:700}}.key td:first-child{{width:56px;font-size:15px;color:var(--blue)}}.key .off td{{color:var(--muted)}}.note{{font-size:13px}}@media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
 <header><h1>Email drip for existing leads in Odoo CRM &middot; Dec 2026 to Jan 2027</h1>
-<p class="status"><b>Status 9 Dec:</b> all 13 emails are in Odoo as drafts #7&ndash;#19, plus #20 (email 01 for group D). <b>Scheduled:</b> 01 &rarr; A + C (47 leads) Thu 10 Dec 06:00 &middot; 01 &rarr; D (17 businesses) Fri 11 Dec 10:00. Every other send waits for the owner&rsquo;s go. Full plan: <a href="plan/00-technext-email-marketing-plan.html">funnel plan and send checklist</a>.</p>
+<p class="status"><b>Status 9 Dec:</b> all 13 emails are in Odoo as drafts #7&ndash;#19, plus #20 (email 01 for group D). <b>Scheduled:</b> 01 &rarr; A + C (47 leads) Thu 10 Dec 06:00 &middot; 01 &rarr; D (17 businesses) Fri 11 Dec 06:00. Every other send waits for the owner&rsquo;s go. Full plan: <a href="plan/00-technext-email-marketing-plan.html">funnel plan and send checklist</a>.</p>
 <table class="tbl key"><tr><th>Group</th><th>Who</th><th>People</th><th>Different emails each lead gets</th></tr><tr><td><b>A</b></td><td>Open leads: New, Contacted or Discovery, no meeting in the last 14 days or coming up</td><td>28</td><td><b>5 in December</b> (01, 03, 05, 07, 12) + 4 in January</td></tr><tr class="off"><td><b>B</b></td><td>Hot deals (Solution Mapping, Proposal, Negotiation) and Won</td><td>21 + 2</td><td>None: Jeric one&#8209;to&#8209;one</td></tr><tr><td><b>C</b></td><td>Lost but could come back: no&#8209;show, too small, or lost with no reason</td><td>19</td><td><b>5 in December</b> (01, 02, 06, 10, 11) + 3 in January</td></tr><tr><td><b>D</b></td><td>Lost as &ldquo;Not a prospect&rdquo;: real businesses only (job applicants, individuals, government, vendors, overseas left out)</td><td>17 of 161</td><td><b>3 in December</b> (01, 08, 11)</td></tr></table>
 <p class="note">Counts from the 9 Dec check. Before every send the list is filtered again: team and test addresses, bookings, replies and unsubscribes come out. The name field shows as &ldquo;Maria&rdquo; in previews.</p>
 <p>Offer in every email: {OFFER}. Hook: BIR EIS (E&#8209;invoicing) deadline, 31 Dec 2026. CTA: {CTA}.</p></header>
