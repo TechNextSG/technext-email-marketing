@@ -34,6 +34,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
 .why b{display:block;font:700 14.5px/1.3 var(--head);color:var(--ink);margin-bottom:4px}
 .why span{display:block;font-size:13.5px;line-height:1.45}
+.status.go{background:var(--green-l);color:var(--green)}.status.go i{background:var(--green)}
 .status i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
 
 /* funnel */
@@ -109,6 +110,15 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .chain b{font:800 12.5px/1 var(--head);background:var(--blue-l);color:var(--blue);border-radius:6px;padding:6px 8px}
 .chain i{font-style:normal;color:var(--muted)}
 
+.runbook{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.rb-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.rb-col h2{font-size:20px;margin-bottom:12px}
+.rb-col ol{margin:0;padding-left:20px}.rb-col ol li{font-size:13.5px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
+.rb-col ol li b{font-family:var(--head)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--blue-l)}
+.tl li{position:relative;padding:0 0 12px 16px;font-size:13.5px;line-height:1.45}
+.tl li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.tl b{display:block;font:700 13.5px/1.3 var(--head);color:var(--ink)}
 /* bottom panels */
 .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 .panel{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
@@ -128,7 +138,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
   .stage .num{left:-8px;top:-10px}
   .w92,.w84{max-width:100%}
   .removed{grid-template-columns:1fr 1fr}
-  .segs,.outs,.after,.panels,.why{grid-template-columns:1fr}
+  .segs,.outs,.after,.panels,.why,.runbook{grid-template-columns:1fr}
   .big strong{font-size:36px}
 }
 @media print{body{background:#fff}.page{max-width:none}.card,.panel,.hero{break-inside:avoid}}
@@ -152,7 +162,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
       <span class="fact"><b>Goal</b> booking on /appointment/2</span>
       <span class="fact"><b>Run</b> 10 Dec 2026 &rarr; 26 Jan 2027</span>
     </div>
-    <div class="status"><i></i>Now: 13 drafts in Odoo · email 01 has 47 leads loaded · nothing scheduled, waiting for your go</div>
+    <div class="status go"><i></i>Scheduled: email 01 &rarr; 47 leads (A + C), Thu 10 Dec 10:00 · email 01 &rarr; 17 businesses (D), Fri 11 Dec 10:00</div>
     <div class="why">
       <div><b>Warm, not cold</b><span>Every person on the list contacted us first. They know the name and the problem.</span></div>
       <div><b>A reason to act now</b><span>The deadline is real, and each email answers one question their accountant is already asking.</span></div>
@@ -202,7 +212,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
         <div class="segs">
           <div class="seg a"><span class="tag">A</span><h3>Open leads</h3><p>New, Contacted or Discovery, no meeting yet</p><div class="n">28<small>ready</small></div><span class="pill ok">History checked</span></div>
           <div class="seg c"><span class="tag">C</span><h3>Lost, could come back</h3><p>No-show, too small, or lost with no reason</p><div class="n">19<small>ready</small></div><span class="pill ok">History checked</span></div>
-          <div class="seg d"><span class="tag">D</span><h3>Lost as "Not a prospect"</h3><p>Softer touch: only 3 emails</p><div class="n">~159<small>to review</small></div><span class="pill wait">Check before 11 Dec</span></div>
+          <div class="seg d"><span class="tag">D</span><h3>Lost as "Not a prospect"</h3><p>Real businesses only. Job applicants, individuals, government, vendors and overseas contacts left out. Softer touch: 3 emails</p><div class="n">17<small>of 161 kept</small></div><span class="pill ok">History checked</span></div>
         </div>
       </div>
     </div>
@@ -238,7 +248,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
             <div class="cell"></div>
 <div class="lh rd"><b>D · Not a prospect</b><span>3 emails</span></div>
 <div class="cell"></div>
-            <div class="em rd"><b>01</b><span>Check if BIR e-invoicing covers your business</span><em>after review</em></div>
+            <div class="em rd"><b>01</b><span>Check if BIR e-invoicing covers your business</span><em>17 businesses</em></div>
             <div class="cell"></div>
             <div class="em rd"><b>08</b><span>Four e-invoicing questions for your accountant</span></div>
             <div class="cell"></div>
@@ -302,6 +312,32 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 
   </div>
 
+
+  <section class="runbook">
+    <div class="rb-col">
+      <div class="eyebrow">Before every send</div>
+      <h2>The send checklist</h2>
+      <ol>
+        <li><b>Re-run the lead filter.</b> Team, test and look-alike TechNext addresses out. Anyone who booked, replied, won, became a hot deal or unsubscribed out. Anyone with a meeting in the last 14 days or coming up out.</li>
+        <li><b>Load the list, archived leads included.</b> Lost leads are archived in Odoo; without the &ldquo;include archived&rdquo; condition Odoo silently skips them. Found and fixed on 9 Dec before the first send.</li>
+        <li><b>Match the count.</b> The number Odoo will send to must equal the list (for example 47 of 47).</li>
+        <li><b>Test send to hello@.</b> Inbox, not Spam; banner, button and footer show.</li>
+        <li><b>Your go, then schedule.</b> 10:00 Manila (09:00 for Jeric&rsquo;s letters). Odoo books the send for that exact time.</li>
+        <li><b>After the send.</b> Bounces, unsubscribes and spam reports checked the same day; replies in hello@ forwarded to Jeric.</li>
+      </ol>
+    </div>
+    <div class="rb-col">
+      <div class="eyebrow">Thursday 10 December</div>
+      <h2>Tomorrow, hour by hour</h2>
+      <ul class="tl">
+        <li><b>Before 10:00</b><span>Odoo holds email 01 for 47 leads. Press Cancel on the mailing any time before 10:00 to stop it.</span></li>
+        <li><b>10:00</b><span>Odoo sends email 01 through our Google mail server: 28 open leads and 19 lost leads.</span></li>
+        <li><b>By 11:00</b><span>We check sent, delivered and bounced in Odoo. Over 5% bounced: the rest of the plan pauses.</span></li>
+        <li><b>All day</b><span>Bookings land in Jeric&rsquo;s calendar. Replies to hello@ go to Jeric. Unsubscribes stop at once.</span></li>
+        <li><b>Friday 10:00</b><span>Email 01 to the 17 group D businesses, a separate mailing so nobody gets it twice.</span></li>
+      </ul>
+    </div>
+  </section>
   <div class="panels">
     <div class="panel">
       <h3>Rules that keep it safe</h3>
@@ -325,8 +361,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
     <div class="panel todo">
       <h3>Waiting on you and the team</h3>
       <ul>
-        <li><b>You</b> · Go for email 01 to 47 leads, Thu 10 Dec 10:00</li>
-        <li><b>Us</b> · Review group D (~159) before Fri 11 Dec</li>
+        <li><b>You</b> · Go for each next send (first: 14 Dec, 03 &rarr; A and 02 &rarr; C)</li>
         <li><b>Jeric</b> · Block 24, 25, 31 Dec and 1 Jan in his calendar; OK to sign emails 11 and 12</li>
         <li><b>You</b> · OK to archive the old 3 Dec drafts so they can't be sent by mistake</li>
       </ul>

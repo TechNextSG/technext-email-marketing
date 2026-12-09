@@ -4,8 +4,8 @@
   "num": "01",
   "subject": "Check if BIR e-invoicing covers your business",
   "preview": "Three yes‑or‑no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set‑Up fits.",
-  "seg": "A + C (47) + D after review",
-  "send": "Thu 10 Dec, 10:00 (A, C) · Fri 11 Dec, 10:00 (D)"
+  "seg": "A + C (47) Thu · D (17) Fri",
+  "send": "SCHEDULED Thu 10 Dec, 10:00 (A, C, 47) · Fri 11 Dec, 10:00 (D, 17)"
  },
  {
   "file": "02-technext-email-pdf-is-not-an-einvoice.html",
@@ -60,7 +60,7 @@
   "num": "08",
   "subject": "Four e-invoicing questions for your accountant",
   "preview": "Four questions, one page, two minutes. Forward it to your accountant and you will both know where you stand. 5 Days* BIR CAS Set‑Up.",
-  "seg": "D · Lost: Not a prospect (~159, review first)",
+  "seg": "D · Lost: Not a prospect, real businesses only (17 of 161, 9 Dec check)",
   "send": "Tue 15 Dec, 10:00 (D, after review)"
  },
  {

@@ -36,7 +36,7 @@ TALK = note('In 15 minutes you will know if you are covered, what your set&#8209
 # Segments (unique emails, 9 Dec)
 SEG_A = 'A &middot; Open: New, Contacted, Discovery (28 after 9 Dec check)'
 SEG_C = 'C &middot; Lost: no reason, No-show, Too small (19 after 9 Dec check)'
-SEG_D = 'D &middot; Lost: Not a prospect (~159, review first)'
+SEG_D = 'D &middot; Lost: Not a prospect, real businesses only (17 of 161, 9 Dec check)'
 SEG_ALL = 'A + C + D (274)'
 
 
@@ -67,7 +67,7 @@ E = {}
 
 # ---------------------------------------------------------------- 01 coverage
 E['01-technext-email-eis-coverage-check'] = dict(
-    seg='A + C (47) + D after review', send='Thu 10 Dec, 10:00 (A, C) &middot; Fri 11 Dec, 10:00 (D)', layout='card', strip=False,
+    seg='A + C (47) Thu · D (17) Fri', send='SCHEDULED Thu 10 Dec, 10:00 (A, C, 47) &middot; Fri 11 Dec, 10:00 (D, 17)', layout='card', strip=False,
     angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
     subject='Check if BIR e-invoicing covers your business',
     pre='Three yes&#8209;or&#8209;no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set&#8209;Up fits.',
