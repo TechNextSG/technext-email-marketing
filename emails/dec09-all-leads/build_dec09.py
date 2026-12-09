@@ -9,6 +9,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'dec03-crm'))
 sys.path.insert(0, str(HERE.parent / 'nov21'))
 import build_dec03 as D  # noqa: E402
+sys.path.insert(0, str(HERE / 'banners'))
+import build_banners as BN  # noqa: E402
 K = D.K
 
 ROOT = HERE.parent.parent
@@ -305,6 +307,12 @@ STRIP = re.compile(r'<tr><td class="pad" bgcolor="[^"]+" style="[^"]*">\s*<span[
 
 def build(slug, d):
     h = D.build(slug, d)
+    if slug in BN.B:  # header banner under the headline (live text stays the headline; image is support)
+        img = (f'<tr><td bgcolor="#F5F8FD" align="center" style="background-color:#F5F8FD;padding:0;font-size:0;line-height:0;">'
+               f'<img src="{K.ASSET}/banners/dec09/{slug}-banner.jpg" width="640" alt="{html.escape(BN.B[slug]["alt"])}" '
+               f'style="display:block;width:100%;max-width:640px;height:auto;border:0;outline:none;"></td></tr>\n')
+        h = h.replace('</h1>\n</td></tr>\n', '</h1>\n</td></tr>\n' + img, 1)
+        assert img in h, slug
     if d['layout'] == 'card' and not d['strip']:
         h, n = STRIP.subn('', h)
         assert n == 1, slug

@@ -2,3 +2,8 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+emails/dec09-all-leads/banners/.chp/
+emails/dec09-all-leads/banners/html/*.png
+emails/dec09-all-leads/banners/sheet*.png
+emails/dec09-all-leads/banners/__pycache__/
+emails/dec09-all-leads/__pycache__/
