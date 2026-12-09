@@ -60,7 +60,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .rm span{font-size:13px;line-height:1.4;display:block;margin-top:4px}
 .note{font-size:13px;color:var(--muted);margin:12px 0 0}
 
-.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .seg{border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);position:relative;overflow:hidden}
 .seg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .seg .tag{display:inline-block;font:800 13px/1 var(--head);color:#fff;background:var(--c);border-radius:6px;padding:5px 8px}
@@ -68,7 +68,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
 .seg p{font-size:13.5px;margin:0}
 .seg .n{font:800 30px/1 var(--head);color:var(--ink);margin-top:12px}
 .seg .n small{font:500 13px var(--txt);color:var(--muted);margin-left:6px}
-.seg.a{--c:var(--blue)} .seg.c{--c:#6B5BD2} .seg.d{--c:#9AA3B5}
+.seg.a{--c:var(--blue)} .seg.b{--c:#C9CED9} .seg.c{--c:#6B5BD2} .seg.d{--c:#9AA3B5}
 .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;margin-top:10px}
 .pill.ok{background:var(--green-l);color:var(--green)} .pill.wait{background:var(--amber-l);color:var(--amber)}
 
@@ -201,16 +201,17 @@ h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0}
         <p class="note">Each person's messages, meetings and activities in the CRM are read before they are added.</p>
       </div>
     </div>
-    <div class="arrow"></div><div class="arrow-label">split into 3 groups</div>
+    <div class="arrow"></div><div class="arrow-label">split into groups A, B, C, D</div>
 
     <!-- 3 -->
-    <div class="stage w84">
+    <div class="stage w92">
       <span class="num">3</span>
       <div class="card">
-        <h2>Three groups, each with the message that fits</h2>
+        <h2>Four groups: three get the drip, one stays with Jeric</h2>
         <p class="sub">Someone who went quiet after a first chat needs a different nudge from someone who missed their call.</p>
         <div class="segs">
           <div class="seg a"><span class="tag">A</span><h3>Open leads</h3><p>New, Contacted or Discovery, no meeting yet</p><div class="n">28<small>ready</small></div><span class="pill ok">History checked</span></div>
+          <div class="seg b"><span class="tag">B</span><h3>Hot deals and Won</h3><p>Solution Mapping, Proposal, Negotiation or Won. Not in the drip: Jeric handles them one&#8209;to&#8209;one</p><div class="n">23<small>no drip emails</small></div><span class="pill wait">Jeric 1:1</span></div>
           <div class="seg c"><span class="tag">C</span><h3>Lost, could come back</h3><p>No-show, too small, or lost with no reason</p><div class="n">19<small>ready</small></div><span class="pill ok">History checked</span></div>
           <div class="seg d"><span class="tag">D</span><h3>Lost as "Not a prospect"</h3><p>Real businesses only. Job applicants, individuals, government, vendors and overseas contacts left out. Softer touch: 3 emails</p><div class="n">17<small>of 161 kept</small></div><span class="pill ok">History checked</span></div>
         </div>

@@ -34,9 +34,9 @@ DEC31 = f'<b style="color:{INK};">31 December 2026</b>'
 TALK = note('In 15 minutes you will know if you are covered, what your set&#8209;up needs and how soon it can start. Online, at no charge, and your current system stays.')
 
 # Segments (unique emails, 9 Dec)
-SEG_A = 'A &middot; Open: New, Contacted, Discovery (28 after 9 Dec check)'
-SEG_C = 'C &middot; Lost: no reason, No-show, Too small (19 after 9 Dec check)'
-SEG_D = 'D &middot; Lost: Not a prospect, real businesses only (17 of 161, 9 Dec check)'
+SEG_A = 'A &middot; Open leads (28)'
+SEG_C = 'C &middot; Lost, could come back (19)'
+SEG_D = 'D &middot; Not a prospect, 17 businesses'
 SEG_ALL = 'A + C + D (274)'
 
 
@@ -67,7 +67,7 @@ E = {}
 
 # ---------------------------------------------------------------- 01 coverage
 E['01-technext-email-eis-coverage-check'] = dict(
-    seg='A + C (47) Thu · D (17) Fri', send='SCHEDULED Thu 10 Dec, 10:00 (A, C, 47) &middot; Fri 11 Dec, 10:00 (D, 17)', layout='card', strip=False,
+    seg='A + C (47), then D (17)', send='SCHEDULED Thu 10 Dec, 10:00 (A, C, 47) &middot; Fri 11 Dec, 10:00 (D, 17)', layout='card', strip=False,
     angle='Clarity: am I covered?', video='60 sec "Am I covered?" explainer (3 questions on screen)',
     subject='Check if BIR e-invoicing covers your business',
     pre='Three yes&#8209;or&#8209;no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set&#8209;Up fits.',
@@ -213,7 +213,7 @@ E['07-technext-email-einvoicing-provider-questions'] = dict(
 
 # ---------------------------------------------------------------- 08 owner brief
 E['08-technext-email-owner-four-questions'] = dict(
-    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, after review)', layout='card', strip=False,
+    seg=SEG_D, send='Tue 15 Dec, 10:00 (D, 17)', layout='card', strip=False,
     angle='Business owner brief: forwardable to the accountant', video=None,
     subject='Four e-invoicing questions for your accountant',
     pre='Four questions, one page, two minutes. Forward it to your accountant and you will both know where you stand. 5 Days* BIR CAS Set&#8209;Up.',
@@ -286,7 +286,7 @@ E['11-technext-email-reply-1-2-3'] = dict(
 
 # ---------------------------------------------------------------- 12 before the holidays (letter)
 E['12-technext-email-book-before-the-holidays'] = dict(
-    seg=SEG_A, send='Tue 22 Dec, 09:00 (A, not booked)', layout='letter', strip=False,
+    seg='A &middot; not booked yet', send='Tue 22 Dec, 09:00 (A, not booked)', layout='letter', strip=False,
     angle='Urgency: the holidays shrink December', video=None,
     subject='Book now before the holidays close your December',
     pre='Christmas and New Year take a big bite out of the last weeks of the year. 5 Days* BIR CAS Set&#8209;Up.',
@@ -349,8 +349,10 @@ def text(d):
 
 
 def hub(items):
+    ORDER = ['01', '02', '03', '08', '05', '06', '07', '10', '11', '12', '13', '09', '04']
+    items_by_date = sorted(items, key=lambda it: ORDER.index(it[0][:2]))
     sched = ''.join(f'<tr><td>{html.escape(K.plain(d["send"]))}</td><td><a href="#{s}">{s[:2]}</a></td><td>{html.escape(K.plain(d["subject"]))}</td>'
-                    f'<td>{d["seg"]}</td><td>{html.escape(d["angle"])}</td><td>{"Yes: " + html.escape(d["video"]) if d["video"] else "-"}</td></tr>' for s, d in items)
+                    f'<td>{d["seg"]}</td><td>{html.escape(d["angle"])}</td><td>{"Yes: " + html.escape(d["video"]) if d["video"] else "-"}</td></tr>' for s, d in items_by_date)
     cards = ''.join(f'''<section class="card" id="{s}"><div class="meta"><span class="seg">{d["seg"]}</span><span class="when">{d["send"]}</span><span class="ang">{html.escape(d["angle"])}</span></div>
 <h2>{s[:2]} &middot; {html.escape(K.plain(d["subject"]))}</h2><p class="pre"><b>Preheader:</b> {html.escape(K.plain(d["pre"]))}</p>
 {f'<p class="vid">Video slot (optional): {html.escape(d["video"])}</p>' if d["video"] else ''}
@@ -370,12 +372,13 @@ header p{{color:var(--body);margin:0 0 6px;max-width:860px}}
 .card h2{{font:800 20px/1.3 'Plus Jakarta Sans',Arial,sans-serif;margin:0 0 4px}}.pre{{color:var(--body);font-size:13px;margin:0 0 8px}}
 .vid{{font-size:13px;color:#A96B00;margin:0 0 12px}}.frames{{display:flex;gap:16px;align-items:flex-start}}
 iframe{{border:1px solid var(--line);border-radius:12px;background:#F3F5FA}}.d{{width:700px;height:900px;flex:none}}.m{{width:375px;height:900px;flex:none}}
-.files a{{color:var(--blue);font-weight:600}}@media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
-<header><h1>Email marketing to all CRM leads, December 2026</h1>
-<p>13 templates, drafts only, nothing sent or loaded into Odoo. Audience: 297 unique emails in technext.odoo.com CRM after removing spam, likely junk, the 2 Nov spam burst, the October F&amp;B research list, internal and test addresses (read&#8209;only count, 9 Dec).</p>
-<p>Excluded from mass email: hot pipeline (Solution Mapping, Proposal, Negotiation, 21) = Jeric 1:1 only; Closed Won (2). Segment D (Not a prospect, 159) needs a chatter check before any send. The name field shows as &ldquo;Maria&rdquo; in previews.</p>
+.files a{{color:var(--blue);font-weight:600}}.status{{background:#E6F4EC;color:#1E5E3E;border-radius:10px;padding:10px 14px}}.status a{{color:#1E5E3E;font-weight:700}}.key td:first-child{{width:56px;font-size:15px;color:var(--blue)}}.key .off td{{color:var(--muted)}}.note{{font-size:13px}}@media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
+<header><h1>Email drip for existing leads in Odoo CRM &middot; Dec 2026 to Jan 2027</h1>
+<p class="status"><b>Status 9 Dec:</b> all 13 emails are in Odoo as drafts #7&ndash;#19, plus #20 (email 01 for group D). <b>Scheduled:</b> 01 &rarr; A + C (47 leads) Thu 10 Dec 10:00 &middot; 01 &rarr; D (17 businesses) Fri 11 Dec 10:00. Every other send waits for the owner&rsquo;s go. Full plan: <a href="plan/00-technext-email-marketing-plan.html">funnel plan and send checklist</a>.</p>
+<table class="tbl key"><tr><th>Group</th><th>Who</th><th>People</th><th>Drip</th></tr><tr><td><b>A</b></td><td>Open leads: New, Contacted or Discovery, no meeting in the last 14 days or coming up</td><td>28</td><td>9 emails</td></tr><tr class="off"><td><b>B</b></td><td>Hot deals (Solution Mapping, Proposal, Negotiation) and Won</td><td>21 + 2</td><td>None: Jeric one&#8209;to&#8209;one</td></tr><tr><td><b>C</b></td><td>Lost but could come back: no&#8209;show, too small, or lost with no reason</td><td>19</td><td>8 emails</td></tr><tr><td><b>D</b></td><td>Lost as &ldquo;Not a prospect&rdquo;: real businesses only (job applicants, individuals, government, vendors, overseas left out)</td><td>17 of 161</td><td>3 emails</td></tr></table>
+<p class="note">Counts from the 9 Dec check. Before every send the list is filtered again: team and test addresses, bookings, replies and unsubscribes come out. The name field shows as &ldquo;Maria&rdquo; in previews.</p>
 <p>Offer in every email: {OFFER}. Hook: BIR EIS (E&#8209;invoicing) deadline, 31 Dec 2026. CTA: {CTA}.</p></header>
-<main><table class="tbl"><tr><th>Proposed send (PHT)</th><th>#</th><th>Subject</th><th>Segment</th><th>Value hook</th><th>Video?</th></tr>{sched}</table>
+<main><table class="tbl"><tr><th>Send (Manila time)</th><th>#</th><th>Subject</th><th>Group</th><th>Value hook</th><th>Video?</th></tr>{sched}</table>
 {cards}</main></body></html>
 '''
 

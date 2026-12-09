@@ -4,7 +4,7 @@
   "num": "01",
   "subject": "Check if BIR e-invoicing covers your business",
   "preview": "Three yes‑or‑no questions, five minutes with your accountant, and you know where you stand. Then see how our 5 Days* BIR CAS Set‑Up fits.",
-  "seg": "A + C (47) Thu · D (17) Fri",
+  "seg": "A + C (47), then D (17)",
   "send": "SCHEDULED Thu 10 Dec, 10:00 (A, C, 47) · Fri 11 Dec, 10:00 (D, 17)"
  },
  {
@@ -12,7 +12,7 @@
   "num": "02",
   "subject": "Your PDF invoice is not a BIR e-invoice",
   "preview": "“We already send PDFs” is the assumption we correct most often. Four myths, four facts. 5 Days* BIR CAS Set‑Up.",
-  "seg": "C · Lost: no reason, No-show, Too small (19 after 9 Dec check)",
+  "seg": "C · Lost, could come back (19)",
   "send": "Mon 14 Dec, 10:00 (C)"
  },
  {
@@ -20,7 +20,7 @@
   "num": "03",
   "subject": "Every BIR report from one BIR CAS set-up",
   "preview": "Books, 2307, SLSP and SAWT printed from the records you already keep. No more month‑end rebuilds. 5 Days* BIR CAS Set‑Up.",
-  "seg": "A · Open: New, Contacted, Discovery (28 after 9 Dec check)",
+  "seg": "A · Open leads (28)",
   "send": "Mon 14 Dec, 10:00 (A)"
  },
  {
@@ -36,7 +36,7 @@
   "num": "05",
   "subject": "Book 15 minutes, leave with your BIR CAS plan",
   "preview": "15 minutes, no slides, and you leave knowing what to set up and when. Then your 5 Days* BIR CAS Set‑Up.",
-  "seg": "A · Open: New, Contacted, Discovery (28 after 9 Dec check)",
+  "seg": "A · Open leads (28)",
   "send": "Wed 16 Dec, 10:00 (A)"
  },
  {
@@ -44,7 +44,7 @@
   "num": "06",
   "subject": "Six records to clean before your BIR CAS set-up",
   "preview": "The fastest set‑ups start with clean data. Six records your finance team can sort this week, with or without us. 5 Days* BIR CAS Set‑Up.",
-  "seg": "C · Lost: no reason, No-show, Too small (19 after 9 Dec check)",
+  "seg": "C · Lost, could come back (19)",
   "send": "Wed 16 Dec, 10:00 (C)"
  },
  {
@@ -52,7 +52,7 @@
   "num": "07",
   "subject": "Six questions before you pick an e-invoicing provider",
   "preview": "Any e‑invoicing provider you use must hold BIR accreditation. Six questions to ask every one of them. 5 Days* BIR CAS Set‑Up.",
-  "seg": "A · Open: New, Contacted, Discovery (28 after 9 Dec check)",
+  "seg": "A · Open leads (28)",
   "send": "Fri 18 Dec, 10:00 (A)"
  },
  {
@@ -60,8 +60,8 @@
   "num": "08",
   "subject": "Four e-invoicing questions for your accountant",
   "preview": "Four questions, one page, two minutes. Forward it to your accountant and you will both know where you stand. 5 Days* BIR CAS Set‑Up.",
-  "seg": "D · Lost: Not a prospect, real businesses only (17 of 161, 9 Dec check)",
-  "send": "Tue 15 Dec, 10:00 (D, after review)"
+  "seg": "D · Not a prospect, 17 businesses",
+  "send": "Tue 15 Dec, 10:00 (D, 17)"
  },
  {
   "file": "09-technext-email-cas-or-cba.html",
@@ -92,7 +92,7 @@
   "num": "12",
   "subject": "Book now before the holidays close your December",
   "preview": "Christmas and New Year take a big bite out of the last weeks of the year. 5 Days* BIR CAS Set‑Up.",
-  "seg": "A · Open: New, Contacted, Discovery (28 after 9 Dec check)",
+  "seg": "A · not booked yet",
   "send": "Tue 22 Dec, 09:00 (A, not booked)"
  },
  {
