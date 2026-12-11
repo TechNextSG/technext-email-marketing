@@ -1,0 +1,48 @@
+The fastest set-ups start with clean data. Six records to sort this week, with or without us. 5 Days* BIR CAS Set-Up.
+
+SIX RECORDS YOUR TEAM CAN CLEAN THIS WEEK
+
+Hi {first name},
+The set-ups that run fastest all have one thing in common: the data was clean before anyone touched the system.
+You can sort these six this week, whether you work with us or not:
+1
+Customer TINs and registered names
+Each customer matched to the name and TIN on their BIR registration.
+2
+Customer addresses
+Complete registered business addresses for every customer you invoice.
+3
+Invoice series per branch
+One series per branch, no gaps, no manual numbering.
+4
+Chart of accounts
+Only the accounts you actually use, with VAT accounts clearly set.
+5
+Opening balances
+Reconciled to your last closed month.
+6
+Products and services
+Each item with the right VAT treatment: 12%, zero-rated or exempt.
+Worth knowing
+Why record 1 matters most
+A wrong TIN is your customer's problem first. Their accountant needs your invoice to show their name and TIN to claim input VAT. A wrong one means a corrected invoice, and a customer who remembers it.
+It is the cheapest fix you will make all year. One morning matching TINs now saves chasing them invoice by invoice later.
+Clean data is what makes "as quick as 5 Days*" possible, and it is the first thing we check together in our 5 Days* BIR CAS Set-Up.
+Why businesses hand this to us
+✓ Month-end without the rebuild. Books, 2307, SLSP and SAWT print from the same records your team already keeps.
+✓ One team that answers. Our own BIR Compliance Experts in Taguig City set it up with you and stay for the month-end questions.
+✓ Five years of records, in one place. Every invoice, entry and change sits in one system with an audit trail, ready when your accountant or auditor asks.
+Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
+This is the last email in this short welcome series. Prefer a call? Reply with your mobile number and a good time.
+TechNext BIR Compliance Experts
+Taguig City, Metro Manila
+
+--
+TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia
+
+You are receiving this because you contacted TechNext through our website, booking page, ads, email or a referral. Not relevant any more? Unsubscribe below and we will stop.
+*5 Days covers the system set-up once your data is ready. Registration timing is set by your RDO, and filing stays with your business.
+TechNext is an Odoo Ready Partner (Singapore). We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. General guidance, not tax advice: confirm with your accountant or RDO.
+TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261
+
+Unsubscribe: /unsubscribe_from_list
