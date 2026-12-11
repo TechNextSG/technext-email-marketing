@@ -26,13 +26,13 @@ E = {}
 
 # ---------------------------------------------------------------- W1 on arrival (letter from Jeric)
 E['01-technext-welcome-what-happens-next'] = dict(
-    seg='Every new lead', send='On arrival (same working day)', layout='letter', strip=False,
+    seg='Every new lead, not booked', send='Day 1 (day 0 = Odoo auto-reply)', layout='letter', strip=False,
     angle='Welcome: a person, a small next step', video='Intro film v2 (1 min) as a thumbnail link, optional',
-    subject='Thanks for contacting us, here is what happens next',
+    subject='What happens on your 15-minute BIR call',
     pre='A 15&#8209;minute talk, three things to have ready, and the plan you leave with. 5 Days* BIR CAS Set&#8209;Up.',
     body=lambda: hi()
-    + p('Thank you for getting in touch with TechNext. I am Jeric, and I look after your enquiry from here. '
-        'I will call you within one working day. If we miss each other, this email has everything you need to take the next step yourself.', 18, 16, 26, INK)
+    + p('I am Jeric, and I look after your enquiry to TechNext from here. '
+        'If we have not spoken yet, I will try your mobile again. If we keep missing each other, this email has everything you need to take the next step yourself.', 18, 16, 26, INK)
     + p('The next step is a <b style="color:#1F1F3D;">15&#8209;minute talk</b> with me and our BIR Compliance Expert, online and at no charge:', 14, 16, 26)
     + numbered([('1', 'We ask how you invoice and keep your books today.'),
                 ('2', 'You get a plain answer: what your set&#8209;up needs, what we need from you, and what stays with your accountant.'),
@@ -48,7 +48,7 @@ E['01-technext-welcome-what-happens-next'] = dict(
 
 # ---------------------------------------------------------------- W2 three days after arrival (coverage check)
 E['02-technext-welcome-three-questions'] = dict(
-    seg='New leads not booked yet', send='3 days after arrival, 06:00', layout='card', strip=False,
+    seg='New leads not booked yet', send='Day 3', layout='card', strip=False,
     angle='Clarity: where do we stand with BIR?', video='60 sec "Am I covered?" explainer, optional',
     subject='Three BIR e-invoicing questions for your business',
     pre='Three yes&#8209;or&#8209;no questions, five minutes with your accountant, and you know your next step. Then see how our 5 Days* BIR CAS Set&#8209;Up fits.',
@@ -72,7 +72,7 @@ E['02-technext-welcome-three-questions'] = dict(
 
 # ---------------------------------------------------------------- W3 seven days after arrival (six records + last nudge)
 E['03-technext-welcome-six-records'] = dict(
-    seg='New leads not booked yet', send='7 days after arrival, 06:00', layout='card', strip=False,
+    seg='New leads not booked yet', send='Day 7', layout='card', strip=False,
     angle='Useful work today, then the last nudge', video=None,
     subject='Six records your team can clean this week',
     pre='The fastest set&#8209;ups start with clean data. Six records to sort this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
@@ -122,11 +122,11 @@ header p{{color:var(--body);margin:0 0 8px;max-width:880px}}
 iframe{{border:1px solid var(--line);border-radius:12px;background:#F3F5FA}}.d{{width:700px;height:900px;flex:none}}.m{{width:375px;height:900px;flex:none}}
 .files a{{color:var(--blue);font-weight:600}}.status{{background:#FDF6E9;color:#7A4E00;border-radius:10px;padding:10px 14px}}
 @media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
-<header><h1>Welcome emails for new leads &middot; 3 emails in 7 days</h1>
+<header><h1>Welcome emails for new leads &middot; day 1, 3 and 7</h1>
 <p class="status"><b>Status 11 Dec: drafts only.</b> Not loaded into Odoo, nothing scheduled. Built for gap 1 on the <a href="https://technextsg.github.io/technext-marketing-dashboard/email-flowchart.html">email + messaging flowchart</a>.</p>
 <p><b>Who gets it:</b> every lead that lands in the Odoo CRM after 10 Dec (web form, email reply, referral) and is not in the All&#8209;Leads drip. Anyone who books on the Odoo page skips this series: they get the Odoo confirmation and reminders instead.</p>
 <p><b>Stop rule:</b> {STOP}</p>
-<p><b>How it would be sent (to decide):</b> our Odoo has no Marketing Automation app, so the options are (1) W1 as an Odoo email template Jeric sends from the lead, W2 + W3 as a Monday + Thursday 06:00 mailing to the new leads that are due, or (2) add Marketing Automation to Odoo and let it send all three on the timer. Nothing is loaded until the owner says which.</p>
+<p><b>How it is sent:</b> as steps of one always&#8209;on Odoo Marketing Automation campaign (app installed; access for Rico still needed). Day 0 stays the existing auto&#8209;reply (rule 11). Flow: <a href="https://technextsg.github.io/technext-marketing-dashboard/email-flowchart.html">lead nurture flowchart</a>.</p>
 <p><b>Evergreen:</b> no deadline date in any email, so the set keeps working after 31 Dec. Offer: {OFFER}. One button each: {CTA} &rarr; technext.odoo.com/appointment/2.</p></header>
 <main><table class="tbl"><tr><th>When</th><th>#</th><th>Subject</th><th>Who</th><th>Hook</th></tr>{rows}</table>
 {cards}</main></body></html>
