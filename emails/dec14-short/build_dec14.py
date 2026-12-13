@@ -198,13 +198,14 @@ def odoo_body(h):
 if __name__ == '__main__':
     for d_ in (OUT_P, OUT_O, OUT_T):
         d_.mkdir(parents=True, exist_ok=True)
-    bad = 0
+    bad, man = 0, []
     for slug, d in E.items():
         h, t = B.build(slug, d), B.text(d)
         (HERE / f'{slug}.html').write_text(h, encoding='utf-8', newline='\n')
         (OUT_P / f'{slug}.html').write_text(D.preview(h), encoding='utf-8', newline='\n')
         (OUT_O / f'{slug}.html').write_text(odoo_body(h), encoding='utf-8', newline='\n')
         (OUT_T / f'{slug}.txt').write_text(t, encoding='utf-8', newline='\n')
+        man.append({'file': f'{slug}.html', 'num': slug[:2], 'subject': K.plain(d['subject']), 'preview': K.plain(d['pre'])})
         vis = K.plain(re.sub(r'(?s)<style.*?</style>|<!--.*?-->', '', D.preview(h)))
         body_words = len(K.plain(re.sub(r'<[^>]+>', ' ', d['body']())).split())
         for pat in D.BANNED:
@@ -216,4 +217,6 @@ if __name__ == '__main__':
         if slug[:2] in ('04', '09', '10', '13') and '31 Dec' in vis: bad += 1; print(f'  DEADLINE IN EVERGREEN {slug}')
         old = len(K.plain(re.sub(r'<[^>]+>', ' ', B.E[slug]['body']())).split())
         print(f'{slug[:2]}: body {body_words} words (was {old}), BIR x{vis.count("BIR") - 3} | {K.plain(d["subject"])}')
+    import json
+    (OUT_O / 'manifest.json').write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding='utf-8')
     print('issues:', bad)
