@@ -18,6 +18,14 @@ INK, BLUE, BODY, MUTED, FB = B.INK, B.BLUE, B.BODY, B.MUTED, B.FB
 OFFER, CTA, BOOK = B.OFFER, B.CTA, B.BOOK
 p, hi, hl, button, steps, note, sign, GAP = B.p, B.hi, B.hl, B.button, B.steps, B.note, B.sign, B.GAP
 
+
+def steps(items, _s=B.steps):
+    """Audit 14 Dec: numbered-list text at 15/24, same as the tick lists."""
+    h = _s(items)
+    n = h.count('font-size:14px;line-height:22px;color:')
+    assert n == len(items), n
+    return h.replace('font-size:14px;line-height:22px;color:', 'font-size:15px;line-height:24px;color:')
+
 NOTE = note('15 minutes, online, at no charge. Your current system stays.')
 
 
@@ -58,24 +66,24 @@ E = {}
 # shock opener in normal body text -> what the struggle costs -> bold turn -> 3 benefits with a full sentence each
 # -> one "Quick check" the reader can use today (real value) -> what our 5 Days* set-up gives them -> button. ~130-150 words.
 FH = B.FH
-NOTE3 = note('15 minutes, online, at no charge. Your current system stays.')
+NOTE3 = note('15 minutes, online, at no charge.')
 
 
 def turn(t):
     return p(f'<b style="color:{INK};">{t}</b>', 18)
 
 
-def tip(t):
+def tip(t, label='Quick check:'):
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px 0;"><tr>'
             f'<td style="background-color:#EAF0FB;border-left:3px solid {BLUE};border-radius:8px;padding:12px 14px;{FB}font-size:14px;line-height:22px;color:{BODY};">'
-            f'<b style="color:{INK};">Quick check:</b> {t}</td></tr></table>')
+            f'<b style="color:{INK};">{label}</b> {t}</td></tr></table>')
 
 
-OFF = f'Our <b style="color:{INK};">{OFFER}</b> puts this in place as quick as 5 Days*, and your current system stays.'
+OFF = f'Our <b style="color:{INK};">{OFFER}</b> puts this in place, and your current system stays.'
 
 
 def C(slug, subject, pre, eyebrow, h1, p1, p2, tn, items=None, chk=None, off=OFF, mid=None):
-    body = lambda: (p(p1, 14) + p(p2, 16) + turn(tn) + (mid() if mid else points(items)) + (tip(chk) if chk else '')
+    body = lambda: (p(p1, 14) + p(p2, 16) + turn(tn) + (mid() if mid else points(items)) + ((tip(chk[1], chk[0]) if isinstance(chk, tuple) else tip(chk)) if chk else '')
                     + p(off, 22) + button(CTA, BOOK) + NOTE3)
     return card(slug, subject=subject, pre=pre, eyebrow=eyebrow, h1=h1, body=body)
 
@@ -88,7 +96,7 @@ E['02-technext-email-pdf-is-not-an-einvoice'] = C('02-technext-email-pdf-is-not-
     'We set up your invoicing so this stops at the source.',
     [('Checked before it leaves.', 'Customer name, TIN and VAT are in place before any invoice is sent.'),
      ('Numbers that never clash.', 'Every branch issues from its own series, with no duplicates and no gaps.'),
-     ('Paid sooner.', 'Clean invoices go straight into your customer&rsquo;s books, with no back and forth.')],
+     ('Paid sooner.', 'Clean invoices get approved, not sent back.')],
     'Pull your last invoice to a VAT&#8209;registered customer. If their name and TIN are missing, their accountant cannot claim the input VAT, and it comes back to you.')
 
 E['03-technext-email-cas-reports-from-one-setup'] = C('03-technext-email-cas-reports-from-one-setup',
@@ -97,7 +105,7 @@ E['03-technext-email-cas-reports-from-one-setup'] = C('03-technext-email-cas-rep
     '11 PM. Still closing the month. Sales re&#8209;keyed, supplier bills chased and reports that refuse to agree until someone finds the one missing entry.',
     'It happens every month, and it usually rests on one or two people who cannot afford a day off.',
     'We give your team their evenings back.',
-    [('Reports in minutes.', 'Books of accounts, 2307, SLSP and SAWT print from the records you already keep.'),
+    [('Reports on demand.', 'Books of accounts, 2307, SLSP and SAWT print from the records you already keep.'),
      ('Numbers that agree.', 'Every report reads from one set of records, so nothing is matched by hand.'),
      ('No single point of failure.', 'Month&#8209;end no longer waits for the one person who knows how it works.')],
     '2307s come from paying your suppliers. If those payments are not recorded in one place, the forms take hours to rebuild every quarter.')
@@ -146,7 +154,8 @@ E['07-technext-email-einvoicing-provider-questions'] = C('07-technext-email-einv
     mid=lambda: steps([('Who fixes an invoice error?', 'You want a named team, not a ticket queue.'),
                        ('What do you connect to?', 'Your current software should stay.'),
                        ('Who answers in the last week of December?', 'Year&#8209;end is when support matters most.')]) + B.SP10,
-    off=f'Our answer to all three: our own expert advisers in Taguig City pick up, before and after your <b style="color:{INK};">{OFFER}</b>.')
+    chk=('Our answers:', 'our own expert advisers in Taguig City fix it, your current software stays, and yes, we pick up in the last week of December.'),
+    off=f'Our <b style="color:{INK};">{OFFER}</b> comes with that team, before and after go&#8209;live.')
 
 E['08-technext-email-owner-four-questions'] = C('08-technext-email-owner-four-questions',
     'TechNext takes your back office off your desk', 'Invoices right, reports on time, one team to call. 5 Days* BIR CAS Set&#8209;Up.',
@@ -167,7 +176,7 @@ E['09-technext-email-cas-or-cba'] = C('09-technext-email-cas-or-cba',
     'Enter it once. We connect the rest.',
     [('One entry.', 'Every sale flows to your books and reports automatically.'),
      ('Five years in one place.', 'Every invoice and entry is kept, ready when your accountant or auditor asks.'),
-     ('Registered the right way.', 'We match your registration to the system you actually run, so there is no second trip to the RDO.')],
+     ('Registered the right way.', 'We match your registration to the system you actually run, set up right the first time.')],
     'Your books and records are kept for five years. If they live in three places, finding one invoice takes far longer than it should.')
 
 E['10-technext-email-how-we-work'] = card('10-technext-email-how-we-work',
@@ -177,7 +186,7 @@ E['10-technext-email-how-we-work'] = card('10-technext-email-how-we-work',
     + p('Many businesses that call us have been through it at least once.', 16)
     + turn('We work the other way round: we listen first, and we stay.')
     + steps([('Listen', 'How your team invoices, records and reports today.'), ('Advise', 'What fits your business, and why, in plain terms.'),
-             ('Implement', 'Our own advisers set it up, as quick as 5 Days*.'), ('Stay', 'Here for every month&#8209;end question after go&#8209;live.')])
+             ('Implement', 'Our own experts set it up, as quick as 5 Days*.'), ('Stay', 'Here for every month&#8209;end question after go&#8209;live.')])
     + GAP + B.stats() + GAP + button(CTA, BOOK) + NOTE3)
 
 E['11-technext-email-reply-1-2-3'] = letter('11-technext-email-reply-1-2-3',
@@ -207,11 +216,21 @@ E['13-technext-email-start-2027-clean-books'] = C('13-technext-email-start-2027-
     [('Invoices in series from the first sale.', 'Every branch, every invoice, numbered and locked from day one.'),
      ('Reports from the same records.', 'No rebuild at month&#8209;end, all year.'),
      ('Your current software connected.', 'Nothing replaced, nothing lost.')],
-    'Before the year closes, note the last 2026 invoice number at each branch and back up your books. You will need both in January.')
+    'Back up your 2026 books before your first January sale. It is the one copy you cannot rebuild later.')
 
 
 import importlib.util as _u  # new 14 Dec banners for 02-09 (10 + 13 keep the 9 Dec ones)
 _sp = _u.spec_from_file_location('bn14', HERE / 'banners' / 'build_banners_dec14.py'); BN14 = _u.module_from_spec(_sp); _sp.loader.exec_module(BN14)
+
+
+NAME = {  # audit 14 Dec: file names follow each email's own topic
+    '02': 'invoices-right-first-time', '03': 'month-end-without-late-nights', '04': 'keep-your-system', '05': '15-minute-plan',
+    '06': 'clean-data-fast-set-up', '07': 'who-picks-up', '08': 'back-office-off-your-desk', '09': 'enter-it-once',
+    '10': 'how-we-work', '11': 'reply-1-2-3', '12': 'book-before-christmas', '13': 'start-2027-clean'}
+
+
+def fname(slug):
+    return f'{slug[:2]}-technext-email-{NAME[slug[:2]]}'
 
 
 def build(slug, d):
@@ -242,11 +261,11 @@ if __name__ == '__main__':
     bad, man = 0, []
     for slug, d in E.items():
         h, t = build(slug, d), B.text(d)
-        (HERE / f'{slug}.html').write_text(h, encoding='utf-8', newline='\n')
-        (OUT_P / f'{slug}.html').write_text(D.preview(h), encoding='utf-8', newline='\n')
-        (OUT_O / f'{slug}.html').write_text(odoo_body(h), encoding='utf-8', newline='\n')
-        (OUT_T / f'{slug}.txt').write_text(t, encoding='utf-8', newline='\n')
-        man.append({'file': f'{slug}.html', 'num': slug[:2], 'subject': K.plain(d['subject']), 'preview': K.plain(d['pre'])})
+        (HERE / f'{fname(slug)}.html').write_text(h, encoding='utf-8', newline='\n')
+        (OUT_P / f'{fname(slug)}.html').write_text(D.preview(h), encoding='utf-8', newline='\n')
+        (OUT_O / f'{fname(slug)}.html').write_text(odoo_body(h), encoding='utf-8', newline='\n')
+        (OUT_T / f'{fname(slug)}.txt').write_text(t, encoding='utf-8', newline='\n')
+        man.append({'file': f'{fname(slug)}.html', 'num': slug[:2], 'subject': K.plain(d['subject']), 'preview': K.plain(d['pre'])})
         vis = K.plain(re.sub(r'(?s)<style.*?</style>|<!--.*?-->', '', D.preview(h)))
         body_words = len(K.plain(re.sub(r'<[^>]+>', ' ', d['body']())).split())
         for pat in D.BANNED:
