@@ -55,7 +55,7 @@ def letter(slug, **d):
 
 E = {}
 # Copy v3 (owner 14 Dec, 3rd note): "shock them in the first words ... no boring explanation of the service".
-# Pattern: SHOCK line (big, 2-6 words) -> one short sentence -> bold turn -> 3 punchy benefits (bold + max ~5 words) -> 5 Days* line.
+# Pattern (v3.1: opener in normal body text): shock opener (2-6 words) -> one short sentence -> bold turn -> 3 punchy benefits (bold + max ~5 words) -> 5 Days* line.
 FH = B.FH
 NOTE3 = note('15 minutes. Online. No charge.')
 
@@ -73,7 +73,7 @@ def live(t='Live as quick as 5 Days*. Your system stays.'):
 
 
 def C(slug, subject, pre, eyebrow, h1, s, line, tn, items, tail=None, mid=None):
-    body = lambda: (shock(s) + p(line, 16, 17, 26, INK) + turn(tn) + (mid() if mid else points(items)) + live(*(tail or ()))
+    body = lambda: (p(s + ' ' + line, 16) + turn(tn) + (mid() if mid else points(items)) + live(*(tail or ()))
                     + button(CTA, BOOK) + NOTE3)
     return card(slug, subject=subject, pre=pre, eyebrow=eyebrow, h1=h1, body=body)
 
@@ -108,7 +108,7 @@ E['04-technext-email-keep-your-current-software'] = C('04-technext-email-keep-yo
 
 E['05-technext-email-what-happens-after-you-book'] = card('05-technext-email-what-happens-after-you-book',
     subject='Give us 15 minutes, we will give you clarity', pre=PRE['05'], eyebrow='How it works', h1=f'15 minutes. {hl("A clear plan.")}',
-    body=lambda: shock('Something is off. You can feel it.') + p('You just do not know what to fix first.', 16, 17, 26, INK)
+    body=lambda: p('Something is off. You can feel it. You just do not know what to fix first.', 16)
     + turn('15 minutes with us, and you will.')
     + steps([('Listen', 'How you work today.'), ('Advise', 'Exactly what to fix.'), ('Set up', 'Done for you, as quick as 5 Days*.')])
     + GAP + button(CTA, BOOK) + note('Prefer a call? Reply with your mobile number.'))
@@ -136,20 +136,20 @@ E['09-technext-email-cas-or-cba'] = C('09-technext-email-cas-or-cba',
 
 E['10-technext-email-how-we-work'] = card('10-technext-email-how-we-work',
     subject='No pitch, just people who stay', pre=PRE['10'], eyebrow='How we work', h1=f'{hl("Expert advisers")} who solve, not sell',
-    body=lambda: shock('Tired of being sold to?') + p('Big promises, long projects, then silence after go&#8209;live.', 16, 17, 26, INK)
+    body=lambda: p('Tired of being sold to? Big promises, long projects, then silence after go&#8209;live.', 16)
     + turn('We listen first. And we stay.')
     + steps([('Listen', 'How you work today.'), ('Advise', 'What fits, and why.'), ('Implement', 'As quick as 5 Days*.'), ('Stay', 'Every month&#8209;end.')])
     + GAP + B.stats() + GAP + button(CTA, BOOK) + NOTE3)
 
 E['11-technext-email-reply-1-2-3'] = letter('11-technext-email-reply-1-2-3',
     subject='Just one number, and we will take it from here', pre='Reply 1, 2 or 3. That is all it takes. 5 Days* BIR CAS Set&#8209;Up.',
-    body=lambda: shock('One number. That is all we need.') + p('Reply with:', 12, 16, 26, INK)
+    body=lambda: p('One number. That is all we need. Reply with:', 12)
     + B.numbered([('1', f'Let&rsquo;s talk this week about the {OFFER}.'), ('2', 'Not yet. One useful note a month.'), ('3', 'Not for us. Close my file.')])
     + p('Or pick a time:', 14) + button(CTA, BOOK) + B.SP14)
 
 E['12-technext-email-book-before-the-holidays'] = letter('12-technext-email-book-before-the-holidays',
     subject='Before the holidays, let us take this off your plate', pre='Slots before Christmas go first. 5 Days* BIR CAS Set&#8209;Up.',
-    body=lambda: shock('December is almost gone.') + p('Holidays, year&#8209;end, and very few working days left.', 14, 16, 26, INK)
+    body=lambda: p('December is almost gone. Holidays, year&#8209;end, and very few working days left.', 14)
     + p(f'Book this week. Slots before Christmas go first, and our {OFFER} starts right after a 15&#8209;minute call.')
     + button(CTA, BOOK) + B.SP14 + p('Already sorted? Reply &ldquo;sorted&rdquo;.', 0))
 

@@ -3,8 +3,7 @@ It is almost never the system. 5 Days* BIR CAS Set-Up.
 CLEAN DATA, A SET-UP THAT FLIES
 
 Hi {first name},
-It is not your system. It is your data.
-Mismatched customer details and missing invoice numbers slow everything down.
+It is not your system. It is your data. Mismatched customer details and missing invoice numbers slow everything down.
 We clean it with you. Then we move fast.
 ✓Customer TINs matched.
 ✓Invoice series, no gaps.
