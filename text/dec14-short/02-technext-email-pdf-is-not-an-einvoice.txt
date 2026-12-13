@@ -3,14 +3,16 @@ We hate seeing good work held up by a missing TIN. 5 Days* BIR CAS Set-Up.
 EVERY INVOICE RIGHT, THE FIRST TIME
 
 Hi {first name},
-Your payment is stuck. All because of one wrong TIN on one invoice.
-We stop that before it leaves your office.
-✓Checked before it leaves. Name, TIN, VAT.
-✓In series, every branch. Automatically.
-✓Paid sooner. No more send-backs.
-Live as quick as 5 Days*. Your system stays.
+Your payment is stuck. Not because the work was wrong, but because one invoice had a wrong TIN, a missing customer name or VAT that was not shown on its own line.
+So it comes back. Your team fixes it, sends it again and waits again. Multiply that by every branch, every month.
+We set up your invoicing so this stops at the source.
+✓Checked before it leaves. Customer name, TIN and VAT are in place before any invoice is sent.
+✓Numbers that never clash. Every branch issues from its own series, with no duplicates and no gaps.
+✓Paid sooner. Clean invoices go straight into your customer's books, with no back and forth.
+Quick check: Pull your last invoice to a VAT-registered customer. If their name and TIN are missing, their accountant cannot claim the input VAT, and it comes back to you.
+Our 5 Days* BIR CAS Set-Up puts this in place as quick as 5 Days*, and your current system stays.
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
-15 minutes. Online. No charge.
+15 minutes, online, at no charge. Your current system stays.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
 

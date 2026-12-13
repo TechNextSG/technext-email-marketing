@@ -1,16 +1,18 @@
-It is almost never the system. 5 Days* BIR CAS Set-Up.
+It is almost never the system. Here is what we clean up with you first. 5 Days* BIR CAS Set-Up.
 
 CLEAN DATA, A SET-UP THAT FLIES
 
 Hi {first name},
-It is not your system. It is your data. Mismatched customer details and missing invoice numbers slow everything down.
-We clean it with you. Then we move fast.
-✓Customer TINs matched.
-✓Invoice series, no gaps.
-✓Balances you can trust.
-Clean data in. Live as quick as 5 Days*.
+It is not your system. It is your data. Customer details that do not match, invoice numbers with gaps and opening balances nobody fully trusts.
+These three slow down every set-up we see, no matter how good the system is.
+We clean them up with you, then we move fast.
+✓Customer names and TINs. Matched to each customer's registration, so every invoice goes out right.
+✓Invoice series per branch. One clean series each, with no gaps or duplicates.
+✓Opening balances. Reconciled to your last closed month, so your first month starts on solid ground.
+Quick check: Sort your customer list by TIN. Blanks and duplicates are the first thing to fix.
+With clean data in, our 5 Days* BIR CAS Set-Up runs as quick as 5 Days*.
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
-15 minutes. Online. No charge.
+15 minutes, online, at no charge. Your current system stays.
 TechNext BIR Compliance Experts
 Taguig City, Metro Manila
 
