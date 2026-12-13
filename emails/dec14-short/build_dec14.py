@@ -4,6 +4,7 @@
 # Same emails 02-13 as dec09-all-leads (same slugs, banners, Odoo drafts #8-#19, segments and send dates); copy cut to
 # ~60-110 words: greeting, two-sentence hook, three value points (or steps), one offer line, button, sign-off.
 # Shell, type scale and helpers come from the 14 Dec unify pass in ../dec09-all-leads/build_dec09.py.
+# Copy v2 14 Dec: struggle hook -> bold pivot -> 3 strong benefits (owner: 'not compelling... hook on their struggle').
 # Usage: python build_dec14.py -> NN-*.html, preview/, odoo/ (Odoo-ready bodies), text/dec14-short/
 import html, pathlib, re, sys
 
@@ -53,110 +54,127 @@ def letter(slug, **d):
 
 
 E = {}
+# Copy v2 (owner 14 Dec, 2nd note): hook on the reader's STRUGGLE in their own words, then show the service with confidence.
+# No Excel/spreadsheet wording. Still inside the house rules: no guarantees, no fixed price, never "free", 5 Days*.
+
+
+def turn(t):
+    """The pivot line after the struggle: short, bold, ink."""
+    return p(f'<b style="color:{INK};">{t}</b>', 18)
+
+
 E['02-technext-email-pdf-is-not-an-einvoice'] = card(
     '02-technext-email-pdf-is-not-an-einvoice',
-    subject='Invoices that go out right the first time',
-    pre='No corrections and no chasing. How we set up invoicing that works from the first send. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='Invoicing', h1=f'Invoices that go out {hl("right the first time")}',
-    body=lambda: hook('Every invoice that comes back costs your team time and your customer patience. We set up your system so invoices are right before they leave.')
-    + points([('Numbered and locked.', 'Each invoice takes the next number in its branch series.'),
-              ('Customer details checked.', 'Name and TIN in place before it sends.'),
-              ('VAT shown clearly.', 'On its own line, ready for your customer&rsquo;s accountant.')])
+    subject='Your invoices deserve to be paid, not sent back',
+    pre='We hate seeing good work held up by a missing TIN. Let us take that off your hands. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='Invoicing', h1=f'Every invoice right, {hl("the first time")}',
+    body=lambda: hook('Another invoice comes back. Wrong TIN, a missing name, VAT not shown. Your customer&rsquo;s accountant will not book it, and your payment waits.')
+    + turn('We set up your invoicing so that stops at the source.')
+    + points([('Checked before it leaves.', 'Name, TIN and VAT in place on every invoice.'),
+              ('Numbers that never clash.', 'Each branch runs its own series, automatically.'),
+              ('Paid sooner.', 'Clean invoices go straight into your customer&rsquo;s books.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
 E['03-technext-email-cas-reports-from-one-setup'] = card(
     '03-technext-email-cas-reports-from-one-setup',
-    subject='Month-end reports without the rebuild',
-    pre='Books and reports printed from the records you already keep. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='Reporting', h1=f'Month&#8209;end reports, {hl("without the rebuild")}',
-    body=lambda: hook('If month&#8209;end means rebuilding reports in spreadsheets, your team is doing work your system should do. We set it up so reports print from the records you already keep.')
-    + points([('Hours back every month.', 'No more copying numbers between files.'),
-              ('The same numbers everywhere.', 'Books, 2307, SLSP and SAWT from one set of records.'),
-              ('No single point of failure.', 'Month&#8209;end no longer waits for one person.')])
+    subject='Imagine going home on time at month&#8209;end',
+    pre='No more late nights making the numbers agree. This one is for your team. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='Month&#8209;end', h1=f'Close the month {hl("without the late nights")}',
+    body=lambda: hook('Last week of the month. Your team is re&#8209;keying sales, chasing supplier bills and staying late to make the reports agree.')
+    + turn('We end that routine.')
+    + points([('Reports in minutes.', 'Books, 2307, SLSP and SAWT straight from your records.'),
+              ('Numbers that agree.', 'One set of records, nothing matched by hand.'),
+              ('Your team home on time.', 'Month&#8209;end no longer rests on one tired person.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
 E['04-technext-email-keep-your-current-software'] = card(
     '04-technext-email-keep-your-current-software',
-    subject='Keep the software your team already knows',
-    pre='No system swap and no retraining. We connect to the tools you use today. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='No system swap', h1=f'Keep the software {hl("your team knows")}',
-    body=lambda: hook('Replacing a whole system is the project every team dreads. You do not need to. We connect to what you use today and add only what is missing.')
-    + points([('Your history stays.', 'No migration of years of records.'),
-              ('Your team keeps its pace.', 'No retraining in your busiest month.'),
-              ('Only the gaps change.', 'Invoicing and reports, set up properly.')])
+    subject='You never have to start over with us',
+    pre='Keep the system you know. We will close the gaps around it. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='No system swap', h1=f'Fix the gaps, {hl("keep your system")}',
+    body=lambda: hook('Changing systems sounds like months of disruption, retraining and lost history. So the problems stay, and your team keeps working around them.')
+    + turn('With us, you do not have to choose.')
+    + points([('Nothing ripped out.', 'We connect to the software your team already knows.'),
+              ('Not a day of history lost.', 'Years of records stay right where they are.'),
+              ('Only the gaps closed.', 'Invoicing and reports set up properly.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
 E['05-technext-email-what-happens-after-you-book'] = card(
     '05-technext-email-what-happens-after-you-book',
-    subject='15 minutes to a clear plan',
-    pre='No slides and no hard sell. A short call with an expert adviser, and you leave with a plan. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='How it works', h1=f'15 minutes to {hl("a clear plan")}',
-    body=lambda: hook('Most vendor calls mean an hour of slides. Ours is 15 minutes with an expert adviser, and you leave knowing exactly what comes next.')
-    + steps([('Listen', 'How you invoice and report today.'),
-             ('Advise', 'What fits your business, and why.'),
-             ('Set up', 'As quick as 5 Days*, connected to your current software.')])
+    subject='Give us 15 minutes, we will give you clarity',
+    pre='One short call with an expert adviser, and you will know exactly what to fix. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='How it works', h1=f'15 minutes. {hl("A clear plan.")}',
+    body=lambda: hook('You know something in your invoicing or books is not right. You just do not know what to fix first, or what it will take.')
+    + turn('Give us 15 minutes and that changes.')
+    + steps([('Listen', 'We hear how your team invoices and reports today.'),
+             ('Advise', 'We tell you exactly what to fix, and why.'),
+             ('Set up', 'Our experts do the work, as quick as 5 Days*.')])
     + GAP + button(CTA, BOOK) + note('Prefer a phone call? Reply with your mobile number and a good time.'))
 
 E['06-technext-email-clean-six-records'] = card(
     '06-technext-email-clean-six-records',
-    subject='Clean data makes every set-up faster',
-    pre='Three records your team can tidy this week, with or without us. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='For your finance team', h1=f'Clean data, {hl("faster set&#8209;up")}',
-    body=lambda: hook('The fastest set&#8209;ups we run all start the same way: with clean data. Three records make the biggest difference.')
-    + points([('Customer names and TINs.', 'Matched to each customer&rsquo;s registration.'),
-              ('Invoice series per branch.', 'One series each, with no gaps.'),
-              ('Opening balances.', 'Reconciled to your last closed month.')])
-    + offer(f'With these in order, our <b style="color:{INK};">{OFFER}</b> can run as quick as 5 Days*.') + button(CTA, BOOK) + NOTE)
+    subject='The real reason set&#8209;ups drag on',
+    pre='It is almost never the system. Here is what we clean up with you first. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='For your finance team', h1=f'Clean data, {hl("a set&#8209;up that flies")}',
+    body=lambda: hook('Most delays have nothing to do with the system. They come from customer details that do not match, gaps in invoice numbers and balances nobody trusts.')
+    + turn('We clean these up with you, then move fast.')
+    + points([('Customer names and TINs.', 'Matched to every customer&rsquo;s registration.'),
+              ('Invoice series per branch.', 'One clean series each, no gaps.'),
+              ('Opening balances.', 'Reconciled, so your first month starts right.')])
+    + offer(f'Clean data in, and our <b style="color:{INK};">{OFFER}</b> runs as quick as 5 Days*.') + button(CTA, BOOK) + NOTE)
 
 E['07-technext-email-einvoicing-provider-questions'] = card(
     '07-technext-email-einvoicing-provider-questions',
-    subject='Three questions to ask any system partner',
-    pre='Before you sign with anyone, ask these three. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='Before you sign', h1=f'Three questions for {hl("any system partner")}',
-    body=lambda: hook('A good partner proves its value after the sale, at month&#8209;end and year&#8209;end. These three questions show you who will still be there.')
+    subject='We will still pick up in December',
+    pre='Anyone can sound good on a sales call. Here is how to know who stays. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='Before you sign', h1=f'Ask any partner {hl("these three questions")}',
+    body=lambda: hook('The sales call is easy. The real test comes later: an invoice error on a Friday, a report due tomorrow, and nobody picks up.')
     + steps([('Who fixes an invoice error?', 'You want a named team, not a ticket queue.'),
              ('What do you connect to?', 'Your current software should stay.'),
              ('Who answers in the last week of December?', 'Year&#8209;end is when support matters most.')])
-    + GAP + offer(f'Our answer to all three: our own expert advisers in Taguig City, before and after your <b style="color:{INK};">{OFFER}</b>, as quick as 5 Days*.')
+    + GAP + offer(f'Our answer to all three: our own expert advisers in Taguig City pick up, before and after your <b style="color:{INK};">{OFFER}</b>.')
     + button(CTA, BOOK) + NOTE)
 
 E['08-technext-email-owner-four-questions'] = card(
     '08-technext-email-owner-four-questions',
-    subject='A back office you do not have to chase',
-    pre='Invoices right first time, reports on time, one team to call. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='For business owners', h1=f'A back office you {hl("do not have to chase")}',
-    body=lambda: hook('As an owner, you should not need to know every tax rule. You need invoices that go out right, reports on time and one team to call.')
-    + points([('Invoices right first time.', 'Fewer corrections for your customers.'),
-              ('Reports on time.', 'Printed from your records, not rebuilt.'),
+    subject='You deserve a back office that looks after you',
+    pre='Stop chasing. Invoices right, reports on time, one team to call. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='For business owners', h1=f'A back office {hl("you never chase")}',
+    body=lambda: hook('Did the invoices go out right? Are the reports ready? You ask, and next month you ask again. Running a business should not mean chasing your own back office.')
+    + turn('We take that off your desk.')
+    + points([('Invoices right first time.', 'Fewer corrections, happier customers.'),
+              ('Reports ready when you need them.', 'Printed from your records, not rebuilt.'),
               ('One team to call.', 'Our expert advisers set it up and stay with you.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
 E['09-technext-email-cas-or-cba'] = card(
     '09-technext-email-cas-or-cba',
-    subject='One system for your invoices and books',
-    pre='Invoices, books and reports in one place, connected to what you already use. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='One system', h1=f'One system for your {hl("invoices and books")}',
-    body=lambda: hook('When invoices live in one tool and books in another, someone copies numbers between them every week. One connected system ends that.')
-    + points([('Enter once.', 'Each sale flows to your books and reports.'),
-              ('Five years in one place.', 'Ready when your accountant or auditor asks.'),
-              ('Registered the right way.', 'We match your registration to the system you run.')])
+    subject='Win back the hours lost to typing it twice',
+    pre='Enter every sale once and watch it land everywhere it should. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='One system', h1=f'Enter it once. {hl("Done everywhere.")}',
+    body=lambda: hook('The same sale typed into one tool, then another, then checked again at month&#8209;end. Every extra step is a chance for a mistake, and an afternoon gone.')
+    + turn('We connect it all into one system.')
+    + points([('Enter once.', 'Every sale flows to your books and reports.'),
+              ('Five years in one place.', 'Ready the moment your accountant or auditor asks.'),
+              ('Registered the right way.', 'Matched to the system you actually run.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
 E['10-technext-email-how-we-work'] = card(
     '10-technext-email-how-we-work',
-    subject='Expert advisers who listen first',
-    pre='Who you will work with, and how. 142 projects delivered. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='How we work', h1=f'{hl("Expert advisers")} who listen first',
-    body=lambda: hook('Many teams who call us have been sold to before. We work the other way round: we listen, recommend what fits, then set it up with you.')
+    subject='No pitch, just people who stay',
+    pre='Expert advisers who listen first, deliver, and are still here at month&#8209;end. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='How we work', h1=f'{hl("Expert advisers")} who solve, not sell',
+    body=lambda: hook('You have sat through the pitch before: big promises, a long project, and a team that disappears after go&#8209;live.')
+    + turn('We work the other way round.')
     + steps([('Listen', 'How your team works today.'), ('Advise', 'What fits, and why.'),
-             ('Implement', 'As quick as 5 Days*, with our own advisers.'), ('Stay', 'Here for the month&#8209;end questions.')])
+             ('Implement', 'As quick as 5 Days*, by our own advisers.'), ('Stay', 'Here for every month&#8209;end question.')])
     + GAP + B.stats() + GAP + button(CTA, BOOK) + NOTE)
 
 E['11-technext-email-reply-1-2-3'] = letter(
     '11-technext-email-reply-1-2-3',
-    subject='Reply with 1, 2 or 3',
-    pre='One number tells us what you need next. 5 Days* BIR CAS Set&#8209;Up.',
-    body=lambda: p('You contacted TechNext a while ago. Rather than guess what you need, we will let you choose. Reply with one number:', 18, 16, 26, INK)
+    subject='Just one number, and we will take it from here',
+    pre='Reply 1, 2 or 3. That is all it takes. 5 Days* BIR CAS Set&#8209;Up.',
+    body=lambda: p('You contacted TechNext a while ago. If invoicing, reports or month&#8209;end still eat your team&rsquo;s time, one reply gets it moving. Pick a number:', 18, 16, 26, INK)
     + B.numbered([('1', f'Yes, let&rsquo;s talk this week about the {OFFER}. We will send you two time slots.'),
                   ('2', 'Not yet. One useful note a month, nothing more.'),
                   ('3', 'Not for us. We will close your file.')])
@@ -164,24 +182,40 @@ E['11-technext-email-reply-1-2-3'] = letter(
 
 E['12-technext-email-book-before-the-holidays'] = letter(
     '12-technext-email-book-before-the-holidays',
-    subject='Book now before the holidays close your December',
-    pre='Christmas and New Year take a big bite out of December. 5 Days* BIR CAS Set&#8209;Up.',
-    body=lambda: p('Short one. Between Christmas and the New Year, December has very few working days left.', 14, 16, 26, INK)
-    + p(f'If your set&#8209;up is still open, book this week: slots before the holidays go first. Our {OFFER} can start right after a 15&#8209;minute call, as quick as 5 Days*.')
+    subject='Before the holidays, let us take this off your plate',
+    pre='Slots before Christmas go first. Book yours this week. 5 Days* BIR CAS Set&#8209;Up.',
+    body=lambda: p('Short one. December is when everything piles up: year&#8209;end reports, holiday leave and very few working days left.', 14, 16, 26, INK)
+    + p(f'If your set&#8209;up is still open, book this week. Slots before the holidays go first, and our {OFFER} can start right after a 15&#8209;minute call, as quick as 5 Days*.')
     + button(CTA, BOOK) + B.SP14
     + p('Already sorted? Reply &ldquo;sorted&rdquo; and we will stop the reminders.', 0))
 
 E['13-technext-email-start-2027-clean-books'] = card(
     '13-technext-email-start-2027-clean-books',
-    subject='Start 2027 with one clean system',
-    pre='January is the cleanest moment to start fresh. 5 Days* BIR CAS Set&#8209;Up.',
-    eyebrow='New year, new books', h1=f'Start 2027 with {hl("one clean system")}',
-    body=lambda: hook('January is the one month your books start fresh. It is the best moment to bring invoices, books and reports into one system.')
-    + points([('Invoices in series, per branch.', 'From the first day of the year.'),
+    subject='Let 2027 be the year it finally gets easy',
+    pre='Leave the corrections and late month&#8209;ends in 2026. We will help you start clean. 5 Days* BIR CAS Set&#8209;Up.',
+    eyebrow='New year, new books', h1=f'Start 2027 {hl("without last year&rsquo;s headaches")}',
+    body=lambda: hook('Remember the invoice corrections, the late month&#8209;ends and the reports that would not agree? January is your one clean break to leave all of it in 2026.')
+    + turn('We set you up to start the year right.')
+    + points([('Invoices in series from day one.', 'Per branch, from the first sale of the year.'),
               ('Reports from the same records.', 'No rebuild at month&#8209;end.'),
-              ('Your current software connected.', 'Nothing replaced.')])
+              ('Your current software connected.', 'Nothing replaced, nothing lost.')])
     + offer() + button(CTA, BOOK) + NOTE)
 
+
+
+import importlib.util as _u  # new 14 Dec banners for 02-09 (10 + 13 keep the 9 Dec ones)
+_sp = _u.spec_from_file_location('bn14', HERE / 'banners' / 'build_banners_dec14.py'); BN14 = _u.module_from_spec(_sp); _sp.loader.exec_module(BN14)
+
+
+def build(slug, d):
+    h = B.build(slug, d)
+    if slug in BN14.B:
+        old = f'banners/dec09/{slug}-banner.jpg'
+        assert h.count(old) == 1, slug
+        h = h.replace(old, f'banners/dec14/{slug}-banner.jpg')
+        h, n = re.subn(r'(banners/dec14/' + re.escape(slug) + r'-banner\.jpg" width="640" alt=")[^"]*"', lambda m: m.group(1) + html.escape(BN14.B[slug]['alt']) + '"', h)
+        assert n == 1, slug
+    return h
 
 def odoo_body(h):
     """Same Odoo clean-up as ../dec09-all-leads/build_odoo.py."""
@@ -200,7 +234,7 @@ if __name__ == '__main__':
         d_.mkdir(parents=True, exist_ok=True)
     bad, man = 0, []
     for slug, d in E.items():
-        h, t = B.build(slug, d), B.text(d)
+        h, t = build(slug, d), B.text(d)
         (HERE / f'{slug}.html').write_text(h, encoding='utf-8', newline='\n')
         (OUT_P / f'{slug}.html').write_text(D.preview(h), encoding='utf-8', newline='\n')
         (OUT_O / f'{slug}.html').write_text(odoo_body(h), encoding='utf-8', newline='\n')
