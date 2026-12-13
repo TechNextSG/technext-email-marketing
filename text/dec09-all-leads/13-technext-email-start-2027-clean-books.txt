@@ -5,10 +5,10 @@ START 2027 ON ONE BIR CAS, WITH CLEAN BOOKS
 Hi {first name},
 January is the one month your books start fresh. It is the cleanest moment to bring your invoices and books onto one system, and to close 2027 the way you start it.
 What a clean start looks like
-✓Invoices issued from the system, in series, per branch
-✓Books, 2307, SLSP and SAWT printed from the same records
-✓Your current POS or accounting software connected, not replaced
-✓Your CAS or CBA registration matched to the system you actually use
+✓Invoices issued from the system, in series, per branch.
+✓Books, 2307, SLSP and SAWT printed from the same records.
+✓Your current POS or accounting software connected, not replaced.
+✓Your CAS or CBA registration matched to the system you actually use.
 Start of year
 Your January to-do, with or without us
 Note the last 2026 invoice number at each branch.

@@ -6,7 +6,7 @@ Books, 2307, SLSP and SAWT from the same records, before the 31 December BIR EIS
 Hi {first name},
 If month-end still means someone rebuilding 2307s, SLSP and SAWT in spreadsheets, your team is doing work a proper CAS does for you. With one, the reports print from the records you already keep.
 Part of your BIR CAS set-up: books, 2307, SLSP, SAWT. This is what your finance team works from:
-BIR reportsSample data
+●●●BIR reportsSample data
 Books of accountsFrom the system
 BIR Form 2307From the system
 SLSP, sales and purchasesFrom the system

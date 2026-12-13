@@ -5,9 +5,13 @@ BIR CAS OR CBA, KNOW WHICH IS YOURS
 Hi {first name},
 Half the questions we get start with "do we need a CAS or a CBA?" The answer depends on one thing: what your system does.
 CBACAS
+What it is
 What it isComputerised books of accountsA computerised accounting system: your books plus the invoices it issues
+Fits when
 Fits whenYour books are on a computer but invoices are issued another wayOne system issues your invoices and keeps your books
+Where you register
 Where you registerYour RDOYour RDO
+E-invoicing rule
 E-invoicing ruleCBA users are coveredCAS users are covered
 Your accountant or RDO confirms which one applies to you. If the answer is CAS, the system has to be set up before you can print your samples. Getting it right first saves a second trip to your RDO.
 Quick check

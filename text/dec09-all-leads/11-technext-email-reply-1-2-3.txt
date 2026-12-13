@@ -1,16 +1,19 @@
 One number tells us what you need next. 5 Days* BIR CAS Set-Up.
 
 Hi {first name},
-You contacted TechNext a while ago, and we never closed the loop. Rather than guess what you need, I will let you choose. Reply with one number:
-1Yes, let's talk this week about the 5 Days* BIR CAS Set-Up. I will send you two 15-minute time slots.
-2Not yet, but keep me posted. One useful note a month, nothing more.
-3Not for us. I will close your file and you will not hear from us again.
+You contacted TechNext a while ago, and we never closed the loop. Rather than guess what you need, we will let you choose. Reply with one number:
+1
+Yes, let's talk this week about the 5 Days* BIR CAS Set-Up. We will send you two 15-minute time slots.
+2
+Not yet, but keep me posted. One useful note a month, nothing more.
+3
+Not for us. We will close your file and you will not hear from us again.
 Or skip the reply and pick a time yourself:
 Talk to BIR Expert Adviser -> (https://technext.odoo.com/appointment/2)
 For context: the BIR EIS (E-Invoicing) Deadline is 31 December 2026, and our set-up runs as quick as 5 Days* once your data is ready.
 P.S. Even if you pick 3, check one thing on your invoices: your VAT customers' name and TIN. It is the detail we see missing most often, and the one their accountants send back.
-Jeric
-Business Development, TechNext
+TechNext BIR Compliance Experts
+Taguig City, Metro Manila
 
 --
 TechNext | 5 Days* BIR CAS Set-Up | sales@technext.asia | technext.asia

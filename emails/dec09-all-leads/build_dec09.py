@@ -32,7 +32,120 @@ GAP = '<div style="height:26px;line-height:26px;font-size:0;">&nbsp;</div>'
 SP10 = '<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>'
 SP14 = '<div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>'  # breathing room under a button in the letters
 DEC31 = f'<b style="color:{INK};">31 December 2026</b>'
-TALK = note('In 15 minutes you will know if you are covered, what your set&#8209;up needs and how soon it can start. Online, at no charge, and your current system stays.')
+
+# ---------------------------------------------------------------- 14 Dec unify pass
+# Owner 14 Dec: "some text are not properly format/unify". One type scale for every email:
+#   subtitle 16 grey/24 | greeting 16 ink/26 | hook 18 ink/27 | body 16 grey/26 | list + box text 14 grey/22
+#   notes 13 muted/20 | box kicker 12 caps blue/1.2px | section heading 16/800 ink | numbers = round badges | ticks blue
+# Also: no Jeric anywhere (owner 14 Dec "remove jeric, just mention TechNext team"); no U+2011 hyphens in the output
+# (normal hyphen + nowrap span); comparison tables stack on phones; editor shows "Hi there," for the name field.
+
+
+def p(t, mb=14, size=16, lh=26, color=BODY):
+    """Body paragraph. Default = the one body style, 16px grey on 26px."""
+    return K.p(t, mb, size, lh, color)
+
+
+def muted(t):
+    """Small muted note inside the body (same as the note under the button)."""
+    return K.p(t, 0, 13, 20, MUTED)
+
+
+D.FIRST = '<t t-out="(object.contact_name or \'\').split(\' \')[0] or \'there\'">there</t>'  # editor shows "there"
+D.SAMPLE = {D.FIRST: 'Maria'}
+# Gmail turned part of the address into a map link ("261 Waterloo Street, #03" linked, "-36" not): zero-width breaks stop it.
+K.LEGAL = ('TECHNEXT PTE. LTD. (UEN 202699888G) &middot; 261&#8203; Waterloo&#8203; Street, #03&#8203;-36, '
+           'Waterloo&#8203; Centre, Singapore&#8203; 180261')
+
+TALK_TXT = ('In 15 minutes you will know if you are covered, what your set&#8209;up needs and how soon it can start. '
+            'Online, at no charge, and your current system stays.')
+TALK = note(TALK_TXT)
+
+
+def badge(n, fill=BLUE05):
+    return (f'<div style="width:30px;height:30px;line-height:30px;border-radius:30px;background-color:{fill};text-align:center;'
+            f'{FH}font-size:13px;font-weight:800;color:{BLUE};">{n}</div>')
+
+
+def section(t):
+    """Section heading in the body (same everywhere)."""
+    return f'<div style="{FH}font-size:16px;line-height:22px;font-weight:800;color:{INK};padding-bottom:12px;">{t}</div>'
+
+
+def kicker(t, color=BLUE7):
+    return f'<div style="{FB}font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:{color};padding-bottom:6px;">{t}</div>'
+
+
+def checks(items, title=None):
+    """Tick list in a blue box (blue ticks, blue kicker, 14px grey text like every other list)."""
+    rows = ''.join(f'<tr><td width="26" valign="top" style="padding:0 0 11px 0;{FB}font-size:14px;line-height:22px;font-weight:700;color:{BLUE};">&#10003;</td>'
+                   f'<td valign="top" style="padding:0 0 11px 0;{FB}font-size:14px;line-height:22px;color:{BODY};">{it}</td></tr>' for it in items)
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:14px;border-collapse:separate;background-color:{BLUE05};" bgcolor="{BLUE05}">'
+            f'<tr><td style="padding:20px 22px 10px 22px;">' + (kicker(title) if title else '')
+            + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table></td></tr></table>')
+
+
+def window(title, rows):
+    """Odoo-style UI card. Dots are text glyphs (Odoo drops empty inline-block spans) and the title never wraps."""
+    dots = ''.join(f'<span style="color:{c};">&#9679;</span>' for c in ('#FF5F57', '#FEBC2E', '#28C840'))
+    out = [f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid {LINE};border-radius:14px;border-collapse:separate;background-color:#FFFFFF;">',
+           f'<tr><td bgcolor="{ALT}" style="background-color:{ALT};border-bottom:1px solid {LINE};border-radius:14px 14px 0 0;padding:11px 16px;">'
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+           f'<td style="white-space:nowrap;{FB}font-size:10px;line-height:16px;letter-spacing:2px;">{dots}'
+           f'<span style="padding-left:6px;{FB}font-size:12px;line-height:16px;letter-spacing:0;font-weight:600;color:{INK};">{title}</span></td>'
+           f'<td align="right" style="white-space:nowrap;{FB}font-size:10px;line-height:14px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:{MUTED};">Sample data</td></tr></table></td></tr>',
+           '<tr><td style="padding:4px 16px 6px 16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">']
+    for i, (label, val, kind) in enumerate(rows):
+        bb = '' if i == len(rows) - 1 else f'border-bottom:1px solid {LINE};'
+        out.append(f'<tr><td style="padding:11px 0;{bb}{FB}font-size:14px;line-height:20px;font-weight:600;color:{INK};">{label}</td>'
+                   f'<td align="right" style="padding:11px 0;{bb}">{K.pill(val, kind)}</td></tr>')
+    out.append('</table></td></tr></table>')
+    return ''.join(out)
+
+
+def compare(head, rows):
+    """Comparison table. Desktop: label column + 2 columns. Phone (<=620px): the label moves to its own row above
+    the two columns, so the text gets the full width instead of three thin columns."""
+    cell = f'{FB}font-size:14px;line-height:22px;color:{BODY};'
+    lab_st = f'{FB}font-size:13px;line-height:20px;font-weight:600;color:{INK};'
+    out = [f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid {LINE};border-radius:14px;border-collapse:separate;">',
+           f'<tr><td class="cmp-lab" width="26%" style="padding:12px 12px;border-bottom:1px solid {LINE};"></td>'
+           + ''.join(f'<td class="cmp-v{i + 1}" width="37%" valign="top" bgcolor="{BLUE05}" style="background-color:{BLUE05};padding:12px 12px;border-bottom:1px solid {LINE};border-left:1px solid {LINE};{FH}font-size:14px;line-height:20px;font-weight:800;color:{BLUE7};">{h}</td>'
+                     for i, h in enumerate(head)) + '</tr>']
+    for i, r in enumerate(rows):
+        bb = '' if i == len(rows) - 1 else f'border-bottom:1px solid {LINE};'
+        out.append(f'<tr class="cmp-m" style="display:none;mso-hide:all;"><td colspan="3" style="padding:12px 12px 0 12px;{lab_st}">{r[0]}</td></tr>')
+        out.append(f'<tr><td class="cmp-lab" valign="top" style="padding:12px 12px;{bb}{lab_st}">{r[0]}</td>'
+                   + ''.join(f'<td class="cmp-v{j + 1} cmp-c" valign="top" style="padding:12px 12px;{bb}border-left:1px solid {LINE};{cell}">{c}</td>' for j, c in enumerate(r[1:])) + '</tr>')
+    out.append('</table>')
+    return ''.join(out)
+
+
+CMP_CSS = (' .cmp-lab{display:none !important;}\n .cmp-m{display:table-row !important;}\n'
+           ' .cmp-v1,.cmp-v2{width:50% !important;}\n .cmp-v1{border-left:0 !important;}\n .cmp-c{padding-top:6px !important;}\n')
+
+
+def split(we, you):
+    """Our part / your part columns (kickers 12px like every other kicker)."""
+    return (K.split(we, you).replace('font-size:11px;line-height:15px;font-weight:600;letter-spacing:1.2px;',
+                                     'font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.2px;')
+            .replace('font-size:13px;line-height:20px;color:', 'font-size:14px;line-height:22px;color:')
+            .replace('font-size:14px;line-height:21px;', 'font-size:14px;line-height:22px;')
+            .replace('font-size:17px;line-height:23px;', 'font-size:17px;line-height:24px;'))
+
+
+NB_RUN = re.compile(r'[A-Za-z0-9]+(?:‑[A-Za-z0-9]+)+')
+
+
+def unify_hyphens(h):
+    """U+2011 (no-break hyphen) is missing from some mail fonts and shows in a fallback face. Use a normal hyphen
+    and keep the word together with a nowrap span instead. Only text between tags is touched."""
+    h = h.replace('&#8209;', '‑')
+    parts = re.split(r'(<style.*?</style>|<[^>]+>)', h, flags=re.S)
+    for i in range(0, len(parts), 2):
+        if '‑' in parts[i]:
+            parts[i] = NB_RUN.sub(lambda m: '<span style="white-space:nowrap;">' + m.group(0).replace('‑', '-') + '</span>', parts[i])
+    return ''.join(parts).replace('‑', '-')
 
 # Segments (unique emails, 9 Dec)
 SEG_A = 'A &middot; Open leads (28)'
@@ -43,7 +156,7 @@ SEG_ALL = 'A + C + D (274)'
 
 def offer_line(lead='That is where our'):
     return p(f'{lead} <b style="color:{INK};">{OFFER}</b> comes in. We set up one system that issues your invoices and keeps your books, '
-             f'connect it to the POS or accounting software you already use, and have it running as quick as 5 Days* once your data is ready.', 22, 15, 24)
+             f'connect it to the POS or accounting software you already use, and have it running as quick as 5 Days* once your data is ready.', 22)
 
 
 def hook(t):
@@ -59,19 +172,24 @@ def stats():
 
 
 def numbered(items):
-    rows = ''.join(f'<tr><td width="40" valign="top" style="padding:0 0 12px 0;{FH}font-size:20px;line-height:24px;font-weight:800;color:{BLUE};">{n}</td>'
-                   f'<td valign="top" style="padding:0 0 12px 0;{FB}font-size:15px;line-height:24px;color:{INK};">{t}</td></tr>' for n, t in items)
+    """Reply options in the letters: round number badges, like every other numbered list."""
+    rows = ''.join(f'<tr><td width="44" valign="top" style="padding:0 0 14px 0;">{badge(n)}</td>'
+                   f'<td valign="top" style="padding:2px 0 14px 0;{FB}font-size:16px;line-height:26px;color:{INK};">{t}</td></tr>' for n, t in items)
     return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table>'
 
 
-def value(title, rows, kicker='Worth knowing'):
-    """Owner 9 Dec: every email gives the reader something of real use for their business, not only a pitch."""
-    items = ''.join(f'<tr><td style="padding:0 0 12px 0;{FB}font-size:14px;line-height:22px;color:{BODY};">'
-                    f'<b style="color:{INK};">{b}</b> {t}</td></tr>' for b, t in rows)
+def value(title, rows, kicker_t='Worth knowing'):
+    """Owner 9 Dec: every email gives the reader something of real use for their business, not only a pitch.
+    Rows keyed '1.', '2.' ... render as a numbered list with round badges (white, on the blue box)."""
+    if all(re.fullmatch(r'\d+\.?', b) for b, _ in rows):
+        items = ''.join(f'<tr><td width="40" valign="top" style="padding:0 0 10px 0;">{badge(b.rstrip("."), "#FFFFFF")}</td>'
+                        f'<td valign="top" style="padding:4px 0 10px 0;{FB}font-size:14px;line-height:22px;color:{BODY};">{t}</td></tr>' for b, t in rows)
+    else:
+        items = ''.join(f'<tr><td style="padding:0 0 12px 0;{FB}font-size:14px;line-height:22px;color:{BODY};">'
+                        f'<b style="color:{INK};">{b}</b> {t}</td></tr>' for b, t in rows)
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-radius:14px;background-color:{BLUE05};border-left:4px solid {BLUE};" bgcolor="{BLUE05}">'
-            f'<tr><td style="padding:20px 22px 8px 20px;">'
-            f'<div style="{FB}font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:{BLUE7};padding-bottom:6px;">{kicker}</div>'
-            f'<div style="{FH}font-size:17px;line-height:24px;font-weight:800;color:{INK};padding-bottom:12px;">{title}</div>'
+            f'<tr><td style="padding:20px 22px 8px 20px;">' + kicker(kicker_t)
+            + f'<div style="{FH}font-size:17px;line-height:24px;font-weight:800;color:{INK};padding-bottom:12px;">{title}</div>'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{items}</table></td></tr></table>')
 
 
@@ -89,7 +207,7 @@ WHY = {
 def why_us(*keys):
     rows = ''.join(f'<tr><td width="26" valign="top" style="padding:0 0 11px 0;{FB}font-size:14px;line-height:22px;font-weight:700;color:{BLUE};">&#10003;</td>'
                    f'<td valign="top" style="padding:0 0 11px 0;{FB}font-size:14px;line-height:22px;color:{BODY};"><b style="color:{INK};">{WHY[k][0]}</b> {WHY[k][1]}</td></tr>' for k in keys)
-    return (GAP + f'<div style="{FH}font-size:16px;line-height:22px;font-weight:800;color:{INK};padding-bottom:12px;">Why businesses hand this to us</div>'
+    return (GAP + section('Why businesses hand this to us') +
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table>'
             '<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>')
 
@@ -111,13 +229,12 @@ E['01-technext-email-eis-coverage-check'] = dict(
     + steps([('Do you use a CAS or a CBA?', 'Businesses with a registered computerised accounting system (CAS) or computerised books of accounts (CBA) are covered.'),
              ('Are you a large taxpayer?', 'Taxpayers under the Large Taxpayers Service are covered.'),
              ('Do you sell online?', 'E&#8209;commerce sellers are covered. Micro taxpayers are exempt.')])
-    + GAP + p('A yes to any of them means the question is no longer if, but how. And the how takes preparation: clean data, the right registration, and invoices that come out of your system numbered and locked.', 10, 15, 24, INK)
+    + GAP + p('A yes to any of them means the question is no longer if, but how. And the how takes preparation: clean data, the right registration, and invoices that come out of your system numbered and locked. Your accountant or RDO confirms coverage; we never decide that for you.', 10)
     + GAP + value('Covered or not, this already applies to you', [
         ('The invoice proves the sale.', 'Since the Ease of Paying Taxes (EOPT) Act, the invoice is the document for goods and services alike. The official receipt no longer does that job.'),
         ('Your customers need your invoice to claim VAT.', 'A VAT&#8209;registered customer claims input VAT from your invoice, so it has to show their name and TIN. When it does not, the correction lands back on your desk.'),
-        ('Your books are kept for five years.', 'Records spread across files and laptops are the ones that go missing when someone asks for them.')], kicker='Under the EOPT Act')
-    + why_us('reg', 'fields', 'keep') + offer_line() + button(CTA, BOOK)
-    + note('In 15 minutes you will know what your set&#8209;up needs and how soon it can start. Online, at no charge. Your accountant or RDO confirms coverage; we never decide that for you.')
+        ('Your books are kept for five years.', 'Records spread across files and laptops are the ones that go missing when someone asks for them.')], kicker_t='Under the EOPT Act')
+    + why_us('reg', 'fields', 'keep') + offer_line() + button(CTA, BOOK) + TALK
     + sign(D.SIGN_TEAM),
 )
 
@@ -133,7 +250,7 @@ E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
     body=lambda: hi()
     + hook('&ldquo;We already send PDF invoices, so we are fine.&rdquo; We hear it every week. It is the assumption we correct most often, and the one teams usually discover too late.')
     + p('Here are the four assumptions we hear most, next to what the rules actually say:', 20, 16, 26)
-    + K.compare(['What people assume', 'What the rules say'], [
+    + compare(['What people assume', 'What the rules say'], [
         ('Myth 1', 'A PDF made in Word or Excel counts.', 'An e&#8209;invoice is generated by the system, numbered in its branch series and locked once posted.'),
         ('Myth 2', 'Our software already sends invoices to the BIR.', 'Issuing e&#8209;invoices from your own system comes first. Sending the data to the BIR&rsquo;s EIS is a separate step, with its own rules still to come.'),
         ('Myth 3', 'Small businesses are all exempt.', 'Micro taxpayers are exempt. CAS and CBA users, large taxpayers and e&#8209;commerce sellers are covered.'),
@@ -143,8 +260,8 @@ E['02-technext-email-pdf-is-not-an-einvoice'] = dict(
         ('2.', 'Your registered name, address and TIN.'),
         ('3.', 'A serial number from the registered series for that branch.'),
         ('4.', 'For a VAT&#8209;registered customer, their name and TIN.'),
-        ('5.', 'The VAT shown as its own amount.')], kicker='A two&#8209;minute check')
-    + SP10 + p('Missed one? That is the invoice your customer&rsquo;s accountant sends back.', 0, 14, 22, MUTED)
+        ('5.', 'The VAT shown as its own amount.')], kicker_t='A two&#8209;minute check')
+    + SP10 + p('Missed one? That is the invoice your customer&rsquo;s accountant sends back.', 0, 13, 20, MUTED)
     + why_us('fields', 'reg', 'people')
     + offer_line('If myth 1 sounded familiar, that is where our')
     + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
@@ -162,14 +279,14 @@ E['03-technext-email-cas-reports-from-one-setup'] = dict(
     body=lambda: hi()
     + hook('If month&#8209;end still means someone rebuilding 2307s, SLSP and SAWT in spreadsheets, your team is doing work a proper CAS does for you. With one, the reports print from the records you already keep.')
     + p('Part of your BIR CAS set&#8209;up: books, 2307, SLSP, SAWT. This is what your finance team works from:', 20, 16, 26)
-    + K.window('BIR reports', [('Books of accounts', 'From the system', 'ok'), ('BIR Form 2307', 'From the system', 'ok'),
+    + window('BIR reports', [('Books of accounts', 'From the system', 'ok'), ('BIR Form 2307', 'From the system', 'ok'),
                                ('SLSP, sales and purchases', 'From the system', 'ok'), ('SAWT', 'From the system', 'ok'),
                                ('Audit trail', 'Who, what, when', 'blue')])
-    + GAP + p('Same records, same numbers, every report. No copying between files, fewer questions from your auditor, and a month&#8209;end that no longer depends on one person&rsquo;s spreadsheet.', 18, 15, 24)
+    + GAP + p('Same records, same numbers, every report. No copying between files, fewer questions from your auditor, and a month&#8209;end that no longer depends on one person&rsquo;s spreadsheet.', 18)
     + value('What does month&#8209;end cost you today?', [
         ('Count the hours.', 'Days one person spends each month rebuilding 2307, SLSP and SAWT, times 12. That is the time a year your team spends copying numbers that already exist.'),
         ('Count the corrections.', 'Every 2307 a supplier sends back, and every report that does not match your books, is the same work done twice.'),
-        ('Count the risk.', 'When one person holds the spreadsheet, month&#8209;end stops when they are on leave.')], kicker='Do the maths')
+        ('Count the risk.', 'When one person holds the spreadsheet, month&#8209;end stops when they are on leave.')], kicker_t='Do the maths')
     + why_us('reports', 'records', 'keep')
     + offer_line() + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -185,7 +302,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
     body=lambda: hi()
     + hook('The worry we hear most from finance teams: &ldquo;We cannot retrain everyone right now.&rdquo; You do not have to. Your team keeps the software it knows, and we connect the BIR side to it.')
     + p('Here is the difference between swapping your whole system and what we actually do:', 20, 16, 26)
-    + K.compare(['Swapping your whole system', f'Our {OFFER}'], [
+    + compare(['Swapping your whole system', f'Our {OFFER}'], [
         ('Your POS and accounting software', 'Replaced', 'Stays. We connect to it.'),
         ('Your team', 'Learns a new system', 'Keeps working the way it does today'),
         ('Time to start', 'A long project plan', 'As quick as 5 Days*, once your data is ready'),
@@ -195,7 +312,7 @@ E['04-technext-email-keep-your-current-software'] = dict(
         ('Only the BIR part changes.', 'Invoices are numbered and locked, and the reports print from the same records.'),
         ('Your staff keep their speed.', 'The people who know your system best keep using it, in your busiest month.')])
     + why_us('reg', 'fields', 'people')
-    + p('We recommend what fits and say why. If you need less than you expected, we will tell you.', 22, 15, 24, INK)
+    + p('We recommend what fits and say why. If you need less than you expected, we will tell you.', 22)
     + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
 
@@ -217,9 +334,9 @@ E['05-technext-email-what-happens-after-you-book'] = dict(
     + value('Bring three things and the 15 minutes go twice as far', [
         ('One recent invoice.', 'Any one. It shows us how your invoices are issued today.'),
         ('Your branches and their invoice series.', 'Each branch issues its own series, so this sets the size of the job.'),
-        ('The names of the software you use.', 'POS, accounting, payroll. We tell you on the call what connects.')], kicker='Before the call')
-    + GAP + h2('Clear on who does what', 16) + split(D.WE_A2, D.YOU)
-    + GAP + button(CTA, BOOK) + note('Pick a slot this week, Monday to Saturday. Prefer a phone call? Reply with your mobile number and a good time.')
+        ('The names of the software you use.', 'POS, accounting, payroll. We tell you on the call what connects.')], kicker_t='Before the call')
+    + GAP + section('Clear on who does what') + split(D.WE_A2, D.YOU)
+    + GAP + button(CTA, BOOK) + note(TALK_TXT + ' Prefer a phone call? Reply with your mobile number and a good time.')
     + sign(D.SIGN_TEAM),
 )
 
@@ -244,7 +361,7 @@ E['06-technext-email-clean-six-records'] = dict(
     + GAP + value('Why record 1 matters most', [
         ('A wrong TIN is your customer&rsquo;s problem first.', 'Their accountant needs your invoice to show their name and TIN to claim input VAT. A wrong one means a corrected invoice, and a customer who remembers it.'),
         ('It is the cheapest fix you will make all year.', 'One morning matching TINs now saves chasing them invoice by invoice later.')])
-    + GAP + p(f'Every record sorted now is time saved later. Clean data is what makes &ldquo;as quick as 5 Days*&rdquo; possible, and it is the first thing we check together in our <b style="color:{INK};">{OFFER}</b>.', 0, 15, 24)
+    + GAP + p(f'Every record sorted now is time saved later. Clean data is what makes &ldquo;as quick as 5 Days*&rdquo; possible, and it is the first thing we check together in our <b style="color:{INK};">{OFFER}</b>.', 0)
     + why_us('fields', 'reg', 'reports')
     + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -267,8 +384,8 @@ E['07-technext-email-einvoicing-provider-questions'] = dict(
              ('How are you priced?', 'Per invoice, per month or per branch. Get it in writing.'),
              ('Where is our data stored, and for how long?', 'Your invoices are tax records. Know where they live.'),
              ('Who answers in the last week of December?', 'Year&#8209;end is when every finance team needs help at once.')])
-    + GAP + p(f'One thing comes before any provider: your system has to generate, number and lock each invoice. That is what our <b style="color:{INK};">{OFFER}</b> covers, as quick as 5 Days*.', 14, 15, 24)
-    + p('Sending invoice data to the BIR&rsquo;s EIS is a separate step, with rules still to come. The system has no built&#8209;in EIS connection, and TechNext does not provide one. When you need one, we assess the provider options with you and quote any connection separately.', 0, 14, 22, MUTED)
+    + GAP + p(f'One thing comes before any provider: your system has to generate, number and lock each invoice. That is what our <b style="color:{INK};">{OFFER}</b> covers, as quick as 5 Days*.', 14)
+    + p('Sending invoice data to the BIR&rsquo;s EIS is a separate step, with rules still to come. The system has no built&#8209;in EIS connection, and TechNext does not provide one. When you need one, we assess the provider options with you and quote any connection separately.', 0, 13, 20, MUTED)
     + why_us('people', 'reg', 'keep')
     + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -291,8 +408,8 @@ E['08-technext-email-owner-four-questions'] = dict(
     + GAP + value('What &ldquo;not sure&rdquo; costs an owner', [
         ('Customers chasing corrected invoices.', 'Your VAT customers need their name and TIN on your invoice to claim input VAT.'),
         ('Hours at every quarter&#8209;end.', 'Reports rebuilt by hand are time your staff lose or your accountant bills.'),
-        ('A registration that no longer matches.', 'New branch, new software, same old registration: that is a trip back to your RDO.')], kicker='For the owner')
-    + GAP + p('Two or more answers came back &ldquo;not sure&rdquo;? Forward this email to your accountant and book 15 minutes with us together.', 0, 15, 24, INK)
+        ('A registration that no longer matches.', 'New branch, new software, same old registration: that is a trip back to your RDO.')], kicker_t='For the owner')
+    + GAP + p('Two or more answers came back &ldquo;not sure&rdquo;? Forward this email to your accountant and book 15 minutes with us together.', 0)
     + why_us('reg', 'fields', 'people')
     + offer_line() + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -307,17 +424,17 @@ E['09-technext-email-cas-or-cba'] = dict(
     h1=f'{hl("BIR CAS")} or CBA, know which is&nbsp;yours',
     body=lambda: hi()
     + hook('Half the questions we get start with &ldquo;do we need a CAS or a CBA?&rdquo; The answer depends on one thing: what your system does.')
-    + K.compare(['CBA', 'CAS'], [
+    + compare(['CBA', 'CAS'], [
         ('What it is', 'Computerised books of accounts', 'A computerised accounting system: your books plus the invoices it issues'),
         ('Fits when', 'Your books are on a computer but invoices are issued another way', 'One system issues your invoices and keeps your books'),
         ('Where you register', 'Your RDO', 'Your RDO'),
         ('E&#8209;invoicing rule', 'CBA users are covered', 'CAS users are covered')])
-    + GAP + p('Your accountant or RDO confirms which one applies to you. If the answer is CAS, the system has to be set up before you can print your samples. Getting it right first saves a second trip to your RDO.', 18, 15, 24)
+    + GAP + p('Your accountant or RDO confirms which one applies to you. If the answer is CAS, the system has to be set up before you can print your samples. Getting it right first saves a second trip to your RDO.', 18)
     + value('Changed anything since you registered?', [
         ('Added or closed a branch?', 'Each branch issues its own invoice series.'),
         ('Moved to new software, or a new version?', 'Your registration describes a specific system.'),
-        ('Started issuing invoices from the system instead of booklets?', 'That can turn a CBA into a CAS.')], kicker='Quick check')
-    + SP10 + p('A yes to any of them? Ask your accountant whether your registration needs an update before the next invoice goes out.', 0, 14, 22, MUTED)
+        ('Started issuing invoices from the system instead of booklets?', 'That can turn a CBA into a CAS.')], kicker_t='Quick check')
+    + SP10 + p('A yes to any of them? Ask your accountant whether your registration needs an update before the next invoice goes out.', 0, 13, 20, MUTED)
     + why_us('reg', 'records', 'keep')
     + offer_line() + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -339,9 +456,10 @@ E['10-technext-email-how-we-work'] = dict(
     + GAP + value('What changes for your finance team', [
         ('Invoices', 'numbered and locked by the system, per branch.'),
         ('Month&#8209;end', 'reports printed from your records, not rebuilt.'),
-        ('Questions', 'answered by the same team that set it up.')], kicker='After the set&#8209;up')
+        ('Questions', 'answered by the same team that set it up.')], kicker_t='After the set&#8209;up')
     + GAP + stats() + GAP
-    + offer_line() + button(CTA, BOOK) + note('Ask us for a walkthrough of similar projects on the call.') + sign(D.SIGN_TEAM),
+    + p('On the call, ask us for a walkthrough of projects like yours.', 14)
+    + offer_line() + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
 
 # ---------------------------------------------------------------- 11 reply 1-2-3 (letter)
@@ -351,15 +469,15 @@ E['11-technext-email-reply-1-2-3'] = dict(
     subject='Reply with 1, 2 or 3',
     pre='One number tells us what you need next. 5 Days* BIR CAS Set&#8209;Up.',
     body=lambda: hi()
-    + p('You contacted TechNext a while ago, and we never closed the loop. Rather than guess what you need, I will let you choose. Reply with one number:', 18, 16, 26, INK)
-    + numbered([('1', f'Yes, let&rsquo;s talk this week about the {OFFER}. I will send you two 15&#8209;minute time slots.'),
+    + p('You contacted TechNext a while ago, and we never closed the loop. Rather than guess what you need, we will let you choose. Reply with one number:', 18, 16, 26, INK)
+    + numbered([('1', f'Yes, let&rsquo;s talk this week about the {OFFER}. We will send you two 15&#8209;minute time slots.'),
                 ('2', 'Not yet, but keep me posted. One useful note a month, nothing more.'),
-                ('3', 'Not for us. I will close your file and you will not hear from us again.')])
+                ('3', 'Not for us. We will close your file and you will not hear from us again.')])
     + p('Or skip the reply and pick a time yourself:', 14, 16, 26)
     + button(CTA, BOOK) + SP14
     + p(f'For context: the BIR EIS (E&#8209;Invoicing) Deadline is {DEC31}, and our set&#8209;up runs as quick as 5 Days* once your data is ready.')
-    + p('P.S. Even if you pick 3, check one thing on your invoices: your VAT customers&rsquo; name and TIN. It is the detail we see missing most often, and the one their accountants send back.', 0, 14, 22, MUTED)
-    + sign(D.SIGN_JERIC),
+    + p('P.S. Even if you pick 3, check one thing on your invoices: your VAT customers&rsquo; name and TIN. It is the detail we see missing most often, and the one their accountants send back.', 0, 13, 20, MUTED)
+    + sign(D.SIGN_TEAM),
 )
 
 # ---------------------------------------------------------------- 12 before the holidays (letter)
@@ -372,10 +490,10 @@ E['12-technext-email-book-before-the-holidays'] = dict(
     + p(f'Short one. The BIR EIS (E&#8209;Invoicing) Deadline is {DEC31}, and between Christmas and the New Year holidays, December has very few full working days left.', 14, 16, 26, INK)
     + p(f'If your set&#8209;up is still open, the time to book is this week, not on the 28th: the slots before the holidays go first. Our {OFFER} can start right after a 15&#8209;minute talk, and your current system stays.')
     + button(CTA, BOOK) + SP14
-    + p('Or reply with your mobile number and a good time, and I will set it up for you.')
-    + p('Already sorted? Reply &ldquo;sorted&rdquo; and I will stop the reminders.')
-    + p('P.S. Before you close for the holidays, write down the last invoice number issued in 2026 at each branch. It is the first thing your accountant asks for in January.', 0, 14, 22, MUTED)
-    + sign(D.SIGN_JERIC),
+    + p('Or reply with your mobile number and a good time, and we will set it up for you.')
+    + p('Already sorted? Reply &ldquo;sorted&rdquo; and we will stop the reminders.')
+    + p('P.S. Before you close for the holidays, write down the last invoice number issued in 2026 at each branch. It is the first thing your accountant asks for in January.', 0, 13, 20, MUTED)
+    + sign(D.SIGN_TEAM),
 )
 
 # ---------------------------------------------------------------- 13 new year (evergreen)
@@ -388,15 +506,15 @@ E['13-technext-email-start-2027-clean-books'] = dict(
     h1=f'Start 2027 on {hl("one BIR CAS")}, with clean&nbsp;books',
     body=lambda: hi()
     + hook('January is the one month your books start fresh. It is the cleanest moment to bring your invoices and books onto one system, and to close 2027 the way you start it.')
-    + K.checks(['Invoices issued from the system, in series, per branch',
-                'Books, 2307, SLSP and SAWT printed from the same records',
-                'Your current POS or accounting software connected, not replaced',
-                'Your CAS or CBA registration matched to the system you actually use'], bg=BLUE05, title='What a clean start looks like')
+    + checks(['Invoices issued from the system, in series, per branch.',
+              'Books, 2307, SLSP and SAWT printed from the same records.',
+              'Your current POS or accounting software connected, not replaced.',
+              'Your CAS or CBA registration matched to the system you actually use.'], title='What a clean start looks like')
     + GAP + value('Your January to&#8209;do, with or without us', [
         ('Note the last 2026 invoice number', 'at each branch.'),
         ('Close and back up your 2026 books.', 'They are kept for five years.'),
         ('Prepare the Q4 2307s', 'your suppliers will ask for this month.'),
-        ('Confirm your 2027 invoice series', 'per branch, before the first invoice of the year.')], kicker='Start of year')
+        ('Confirm your 2027 invoice series', 'per branch, before the first invoice of the year.')], kicker_t='Start of year')
     + why_us('reports', 'reg', 'keep')
     + offer_line() + button(CTA, BOOK) + TALK + sign(D.SIGN_TEAM),
 )
@@ -419,11 +537,13 @@ def build(slug, d):
     if d['layout'] == 'card' and not d['strip']:
         h, n = STRIP.subn('', h)
         assert n == 1, slug
-    return h
+    h, n = re.subn(r'( \.chip\{display:block)', CMP_CSS.replace('\\', '\\\\') + r'\1', h, count=1)  # phone rules for compare()
+    assert n == 1, slug
+    return unify_hyphens(h)
 
 
 def text(d):
-    t = D.text(d)
+    t = D.text(d).replace('​', '')
     if not d['strip']:
         t = t.replace('BIR EIS deadline: E-invoicing (EIS) by 31 Dec 2026\n\n', '')
     if d.get('sub'):
@@ -460,7 +580,7 @@ iframe{{border:1px solid var(--line);border-radius:12px;background:#F3F5FA}}.d{{
 .files a{{color:var(--blue);font-weight:600}}.status{{background:#E6F4EC;color:#1E5E3E;border-radius:10px;padding:10px 14px}}.status a{{color:#1E5E3E;font-weight:700}}.key td:first-child{{width:56px;font-size:15px;color:var(--blue)}}.key .off td{{color:var(--muted)}}.note{{font-size:13px}}@media (max-width:1140px){{.d{{display:none}}.m{{width:100%;max-width:375px}}.tbl{{display:block;overflow-x:auto}}}}</style></head><body>
 <header><h1>Email drip for existing leads in Odoo CRM &middot; Dec 2026 to Jan 2027</h1>
 <p class="status"><b>Status 9 Dec:</b> all 13 emails are in Odoo as drafts #7&ndash;#19, plus #20 (email 01 for group D). <b>Scheduled:</b> 01 &rarr; A + C (47 leads) Thu 10 Dec 06:00 &middot; 01 &rarr; D (17 businesses) Fri 11 Dec 06:00. Every other send waits for the owner&rsquo;s go. Full plan: <a href="plan/00-technext-email-marketing-plan.html">funnel plan and send checklist</a>.</p>
-<table class="tbl key"><tr><th>Group</th><th>Who</th><th>People</th><th>Different emails each lead gets</th></tr><tr><td><b>A</b></td><td>Open leads: New, Contacted or Discovery, no meeting in the last 14 days or coming up</td><td>28</td><td><b>5 in December</b> (01, 03, 05, 07, 12) + 4 in January</td></tr><tr class="off"><td><b>B</b></td><td>Hot deals (Solution Mapping, Proposal, Negotiation) and Won</td><td>21 + 2</td><td>None: Jeric one&#8209;to&#8209;one</td></tr><tr><td><b>C</b></td><td>Lost but could come back: no&#8209;show, too small, or lost with no reason</td><td>19</td><td><b>5 in December</b> (01, 02, 06, 10, 11) + 3 in January</td></tr><tr><td><b>D</b></td><td>Lost as &ldquo;Not a prospect&rdquo;: real businesses only (job applicants, individuals, government, vendors, overseas left out)</td><td>17 of 161</td><td><b>3 in December</b> (01, 08, 11)</td></tr></table>
+<table class="tbl key"><tr><th>Group</th><th>Who</th><th>People</th><th>Different emails each lead gets</th></tr><tr><td><b>A</b></td><td>Open leads: New, Contacted or Discovery, no meeting in the last 14 days or coming up</td><td>28</td><td><b>5 in December</b> (01, 03, 05, 07, 12) + 4 in January</td></tr><tr class="off"><td><b>B</b></td><td>Hot deals (Solution Mapping, Proposal, Negotiation) and Won</td><td>21 + 2</td><td>None: Sales one&#8209;to&#8209;one</td></tr><tr><td><b>C</b></td><td>Lost but could come back: no&#8209;show, too small, or lost with no reason</td><td>19</td><td><b>5 in December</b> (01, 02, 06, 10, 11) + 3 in January</td></tr><tr><td><b>D</b></td><td>Lost as &ldquo;Not a prospect&rdquo;: real businesses only (job applicants, individuals, government, vendors, overseas left out)</td><td>17 of 161</td><td><b>3 in December</b> (01, 08, 11)</td></tr></table>
 <p class="note">Counts from the 9 Dec check. Before every send the list is filtered again: team and test addresses, bookings, replies and unsubscribes come out. The name field shows as &ldquo;Maria&rdquo; in previews.</p>
 <p>Offer in every email: {OFFER}. Hook: BIR EIS (E&#8209;invoicing) deadline, 31 Dec 2026. CTA: {CTA}.</p></header>
 <main><table class="tbl"><tr><th>Send (Manila time)</th><th>#</th><th>Subject</th><th>Group</th><th>Value hook</th><th>Video?</th></tr>{sched}</table>
