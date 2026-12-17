@@ -1,0 +1,23 @@
+[
+ {
+  "file": "01-technext-email-welcome-15-minute-plan.html",
+  "num": "W1",
+  "send": "Day 1 (day 0 = Odoo auto-reply)",
+  "subject": "Welcome to TechNext, here is your 15-minute plan",
+  "preview": "One short call, three things to have ready, and a clear plan. 5 Days* BIR CAS Set-Up."
+ },
+ {
+  "file": "02-technext-email-welcome-three-questions.html",
+  "num": "W2",
+  "send": "Day 3",
+  "subject": "Three questions that tell you if BIR e-invoicing covers you",
+  "preview": "Five minutes with your accountant and you know where you stand. 5 Days* BIR CAS Set-Up."
+ },
+ {
+  "file": "03-technext-email-welcome-six-records.html",
+  "num": "W3",
+  "send": "Day 5",
+  "subject": "Six records to clean this week, then one reply",
+  "preview": "The fastest set-ups start with clean data. Then reply 1, 2 or 3. 5 Days* BIR CAS Set-Up."
+ }
+]
